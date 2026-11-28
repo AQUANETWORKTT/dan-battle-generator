@@ -9,10 +9,11 @@ function load(file,mocks){const exports={};vm.runInNewContext(ts.transpileModule
   './manager-overview-server':{loadOverviewSnapshot:async(...args)=>{calls.push(['overview',...args]);}},
   './creator-development-server':{loadCreatorDevelopment:async(scope)=>{calls.push(['development',scope]);if(fail&&scope===null)throw Error('Temporary database failure');}},
   './inactive-creators':{loadInactiveCreators:async(scope)=>calls.push(['inactive',scope])},
+  './incremental-preview-server':{loadIncrementalPreview:async()=>calls.push(['incremental-summary'])},
  });
  const first=await warmer.prepareManagerPortals();
  assert.equal(first.ready,false);assert.equal(first.failures.join(','),'owner development');
- assert.equal(calls.length,10,'One failed section must not prevent the others preparing');
+ assert.equal(calls.length,11,'One failed section must not prevent the others preparing');
  assert.equal(calls.filter(c=>c[0]==='development').length,2,'Prepare shared manager and owner results, not one expensive calculation per manager');
  assert(calls.some(c=>c[0]==='overview'&&c[2]===true),'Include the incremental chart');
  fail=false;calls=[];assert.equal((await warmer.prepareManagerPortals()).ready,true,'Failed preparations must be retryable');

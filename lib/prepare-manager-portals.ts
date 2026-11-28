@@ -4,6 +4,7 @@ import {loadManagerLeaderboard} from './manager-leaderboard-server';
 import {loadOverviewSnapshot} from './manager-overview-server';
 import {loadCreatorDevelopment} from './creator-development-server';
 import {loadInactiveCreators} from './inactive-creators';
+import {loadIncrementalPreview} from './incremental-preview-server';
 
 export async function prepareManagerPortals(){
  // [] selects the shared First Class snapshot without returning any team's data.
@@ -13,6 +14,7 @@ export async function prepareManagerPortals(){
   ['owner overview',()=>loadOverviewSnapshot(true)],
   ['agency incremental',()=>loadOverviewSnapshot(false,true)],
   ['manager development',()=>loadCreatorDevelopment([])],
+  ['incremental home summary',()=>loadIncrementalPreview()],
   ['owner development',()=>loadCreatorDevelopment(null)],
   ['manager inactive',()=>loadInactiveCreators([])],
   ['owner inactive',()=>loadInactiveCreators(null)],
