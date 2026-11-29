@@ -706,7 +706,7 @@ function formatTime(raw: string) {
 function getTimeOptions() {
   const options: string[] = [];
 
-  for (let minutes = 18 * 60; minutes <= 24 * 60; minutes += 15) {
+  for (let minutes = 18 * 60; minutes <= 24 * 60; minutes += 5) {
     const hour24 = Math.floor(minutes / 60);
     const minute = minutes % 60;
 
