@@ -1,5 +1,7 @@
 "use client";
-import {managerPageFetch} from "@/lib/manager-page-data";
+import {clearManagerPageData} from "@/lib/manager-page-data";
+import {cleanPosterPermissions,posterModeAllowed,type PosterPortalPermissions} from '@/lib/poster-portal-permissions';
+import PortalPermissions from './PortalPermissions';
 import { h2hTeamSlots } from "@/lib/h2h-2v2";
 
 import {
@@ -1137,10 +1139,17 @@ function TimeSelect({
 export default function BattleGenerator({
   generationOnly = false,
   singleOnly = false,
+  portalPermissions,
 }: {
   generationOnly?: boolean;
   singleOnly?: boolean;
+  portalPermissions?: PosterPortalPermissions;
 }) {
+  const [posterPermissions,setPosterPermissions]=useState(()=>cleanPosterPermissions(portalPermissions));
+  const canEditTemplates=!generationOnly||posterPermissions.sections.includes('templates');
+  const canUsePosterMode=(mode:string)=>mode==='single'||(!generationOnly&&!singleOnly)||(generationOnly&&posterModeAllowed(mode,posterPermissions));
+  const templateEndpoint=generationOnly?'/api/poster-generator/templates':'/api/poster-templates';
+  async function templateFetch(init:RequestInit){const response=await fetch(templateEndpoint,init);if(generationOnly&&response.ok)clearManagerPageData();return response;}
   const stableId = useId().replaceAll(":", "");
   const posterRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const twoVTwoPosterRef = useRef<HTMLDivElement | null>(null);
@@ -1157,18 +1166,13 @@ export default function BattleGenerator({
     const params = new URLSearchParams(window.location.search);
     const nextWorkspace = generationOnly ? null : params.get("workspace");
     setWorkspace(nextWorkspace);
-    if (singleOnly) {
+    if (singleOnly && !generationOnly) {
       setActiveMode("single");
       return;
     }
     if (generationOnly) {
-      setActiveMode(
-        params.get("mode") === "h2h"
-          ? "h2h"
-          : params.get("mode") === "2v2"
-            ? "2v2"
-            : "single",
-      );
+      const mode=params.get('mode')||'single';
+      setActiveMode(canUsePosterMode(mode)?mode as Mode:'single');
       return;
     }
     if (nextWorkspace === "posters") setActiveMode("team");
@@ -1443,8 +1447,8 @@ export default function BattleGenerator({
     templateId: string,
     settingKey: string,
   ) {
-    if (generationOnly) return;
-    const response = await fetch("/api/poster-templates", {
+    if (!canEditTemplates) return;
+    const response = await templateFetch({
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ settingKey, templateId }),
@@ -1456,7 +1460,7 @@ export default function BattleGenerator({
   }
 
   async function setCurrentTemplateAsDefault() {
-    if (generationOnly) return;
+    if (!canEditTemplates) return;
     const template = templates.find((item) => item.id === selectedTemplateId);
     if (!template) return;
 
@@ -1492,7 +1496,7 @@ export default function BattleGenerator({
     }
     try {
       await savePublicDefaultTemplateId(template.id, settingKey);
-      setTemplateStatus(`${template.name} is now the public default template.`);
+      setTemplateStatus(`${template.name} is now ${generationOnly?'your':'the public'} default template.`);
     } catch {
       setTemplateStatus(
         `${template.name} is now your browser default. The shared default could not be saved.`,
@@ -1537,9 +1541,11 @@ export default function BattleGenerator({
 
   async function loadPosterTemplates() {
     const response = await (generationOnly
-      ? managerPageFetch("/api/poster-generator/templates")
+      ? fetch("/api/poster-generator/templates",{cache:'no-store'})
       : fetch("/api/poster-templates", {cache:"no-store"}));
     const result = await response.json().catch(() => ({}));
+
+    if(generationOnly&&result.permissions){const next=cleanPosterPermissions(result.permissions);setPosterPermissions(next);if(!posterModeAllowed(activeMode,next))setActiveMode('single');}
 
     if (!generationOnly)
       setManagerTemplateIds(
@@ -1551,7 +1557,7 @@ export default function BattleGenerator({
       generationOnly &&
       (!response.ok ||
         !Array.isArray(result.templates) ||
-        !result.templates.length)
+        (!result.templates.length&&!canEditTemplates))
     ) {
       setTemplates([]);
       setTemplateStatus(
@@ -1697,8 +1703,7 @@ export default function BattleGenerator({
   function switchPosterMode(
     mode: "single" | "mass" | "h2h" | "h2h2v2" | "2v2",
   ) {
-    if (singleOnly && mode !== "single") return;
-    if (generationOnly && mode === "mass") return;
+    if (!canUsePosterMode(mode)) return;
     setActiveMode(mode);
     const defaultId =
       mode === "2v2" || mode === "h2h2v2"
@@ -1730,6 +1735,7 @@ export default function BattleGenerator({
   }
 
   async function saveCurrentTemplate() {
+    if(!canEditTemplates)return;
     const nextJson = normalizeTemplateJson(templateJson);
     if (
       templateEditorMode === "2v2" &&
@@ -1771,7 +1777,7 @@ export default function BattleGenerator({
     setTemplateStatus("Saving template...");
 
     try {
-      const response = await fetch("/api/poster-templates", {
+      const response = await templateFetch({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1788,7 +1794,7 @@ export default function BattleGenerator({
       });
       const result = await response.json().catch(() => ({}));
       if(response.status===409){
-        const refreshed=await fetch('/api/poster-templates',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+        const refreshed=await fetch(templateEndpoint,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
         if(Array.isArray(refreshed?.templates))setTemplates(refreshed.templates);
         setTemplateStatus(result.error||'That name is already saved. Select the existing template or choose a different name.');
         return;
@@ -1853,7 +1859,7 @@ export default function BattleGenerator({
     const copyName = `${templateName || selectedTemplate.name || "Template"} Copy`;
 
     setTemplateStatus("Duplicating template...");
-    const response = await fetch("/api/poster-templates", {
+    const response = await templateFetch({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1892,7 +1898,7 @@ export default function BattleGenerator({
       selectedTemplateId !== "local-default"
     ) {
       setTemplateStatus("Deleting template...");
-      const response = await fetch("/api/poster-templates", {
+      const response = await templateFetch({
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: selectedTemplateId }),
@@ -4352,7 +4358,7 @@ export default function BattleGenerator({
           <p className="text-cyan-300 font-black uppercase tracking-widest text-sm">
             {generationOnly ? "Poster Design" : "Template Selector"}
           </p>
-          {!generationOnly && (
+          {canEditTemplates && (
             <button
               type="button"
               onClick={() => {
@@ -4386,7 +4392,7 @@ export default function BattleGenerator({
             </option>
           ))}
         </select>
-        {!generationOnly && (
+        {canEditTemplates && (
           <button
             type="button"
             onClick={setCurrentTemplateAsDefault}
@@ -6515,7 +6521,7 @@ export default function BattleGenerator({
             </a>
           )}
         </div>
-        {!generationOnly && editMode ? (
+        {canEditTemplates && editMode ? (
           TemplateControls()
         ) : (
           <>
@@ -6574,7 +6580,7 @@ export default function BattleGenerator({
                       Single Poster
                     </button>
 
-                    {!generationOnly && (
+                    {canUsePosterMode('mass') && (
                       <button
                         type="button"
                         onClick={() => switchPosterMode("mass")}
@@ -6589,26 +6595,26 @@ export default function BattleGenerator({
                       </button>
                     )}
 
-                    {!singleOnly && (
+                    {(!singleOnly||posterPermissions.sections.length>0) && (
                       <>
-                        <button
+                        {canUsePosterMode('h2h2v2')&&<button
                           type="button"
                           onClick={() => switchPosterMode("h2h2v2")}
                           disabled={h2hBusy}
                           className={`px-5 py-4 rounded-lg font-black uppercase tracking-widest ${activeMode === "h2h2v2" ? "bg-yellow-300 text-black" : "bg-black/40 text-white border border-white/20"}`}
                         >
                           Head-to-head 2v2
-                        </button>
-                        <button
+                        </button>}
+                        {canUsePosterMode('h2h')&&<button
                           type="button"
                           onClick={() => switchPosterMode("h2h")}
                           disabled={h2hBusy}
                           className={`px-5 py-4 rounded-lg font-black uppercase tracking-widest transition ${activeMode === "h2h" ? "bg-yellow-300 text-black" : "bg-black/40 text-white border border-white/20 hover:border-yellow-300"}`}
                         >
                           H2H Posters
-                        </button>
+                        </button>}
 
-                        <button
+                        {canUsePosterMode('2v2')&&<button
                           type="button"
                           onClick={() => switchPosterMode("2v2")}
                           disabled={h2hBusy}
@@ -6619,7 +6625,7 @@ export default function BattleGenerator({
                           }`}
                         >
                           2v2 Poster
-                        </button>
+                        </button>}
                       </>
                     )}
                   </>
@@ -6918,7 +6924,7 @@ export default function BattleGenerator({
                       Read 2v2 Poster Row
                     </button>
                   </div>
-                  {!generationOnly && (
+                  {canEditTemplates && (
                     <div className="bg-black/35 border border-cyan-300/30 rounded-xl p-5 space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <h2 className="text-cyan-200 font-black uppercase tracking-widest">
@@ -7079,6 +7085,8 @@ export default function BattleGenerator({
           hidden={editMode || (activeMode !== "h2h" && activeMode !== "h2h2v2")}
         >
           <H2HPosterBuilder
+            avatarImageEndpoint={generationOnly?'/api/poster-generator/avatar-image':'/api/tiktok-avatar-image'}
+            allowAgencyFolders={!generationOnly}
             key={activeMode === "h2h2v2" ? "h2h2v2" : "h2h"}
             twoVTwo={activeMode === "h2h2v2"}
             templateControls={TemplateSelectorPanel({ compact: true })}
@@ -7108,7 +7116,11 @@ export default function BattleGenerator({
           />
         </div>
         {!generationOnly && !workspace && (
-          <section className="rounded-xl border border-yellow-300/20 bg-black/35 p-5 space-y-4">
+          <details className="rounded-xl border border-yellow-300/20 bg-black/35 p-5 space-y-5">
+            <summary className="cursor-pointer font-black uppercase tracking-widest text-yellow-300">Portal permissions</summary>
+            <PortalPermissions designs={templates} sharedIds={managerTemplateIds}/>
+            <details className="border-t border-white/15 pt-5 space-y-4">
+            <summary className="cursor-pointer font-bold text-yellow-100">Designs available to all managers</summary>
             <h2 className="font-black uppercase tracking-widest text-yellow-300">
               Manager Poster Generator · Template Access
             </h2>
@@ -7156,7 +7168,8 @@ export default function BattleGenerator({
                 {managerAccessStatus}
               </p>
             )}
-          </section>
+            </details>
+          </details>
         )}
       </div>
     </div>

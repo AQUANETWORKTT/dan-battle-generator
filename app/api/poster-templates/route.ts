@@ -1,6 +1,7 @@
 import {unstable_cache,revalidateTag} from 'next/cache';
 import { NextResponse } from "next/server";
 import { cookies } from 'next/headers';
+import {SEARCH_COOKIE,searchSessionValid} from '@/lib/creator-api-search/auth';
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 
 const TEAM_DAN_POSTER_TEMPLATE_NAME = "team-dan-poster";
@@ -11,6 +12,7 @@ function isBattleTemplate(template: unknown, name: unknown) {
   const layout = template as Record<string, unknown> | null;
   return Boolean(
     layout?.avatar1 &&
+      !layout?.portalOwner &&
       layout?.avatar2 &&
       layout?.username1 &&
       layout?.username2 &&
@@ -143,6 +145,7 @@ async function writeDELETE(request: Request) {
 
 // Saved designs must refresh immediately after an editor saves or changes access.
 async function saveAndRefresh(write:(request:Request)=>Promise<Response>,request:Request){
+ if(!searchSessionValid((await cookies()).get(SEARCH_COOKIE)?.value))return NextResponse.json({error:'Leadership access required.'},{status:403});
  const response=await write(request);
  if(response.ok)revalidateTag('poster-generator-templates',{expire:0});
  return response;

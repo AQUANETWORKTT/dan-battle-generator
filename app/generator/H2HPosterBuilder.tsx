@@ -10,6 +10,8 @@ import {h2hExportPlan,type H2HExportMember} from '@/lib/h2h-export-groups';
 import {parseH2H2v2,validateH2H2v2,h2h2v2Posters,H2H_2V2_EXAMPLE} from '@/lib/h2h-2v2';
 
 type Props = {
+  avatarImageEndpoint?: string;
+  allowAgencyFolders?: boolean;
   twoVTwo?: boolean;
   templateControls: ReactNode;
   renderPoster: (battle: H2HPoster, scale: number) => ReactNode;
@@ -22,9 +24,9 @@ const input = 'w-full rounded-lg border border-white/20 bg-black/40 p-3 text-whi
 const button = 'rounded-lg bg-yellow-300 px-4 py-3 text-sm font-black text-black disabled:cursor-not-allowed disabled:opacity-40';
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-async function photoData(source: string, signal: AbortSignal) {
+async function photoData(source: string, signal: AbortSignal, endpoint='/api/tiktok-avatar-image') {
   if (!source) throw Error('No picture returned.');
-  const url = /^https?:\/\//i.test(source) ? '/api/tiktok-avatar-image?url=' + encodeURIComponent(source) : source;
+  const url = /^https?:\/\//i.test(source) ? endpoint+'?url=' + encodeURIComponent(source) : source;
   const response = await fetch(url, {signal, cache:'no-store'});
   if (!response.ok) throw Error('Picture could not be downloaded.');
   const blob = await response.blob();
@@ -49,7 +51,7 @@ async function verifyImage(source: string, signal?: AbortSignal) {
   });
 }
 
-export default function H2HPosterBuilder({templateControls,renderPoster,getAvatar,exportPoster,onBusyChange,twoVTwo=false}: Props) {
+export default function H2HPosterBuilder({templateControls,renderPoster,getAvatar,exportPoster,onBusyChange,twoVTwo=false,avatarImageEndpoint='/api/tiktok-avatar-image',allowAgencyFolders=true}: Props) {
   const count=twoVTwo?4:2;
   const [paste,setPaste] = useState('');
   const [day,setDay] = useState('');
@@ -108,7 +110,7 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
         const name = pending[i];setStatus(`Loading picture ${i+1}/${pending.length}: ${name}`);
         try {
           const signal = AbortSignal.any([abort.signal,AbortSignal.timeout(30000)]);
-          const data = await photoData(await getAvatar(name,signal),signal);
+          const data = await photoData(await getAvatar(name,signal),signal,avatarImageEndpoint);
           if (!abort.signal.aborted) setImages(current=>({...current,[name.toLowerCase()]:data}));
         } catch {if(abort.signal.aborted) break;failed++;setImages(current=>{const next={...current};delete next[name.toLowerCase()];return next;});}
       }
@@ -121,7 +123,7 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
     if (!file.type.startsWith('image/')) {setStatus('Choose an image file.');return;}
     const abort = new AbortController();controller.current=abort;markBusy(true);
     const url=URL.createObjectURL(file);
-    try {const data=await photoData(url,abort.signal);setImages(current=>({...current,[name.toLowerCase()]:data}));setStatus(`Picture updated for ${name}; all orientations use this picture.`);}
+    try {const data=await photoData(url,abort.signal,avatarImageEndpoint);setImages(current=>({...current,[name.toLowerCase()]:data}));setStatus(`Picture updated for ${name}; all orientations use this picture.`);}
     catch(error){setStatus(error instanceof Error?error.message:'Upload failed.');}
     finally {URL.revokeObjectURL(url);markBusy(false);}
   }
@@ -202,7 +204,7 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
       <div role="status" aria-live="polite" className="rounded-xl border border-white/15 bg-black/35 p-4 text-sm"><p className="mb-2 font-bold text-yellow-200">{parsed.rows.length} matchups · {parsed.rows.length*count} posters · {missing.length} pictures missing</p>{status}{busy && <button className="ml-3 font-bold text-red-200 underline" onClick={()=>controller.current?.abort()}>Cancel</button>}</div>
       {!!errors.length && <div role="alert" className="rounded-xl border border-red-300/30 bg-red-950/30 p-4 text-sm text-red-200">{errors.map((error,i)=><p key={i}>{error}</p>)}</div>}
       {!!checks.warnings.length && <div className="rounded-xl border border-amber-300/30 p-4 text-sm text-amber-200">{checks.warnings.map(w=><p key={w}>{w}</p>)}</div>}
-      <label className="flex items-center gap-3 rounded-xl border border-yellow-300/25 bg-yellow-300/5 p-4 text-sm font-bold text-yellow-200"><input type="checkbox" checked={inAgencyOnly} disabled={busy} onChange={e=>setInAgencyOnly(e.target.checked)}/>In agency only</label>
+      {allowAgencyFolders&&<label className="flex items-center gap-3 rounded-xl border border-yellow-300/25 bg-yellow-300/5 p-4 text-sm font-bold text-yellow-200"><input type="checkbox" checked={inAgencyOnly} disabled={busy} onChange={e=>setInAgencyOnly(e.target.checked)}/>In agency only</label>}
       {inAgencyOnly&&<p className="text-xs text-white/60">Export every poster. Sub-agencies get one folder each; First Class is split by manager. Anything unmatched goes into Unsorted. Nothing is skipped.</p>}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><button className={button} disabled={busy||!posters.length||(!inAgencyOnly&&!!missing.length)} onClick={()=>void download(true)}>Download all {posters.length || parsed.rows.length*count} posters</button><button className={button} disabled={busy||!previews.length||(!inAgencyOnly&&selectedMissing)} onClick={()=>void download(false)}>Download selected matchup</button></div>
       {!!names.length && <details className="rounded-xl border border-white/15 p-4" open={previewRequested && missing.length>0}><summary className="cursor-pointer font-bold text-yellow-200">Creator pictures · {names.length}</summary>
