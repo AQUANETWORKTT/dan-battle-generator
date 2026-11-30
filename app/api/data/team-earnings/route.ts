@@ -1,10 +1,11 @@
-import {NextRequest,NextResponse} from 'next/server';
+import {NextRequest,NextResponse,after} from 'next/server';
 import {revalidateTag} from 'next/cache';
 import {randomUUID} from 'node:crypto';
 import {SEARCH_COOKIE,searchSessionValid} from '@/lib/creator-api-search/auth';
 import {database} from '@/lib/creator-api-search/db';
 import {loadTeamEarningsSources,earningsExchangeRate,earningsAvailableMonths} from '@/lib/team-earnings-server';
 import {defaultEarningsSettings,EARNINGS_GROUPS,resolveEarningsManagers,type EarningsSettings} from '@/lib/team-earnings';
+import {saveDirectEarningsMonth} from '@/lib/direct-team-earnings-history-server';
 export const dynamic='force-dynamic';
 export const maxDuration=120;
 const name=(month:string)=>'team-earnings-settings-v1:'+month;
@@ -31,6 +32,7 @@ async function handle(request:NextRequest){
   const sources=await loadTeamEarningsSources(month),db=database(),stored=await db.from('poster_templates').select('id,updated_at,template_json').eq('name',name(sources.month)).maybeSingle();if(stored.error)throw Error(stored.error.message);
   const settings={...defaultEarningsSettings(),...stored.data?.template_json} as EarningsSettings;
   if(request.method==='GET'){
+   after(async()=>{try{await saveDirectEarningsMonth(sources,settings);}catch(e){console.error('Direct earnings snapshot save failed',e instanceof Error?e.message:'Unknown error');}});
    let fx:Awaited<ReturnType<typeof earningsExchangeRate>>|null=null,fxError='';
    try{fx=await earningsExchangeRate(settings.usdToGbpOverride);}catch(error){fxError=error instanceof Error?error.message:'Exchange rate unavailable.';}
    return json({...sources,months:await earningsAvailableMonths(),settings,updatedAt:stored.data?.updated_at||null,fx,fxError});
@@ -52,6 +54,7 @@ async function handle(request:NextRequest){
   if(saved.error?.code==='23505'||!saved.error&&!saved.data)return json({error:'Settings changed while saving. Reload and try again.'},409);
   if(saved.error)throw Error(saved.error.message);
   revalidateTag('team-earnings-direct-history',{expire:0});
+  after(async()=>{try{await saveDirectEarningsMonth(sources,next,true);}catch(e){console.error('Direct earnings snapshot save failed',e instanceof Error?e.message:'Unknown error');}});
   let fx=null;try{fx=await earningsExchangeRate(next.usdToGbpOverride);}catch{}
   return json({settings:next,updatedAt:saved.data!.updated_at,fx});
  }catch(error){return json({error:error instanceof Error?error.message:'Could not load earnings.'},400);}

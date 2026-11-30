@@ -1,0 +1,3486 @@
+{
+  "latest": "2026-11-29",
+  "month": "2026-11",
+  "previous": "2026-10",
+  "totalCreators": 293,
+  "totalDiamonds": 7004113,
+  "average": 23904.82252559727,
+  "median": 3390,
+  "configuredManagers": [
+    {
+      "key": "astryxplays",
+      "name": "Team Astryx",
+      "creators": 41
+    },
+    {
+      "key": "hainesstevi",
+      "name": "Team Ste",
+      "creators": 0
+    },
+    {
+      "key": "nickrespawn7",
+      "name": "Team Nick",
+      "creators": 13
+    },
+    {
+      "key": "carriemanager",
+      "name": "Team Carrie",
+      "creators": 25
+    }
+  ],
+  "managers": [
+    {
+      "name": "Team Lukematthew121hotmailcouk",
+      "key": "lukematthew121hotmailcouk",
+      "creators": 103,
+      "diamonds": 2668977,
+      "zero": 15,
+      "under1k": 39,
+      "over10k": 31,
+      "hours": 4992.04
+    },
+    {
+      "name": "Team Carrie",
+      "key": "carriemanager",
+      "creators": 25,
+      "diamonds": 1356761,
+      "zero": 2,
+      "under1k": 5,
+      "over10k": 12,
+      "hours": 1186.0400000000004
+    },
+    {
+      "name": "Team Paradoxrespawnhot",
+      "key": "paradoxrespawnhot",
+      "creators": 35,
+      "diamonds": 773033,
+      "zero": 2,
+      "under1k": 11,
+      "over10k": 13,
+      "hours": 1274.7500000000002
+    },
+    {
+      "name": "Team Astryx",
+      "key": "astryxplays",
+      "creators": 41,
+      "diamonds": 629147,
+      "zero": 4,
+      "under1k": 17,
+      "over10k": 13,
+      "hours": 1053.4199999999996
+    },
+    {
+      "name": "Team Mattrowland253",
+      "key": "mattrowland253",
+      "creators": 26,
+      "diamonds": 452887,
+      "zero": 6,
+      "under1k": 11,
+      "over10k": 11,
+      "hours": 866.4100000000001
+    },
+    {
+      "name": "Team Byrnegemmaicloudcom",
+      "key": "byrnegemmaicloudcom",
+      "creators": 20,
+      "diamonds": 407684,
+      "zero": 0,
+      "under1k": 4,
+      "over10k": 10,
+      "hours": 728.2900000000001
+    },
+    {
+      "name": "Team Juggsyrespawn",
+      "key": "juggsyrespawn",
+      "creators": 16,
+      "diamonds": 267807,
+      "zero": 1,
+      "under1k": 3,
+      "over10k": 8,
+      "hours": 851.2299999999999
+    },
+    {
+      "name": "Team Chloechapman014",
+      "key": "chloechapman014",
+      "creators": 11,
+      "diamonds": 227869,
+      "zero": 2,
+      "under1k": 6,
+      "over10k": 4,
+      "hours": 98.86999999999998
+    },
+    {
+      "name": "Team Nick",
+      "key": "nickrespawn7",
+      "creators": 13,
+      "diamonds": 213978,
+      "zero": 2,
+      "under1k": 4,
+      "over10k": 3,
+      "hours": 342.9800000000001
+    },
+    {
+      "name": "Team Itsriverlea1",
+      "key": "itsriverlea1",
+      "creators": 2,
+      "diamonds": 5930,
+      "zero": 0,
+      "under1k": 1,
+      "over10k": 0,
+      "hours": 16.11
+    },
+    {
+      "name": "Team Xxob4byg1rloxx",
+      "key": "xxob4byg1rloxx",
+      "creators": 1,
+      "diamonds": 40,
+      "zero": 0,
+      "under1k": 1,
+      "over10k": 0,
+      "hours": 1.5699999999999998
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "creators": 34,
+      "diamonds": 0,
+      "share": 0
+    },
+    {
+      "min": 1,
+      "max": 1000,
+      "creators": 68,
+      "diamonds": 19317,
+      "share": 0.27579509354003856
+    },
+    {
+      "min": 1000,
+      "max": 5000,
+      "creators": 58,
+      "diamonds": 141842,
+      "share": 2.025124380489007
+    },
+    {
+      "min": 5000,
+      "max": 10000,
+      "creators": 28,
+      "diamonds": 211578,
+      "share": 3.0207679402088456
+    },
+    {
+      "min": 10000,
+      "max": 50000,
+      "creators": 67,
+      "diamonds": 1636690,
+      "share": 23.367555606255923
+    },
+    {
+      "min": 50000,
+      "max": 100000,
+      "creators": 23,
+      "diamonds": 1597814,
+      "share": 22.812510306444228
+    },
+    {
+      "min": 100000,
+      "max": 500000,
+      "creators": 14,
+      "diamonds": 2538292,
+      "share": 36.24002068498895
+    },
+    {
+      "min": 500000,
+      "max": "unlimited",
+      "creators": 1,
+      "diamonds": 858580,
+      "share": 12.258225988073008
+    }
+  ],
+  "concentration": [
+    {
+      "target": 50,
+      "creators": 17,
+      "rosterPct": 5.802047781569966,
+      "diamonds": 3572550,
+      "remainingCreators": 276,
+      "remainingDiamonds": 3431563
+    },
+    {
+      "target": 75,
+      "creators": 44,
+      "rosterPct": 15.017064846416384,
+      "diamonds": 5274099,
+      "remainingCreators": 249,
+      "remainingDiamonds": 1730014
+    },
+    {
+      "target": 80,
+      "creators": 53,
+      "rosterPct": 18.088737201365188,
+      "diamonds": 5619016,
+      "remainingCreators": 240,
+      "remainingDiamonds": 1385097
+    },
+    {
+      "target": 90,
+      "creators": 81,
+      "rosterPct": 27.64505119453925,
+      "diamonds": 6317801,
+      "remainingCreators": 212,
+      "remainingDiamonds": 686312
+    },
+    {
+      "target": 95,
+      "creators": 108,
+      "rosterPct": 36.86006825938566,
+      "diamonds": 6660269,
+      "remainingCreators": 185,
+      "remainingDiamonds": 343844
+    },
+    {
+      "target": 99,
+      "creators": 159,
+      "rosterPct": 54.26621160409556,
+      "diamonds": 6934333,
+      "remainingCreators": 134,
+      "remainingDiamonds": 69780
+    }
+  ],
+  "topCounts": [
+    {
+      "creators": 1,
+      "diamonds": 858580,
+      "share": 12.258225988073008
+    },
+    {
+      "creators": 5,
+      "diamonds": 1943457,
+      "share": 27.747367867994132
+    },
+    {
+      "creators": 10,
+      "diamonds": 2788043,
+      "share": 39.80579696529739
+    },
+    {
+      "creators": 20,
+      "diamonds": 3824377,
+      "share": 54.60187464137144
+    },
+    {
+      "creators": 50,
+      "diamonds": 5515126,
+      "share": 78.74124817803482
+    }
+  ],
+  "liveCreators": 263,
+  "noLive": 30,
+  "hours": 11411.709999999995,
+  "recentJoinUnder15": 24,
+  "lowUnder1kNew": 18,
+  "previousComparable": 5526101,
+  "comparedCurrent": 7004113,
+  "comparedPrevious": 5526101,
+  "matchedDays": 29,
+  "dates": [
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29"
+  ],
+  "periods": [
+    "2026-10-01 ~ 2026-10-01",
+    "2026-10-01 ~ 2026-10-02",
+    "2026-10-03 ~ 2026-10-03",
+    "2026-10-04 ~ 2026-10-04",
+    "2026-10-05 ~ 2026-10-05",
+    "2026-10-06 ~ 2026-10-06",
+    "2026-10-07 ~ 2026-10-07",
+    "2026-10-08 ~ 2026-10-08",
+    "2026-10-09 ~ 2026-10-09",
+    "2026-10-10 ~ 2026-10-10",
+    "2026-10-11 ~ 2026-10-11",
+    "2026-10-12 ~ 2026-10-12",
+    "2026-10-13 ~ 2026-10-13",
+    "2026-10-14 ~ 2026-10-14",
+    "2026-10-15 ~ 2026-10-15",
+    "2026-10-16 ~ 2026-10-16",
+    "2026-10-17 ~ 2026-10-17",
+    "2026-10-18 ~ 2026-10-18",
+    "2026-10-19 ~ 2026-10-19",
+    "2026-10-20 ~ 2026-10-20",
+    "2026-10-21 ~ 2026-10-21",
+    "2026-10-22 ~ 2026-10-22",
+    "2026-10-23 ~ 2026-10-23",
+    "2026-10-24 ~ 2026-10-24",
+    "2026-10-25 ~ 2026-10-25",
+    "2026-10-26 ~ 2026-10-26",
+    "2026-10-27 ~ 2026-10-27",
+    "2026-10-28 ~ 2026-10-28",
+    "2026-10-29 ~ 2026-10-29",
+    "2026-10-30 ~ 2026-10-30",
+    "2026-10-31 ~ 2026-10-31",
+    "2026-11-01 ~ 2026-11-01",
+    "2026-11-02 ~ 2026-11-02",
+    "2026-11-03 ~ 2026-11-03",
+    "2026-11-04 ~ 2026-11-04",
+    "2026-11-05 ~ 2026-11-05",
+    "2026-11-06 ~ 2026-11-06",
+    "2026-11-07 ~ 2026-11-07",
+    "2026-11-08 ~ 2026-11-08",
+    "2026-11-09 ~ 2026-11-09",
+    "2026-11-10 ~ 2026-11-10",
+    "2026-11-11 ~ 2026-11-11",
+    "2026-11-12 ~ 2026-11-12",
+    "2026-11-13 ~ 2026-11-13",
+    "2026-11-14 ~ 2026-11-14",
+    "2026-11-15 ~ 2026-11-15",
+    "2026-11-16 ~ 2026-11-16",
+    "2026-11-17 ~ 2026-11-17",
+    "2026-11-18 ~ 2026-11-18",
+    "2026-11-19 ~ 2026-11-19",
+    "2026-11-20 ~ 2026-11-20",
+    "2026-11-21 ~ 2026-11-21",
+    "2026-11-22 ~ 2026-11-22",
+    "2026-11-23 ~ 2026-11-23",
+    "2026-11-24 ~ 2026-11-24",
+    "2026-11-25 ~ 2026-11-25",
+    "2026-11-26 ~ 2026-11-26",
+    "2026-11-27 ~ 2026-11-27",
+    "2026-11-28 ~ 2026-11-28",
+    "2026-11-29 ~ 2026-11-29"
+  ],
+  "quitExcluded": 0,
+  "creators": [
+    {
+      "username": "theoneinahat",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 858580,
+      "previousComparable": 500491,
+      "hours": 242.59,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 228
+    },
+    {
+      "username": "rhianna_l_7",
+      "manager": "Team Carrie",
+      "diamonds": 358716,
+      "previousComparable": 132870,
+      "hours": 99.21,
+      "liveDays": 28,
+      "validDays": 25,
+      "agencyDays": 129
+    },
+    {
+      "username": "itsriverlea",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 307959,
+      "previousComparable": 103603,
+      "hours": 188.62,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 167
+    },
+    {
+      "username": "chunk_0777",
+      "manager": "Team Carrie",
+      "diamonds": 212522,
+      "previousComparable": 60962,
+      "hours": 89.52999999999999,
+      "liveDays": 29,
+      "validDays": 26,
+      "agencyDays": 119
+    },
+    {
+      "username": "arrcch",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 205680,
+      "previousComparable": 466060,
+      "hours": 124.89000000000001,
+      "liveDays": 29,
+      "validDays": 27,
+      "agencyDays": 259
+    },
+    {
+      "username": "saralouise278",
+      "manager": "Team Carrie",
+      "diamonds": 197299,
+      "previousComparable": 97366,
+      "hours": 91.52999999999999,
+      "liveDays": 29,
+      "validDays": 27,
+      "agencyDays": 113
+    },
+    {
+      "username": "theofficalgamingdad",
+      "manager": "Team Mattrowland253",
+      "diamonds": 177455,
+      "previousComparable": 121753,
+      "hours": 135.68999999999997,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 133
+    },
+    {
+      "username": "vib3s_33",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 173796,
+      "previousComparable": 19632,
+      "hours": 198.30999999999997,
+      "liveDays": 28,
+      "validDays": 28,
+      "agencyDays": 113
+    },
+    {
+      "username": "mynameisjeff1241",
+      "manager": "Team Carrie",
+      "diamonds": 154487,
+      "previousComparable": 120023,
+      "hours": 103.09,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 76
+    },
+    {
+      "username": "itsnegan1995",
+      "manager": "Team Astryx",
+      "diamonds": 141549,
+      "previousComparable": 9781,
+      "hours": 38.480000000000004,
+      "liveDays": 17,
+      "validDays": 16,
+      "agencyDays": 42
+    },
+    {
+      "username": "trevortilcock5",
+      "manager": "Team Nick",
+      "diamonds": 136746,
+      "previousComparable": 107328,
+      "hours": 53.530000000000015,
+      "liveDays": 24,
+      "validDays": 22,
+      "agencyDays": 396
+    },
+    {
+      "username": "cooperquestxp",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 125270,
+      "previousComparable": 81170,
+      "hours": 37.54,
+      "liveDays": 18,
+      "validDays": 15,
+      "agencyDays": 116
+    },
+    {
+      "username": "shadowslime95",
+      "manager": "Team Astryx",
+      "diamonds": 118412,
+      "previousComparable": 57058,
+      "hours": 52.28,
+      "liveDays": 14,
+      "validDays": 13,
+      "agencyDays": 46
+    },
+    {
+      "username": "vardoxen",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 114608,
+      "previousComparable": 66457,
+      "hours": 150.93,
+      "liveDays": 20,
+      "validDays": 20,
+      "agencyDays": 234
+    },
+    {
+      "username": "captainbeard22",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 113793,
+      "previousComparable": 60470,
+      "hours": 84.74000000000001,
+      "liveDays": 28,
+      "validDays": 22,
+      "agencyDays": 396
+    },
+    {
+      "username": "hellodynamo",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 89576,
+      "previousComparable": 16198,
+      "hours": 71.33999999999999,
+      "liveDays": 19,
+      "validDays": 18,
+      "agencyDays": 113
+    },
+    {
+      "username": "theartfulsunshine",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 86102,
+      "previousComparable": 134081,
+      "hours": 52.660000000000004,
+      "liveDays": 20,
+      "validDays": 20,
+      "agencyDays": 372
+    },
+    {
+      "username": "joshtuff2",
+      "manager": "Team Chloechapman014",
+      "diamonds": 85421,
+      "previousComparable": 44723,
+      "hours": 17.099999999999998,
+      "liveDays": 16,
+      "validDays": 4,
+      "agencyDays": 146
+    },
+    {
+      "username": "its_reezy_",
+      "manager": "Team Carrie",
+      "diamonds": 83936,
+      "previousComparable": 4937,
+      "hours": 82.6,
+      "liveDays": 27,
+      "validDays": 24,
+      "agencyDays": 69
+    },
+    {
+      "username": "tr4iny",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 82470,
+      "previousComparable": 0,
+      "hours": 33.61,
+      "liveDays": 6,
+      "validDays": 6,
+      "agencyDays": 8
+    },
+    {
+      "username": "francesca_emily",
+      "manager": "Team Carrie",
+      "diamonds": 81932,
+      "previousComparable": 0,
+      "hours": 111.71999999999997,
+      "liveDays": 17,
+      "validDays": 17,
+      "agencyDays": 19
+    },
+    {
+      "username": "queenspicy26",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 77934,
+      "previousComparable": 4904,
+      "hours": 84.50000000000001,
+      "liveDays": 20,
+      "validDays": 19,
+      "agencyDays": 71
+    },
+    {
+      "username": "sphinxgames",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 76359,
+      "previousComparable": 40309,
+      "hours": 91.59,
+      "liveDays": 21,
+      "validDays": 19,
+      "agencyDays": 74
+    },
+    {
+      "username": "dylux_uk",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 71043,
+      "previousComparable": 23442,
+      "hours": 227.99,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 399
+    },
+    {
+      "username": "darknkght92",
+      "manager": "Team Astryx",
+      "diamonds": 69992,
+      "previousComparable": 98727,
+      "hours": 109.91000000000001,
+      "liveDays": 19,
+      "validDays": 19,
+      "agencyDays": 262
+    },
+    {
+      "username": ".its_ambz",
+      "manager": "Team Carrie",
+      "diamonds": 69579,
+      "previousComparable": 12121,
+      "hours": 141.56,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 69
+    },
+    {
+      "username": "kevin.banks87",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 68911,
+      "previousComparable": 70517,
+      "hours": 102.91,
+      "liveDays": 26,
+      "validDays": 24,
+      "agencyDays": 105
+    },
+    {
+      "username": "lexi.williams.xo",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 66693,
+      "previousComparable": 31086,
+      "hours": 51.379999999999995,
+      "liveDays": 22,
+      "validDays": 22,
+      "agencyDays": 110
+    },
+    {
+      "username": "robplaysminecraft1",
+      "manager": "Team Mattrowland253",
+      "diamonds": 63843,
+      "previousComparable": 26217,
+      "hours": 50.13000000000001,
+      "liveDays": 22,
+      "validDays": 17,
+      "agencyDays": 74
+    },
+    {
+      "username": "sallytuffery69",
+      "manager": "Team Chloechapman014",
+      "diamonds": 62097,
+      "previousComparable": 54201,
+      "hours": 16.400000000000002,
+      "liveDays": 17,
+      "validDays": 9,
+      "agencyDays": 122
+    },
+    {
+      "username": "white.trxsh101",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 60126,
+      "previousComparable": 55144,
+      "hours": 21.169999999999998,
+      "liveDays": 11,
+      "validDays": 9,
+      "agencyDays": 265
+    },
+    {
+      "username": "realjayenergy",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 59207,
+      "previousComparable": 109747,
+      "hours": 74.65000000000002,
+      "liveDays": 22,
+      "validDays": 22,
+      "agencyDays": 63
+    },
+    {
+      "username": "indymountainstv",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 59011,
+      "previousComparable": 140386,
+      "hours": 266.95,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 277
+    },
+    {
+      "username": "loudenite",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 58855,
+      "previousComparable": 57781,
+      "hours": 68.85,
+      "liveDays": 19,
+      "validDays": 16,
+      "agencyDays": 221
+    },
+    {
+      "username": "trendz637",
+      "manager": "Team Astryx",
+      "diamonds": 58550,
+      "previousComparable": 0,
+      "hours": 48.43999999999999,
+      "liveDays": 20,
+      "validDays": 15,
+      "agencyDays": 24
+    },
+    {
+      "username": "xcarlymx",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 57674,
+      "previousComparable": 72038,
+      "hours": 46.75,
+      "liveDays": 14,
+      "validDays": 13,
+      "agencyDays": 304
+    },
+    {
+      "username": "chloechapman2003",
+      "manager": "Team Chloechapman014",
+      "diamonds": 56171,
+      "previousComparable": 49357,
+      "hours": 23.549999999999997,
+      "liveDays": 15,
+      "validDays": 6,
+      "agencyDays": 151
+    },
+    {
+      "username": "oneisknoct",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 52332,
+      "previousComparable": 40316,
+      "hours": 63.43000000000001,
+      "liveDays": 23,
+      "validDays": 23,
+      "agencyDays": 73
+    },
+    {
+      "username": "the_unprepared_diva",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 49639,
+      "previousComparable": 31886,
+      "hours": 59.390000000000015,
+      "liveDays": 24,
+      "validDays": 21,
+      "agencyDays": 166
+    },
+    {
+      "username": "penii1722",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 47365,
+      "previousComparable": 30036,
+      "hours": 30.11,
+      "liveDays": 17,
+      "validDays": 13,
+      "agencyDays": 275
+    },
+    {
+      "username": "jay__680",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 46407,
+      "previousComparable": 61434,
+      "hours": 239.2,
+      "liveDays": 26,
+      "validDays": 26,
+      "agencyDays": 53
+    },
+    {
+      "username": "pappa1901",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 45791,
+      "previousComparable": 21101,
+      "hours": 23.800000000000004,
+      "liveDays": 20,
+      "validDays": 17,
+      "agencyDays": 400
+    },
+    {
+      "username": "hannahgames03",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 45216,
+      "previousComparable": 12949,
+      "hours": 32.64000000000001,
+      "liveDays": 20,
+      "validDays": 17,
+      "agencyDays": 400
+    },
+    {
+      "username": "rustytrigger_1",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 44995,
+      "previousComparable": 40639,
+      "hours": 108.79,
+      "liveDays": 26,
+      "validDays": 22,
+      "agencyDays": 284
+    },
+    {
+      "username": "gemmaabyrne",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 44757,
+      "previousComparable": 23841,
+      "hours": 41.25999999999999,
+      "liveDays": 24,
+      "validDays": 19,
+      "agencyDays": 400
+    },
+    {
+      "username": "prestjames",
+      "manager": "Team Carrie",
+      "diamonds": 42132,
+      "previousComparable": 17773,
+      "hours": 67.87,
+      "liveDays": 25,
+      "validDays": 23,
+      "agencyDays": 99
+    },
+    {
+      "username": "terib1987",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 40321,
+      "previousComparable": 0,
+      "hours": 67.12,
+      "liveDays": 24,
+      "validDays": 21,
+      "agencyDays": 26
+    },
+    {
+      "username": "joelworleylive",
+      "manager": "Team Carrie",
+      "diamonds": 38662,
+      "previousComparable": 217,
+      "hours": 70.83000000000001,
+      "liveDays": 22,
+      "validDays": 19,
+      "agencyDays": 35
+    },
+    {
+      "username": "thepanicbandit",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 37962,
+      "previousComparable": 28000,
+      "hours": 42.730000000000004,
+      "liveDays": 16,
+      "validDays": 16,
+      "agencyDays": 182
+    },
+    {
+      "username": "libra21b",
+      "manager": "Team Mattrowland253",
+      "diamonds": 37193,
+      "previousComparable": 1462,
+      "hours": 104.71999999999997,
+      "liveDays": 28,
+      "validDays": 27,
+      "agencyDays": 40
+    },
+    {
+      "username": "astryxplays",
+      "manager": "Team Astryx",
+      "diamonds": 35682,
+      "previousComparable": 36344,
+      "hours": 25.78,
+      "liveDays": 11,
+      "validDays": 9,
+      "agencyDays": 294
+    },
+    {
+      "username": "lgwstreams1",
+      "manager": "Team Mattrowland253",
+      "diamonds": 34999,
+      "previousComparable": 49715,
+      "hours": 23.74,
+      "liveDays": 16,
+      "validDays": 12,
+      "agencyDays": 140
+    },
+    {
+      "username": "kiradrummerplays",
+      "manager": "Team Astryx",
+      "diamonds": 33209,
+      "previousComparable": 18713,
+      "hours": 28.03,
+      "liveDays": 13,
+      "validDays": 12,
+      "agencyDays": 57
+    },
+    {
+      "username": "sodi_rl",
+      "manager": "Team Nick",
+      "diamonds": 33178,
+      "previousComparable": 30330,
+      "hours": 56.2,
+      "liveDays": 15,
+      "validDays": 14,
+      "agencyDays": 365
+    },
+    {
+      "username": "queenangeltv",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 32552,
+      "previousComparable": 53198,
+      "hours": 59.410000000000004,
+      "liveDays": 21,
+      "validDays": 20,
+      "agencyDays": 205
+    },
+    {
+      "username": "shawty.uk",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 31675,
+      "previousComparable": 21536,
+      "hours": 51.77000000000001,
+      "liveDays": 16,
+      "validDays": 16,
+      "agencyDays": 59
+    },
+    {
+      "username": "theruleofghoul",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 31652,
+      "previousComparable": 9212,
+      "hours": 47.25000000000001,
+      "liveDays": 19,
+      "validDays": 18,
+      "agencyDays": 293
+    },
+    {
+      "username": "kyleh260988",
+      "manager": "Team Carrie",
+      "diamonds": 30944,
+      "previousComparable": 7689,
+      "hours": 98.67000000000002,
+      "liveDays": 21,
+      "validDays": 20,
+      "agencyDays": 61
+    },
+    {
+      "username": "alwenmorris65",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 30725,
+      "previousComparable": 20941,
+      "hours": 34.07,
+      "liveDays": 25,
+      "validDays": 19,
+      "agencyDays": 142
+    },
+    {
+      "username": "johnh946",
+      "manager": "Team Carrie",
+      "diamonds": 29893,
+      "previousComparable": 28567,
+      "hours": 39.49,
+      "liveDays": 21,
+      "validDays": 18,
+      "agencyDays": 105
+    },
+    {
+      "username": "slamth0t",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 29273,
+      "previousComparable": 29376,
+      "hours": 133.69,
+      "liveDays": 27,
+      "validDays": 25,
+      "agencyDays": 141
+    },
+    {
+      "username": "turbotagz",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 27106,
+      "previousComparable": 82514,
+      "hours": 36.879999999999995,
+      "liveDays": 8,
+      "validDays": 7,
+      "agencyDays": 297
+    },
+    {
+      "username": "midnighthuntrx",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 25431,
+      "previousComparable": 38675,
+      "hours": 141.89,
+      "liveDays": 14,
+      "validDays": 14,
+      "agencyDays": 349
+    },
+    {
+      "username": "chris_lgbt99",
+      "manager": "Team Carrie",
+      "diamonds": 25423,
+      "previousComparable": 21241,
+      "hours": 59.17,
+      "liveDays": 21,
+      "validDays": 16,
+      "agencyDays": 98
+    },
+    {
+      "username": "verstimulateddad",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 25183,
+      "previousComparable": 5721,
+      "hours": 154.41,
+      "liveDays": 20,
+      "validDays": 19,
+      "agencyDays": 52
+    },
+    {
+      "username": "ogisgaming1",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 24653,
+      "previousComparable": 47555,
+      "hours": 47.739999999999995,
+      "liveDays": 14,
+      "validDays": 13,
+      "agencyDays": 184
+    },
+    {
+      "username": "itzz_rueban",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 23951,
+      "previousComparable": 34283,
+      "hours": 80.09,
+      "liveDays": 18,
+      "validDays": 17,
+      "agencyDays": 73
+    },
+    {
+      "username": "the_simple_man80",
+      "manager": "Team Astryx",
+      "diamonds": 23697,
+      "previousComparable": 16875,
+      "hours": 63.44999999999999,
+      "liveDays": 18,
+      "validDays": 18,
+      "agencyDays": 144
+    },
+    {
+      "username": "neversawrus",
+      "manager": "Team Astryx",
+      "diamonds": 22985,
+      "previousComparable": 0,
+      "hours": 33.64,
+      "liveDays": 15,
+      "validDays": 13,
+      "agencyDays": 18
+    },
+    {
+      "username": "captainunnecessary",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 22578,
+      "previousComparable": 0,
+      "hours": 52.809999999999995,
+      "liveDays": 6,
+      "validDays": 6,
+      "agencyDays": 8
+    },
+    {
+      "username": "courtsjade14",
+      "manager": "Team Chloechapman014",
+      "diamonds": 22275,
+      "previousComparable": 19814,
+      "hours": 12.83,
+      "liveDays": 17,
+      "validDays": 4,
+      "agencyDays": 128
+    },
+    {
+      "username": "l4d_gaming",
+      "manager": "Team Mattrowland253",
+      "diamonds": 22271,
+      "previousComparable": 0,
+      "hours": 90.52,
+      "liveDays": 19,
+      "validDays": 19,
+      "agencyDays": 22
+    },
+    {
+      "username": "freemangaming27",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 21987,
+      "previousComparable": 0,
+      "hours": 23.43,
+      "liveDays": 12,
+      "validDays": 12,
+      "agencyDays": 30
+    },
+    {
+      "username": "chloe.afterdark",
+      "manager": "Team Astryx",
+      "diamonds": 21328,
+      "previousComparable": 18993,
+      "hours": 20.669999999999995,
+      "liveDays": 8,
+      "validDays": 8,
+      "agencyDays": 99
+    },
+    {
+      "username": "chelsandarchieforever",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 21081,
+      "previousComparable": 10593,
+      "hours": 28.970000000000002,
+      "liveDays": 25,
+      "validDays": 14,
+      "agencyDays": 91
+    },
+    {
+      "username": "glenifarr",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 20937,
+      "previousComparable": 70455,
+      "hours": 39.71,
+      "liveDays": 14,
+      "validDays": 13,
+      "agencyDays": 293
+    },
+    {
+      "username": "amber_newxx",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 20457,
+      "previousComparable": 3383,
+      "hours": 24.68,
+      "liveDays": 15,
+      "validDays": 13,
+      "agencyDays": 92
+    },
+    {
+      "username": "welshsniperuk",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 20239,
+      "previousComparable": 43449,
+      "hours": 126.1,
+      "liveDays": 27,
+      "validDays": 27,
+      "agencyDays": 170
+    },
+    {
+      "username": "cptnbroadside",
+      "manager": "Team Mattrowland253",
+      "diamonds": 19591,
+      "previousComparable": 222,
+      "hours": 65.4,
+      "liveDays": 23,
+      "validDays": 20,
+      "agencyDays": 40
+    },
+    {
+      "username": "juiceontheloose23x",
+      "manager": "Team Mattrowland253",
+      "diamonds": 18981,
+      "previousComparable": 36847,
+      "hours": 60.959999999999994,
+      "liveDays": 20,
+      "validDays": 16,
+      "agencyDays": 118
+    },
+    {
+      "username": "mrjigglebac",
+      "manager": "Team Astryx",
+      "diamonds": 18739,
+      "previousComparable": 25248,
+      "hours": 17.58,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 218
+    },
+    {
+      "username": "ladyupton",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 18570,
+      "previousComparable": 30066,
+      "hours": 58.730000000000004,
+      "liveDays": 14,
+      "validDays": 14,
+      "agencyDays": 113
+    },
+    {
+      "username": "itsnerdyyc",
+      "manager": "Team Mattrowland253",
+      "diamonds": 17989,
+      "previousComparable": 48235,
+      "hours": 34.31,
+      "liveDays": 19,
+      "validDays": 17,
+      "agencyDays": 216
+    },
+    {
+      "username": "kickstarts_x",
+      "manager": "Team Astryx",
+      "diamonds": 16161,
+      "previousComparable": 17094,
+      "hours": 27.119999999999997,
+      "liveDays": 17,
+      "validDays": 13,
+      "agencyDays": 192
+    },
+    {
+      "username": "slygaming26",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 15910,
+      "previousComparable": 23816,
+      "hours": 81.81,
+      "liveDays": 17,
+      "validDays": 17,
+      "agencyDays": 107
+    },
+    {
+      "username": "itzz_xnyxx",
+      "manager": "Team Mattrowland253",
+      "diamonds": 14657,
+      "previousComparable": 18339,
+      "hours": 17.610000000000003,
+      "liveDays": 10,
+      "validDays": 10,
+      "agencyDays": 145
+    },
+    {
+      "username": "ghostface_gaming",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 13986,
+      "previousComparable": 1229,
+      "hours": 37.209999999999994,
+      "liveDays": 12,
+      "validDays": 9,
+      "agencyDays": 218
+    },
+    {
+      "username": "lulureloaded",
+      "manager": "Team Astryx",
+      "diamonds": 13710,
+      "previousComparable": 46971,
+      "hours": 56.07,
+      "liveDays": 15,
+      "validDays": 14,
+      "agencyDays": 158
+    },
+    {
+      "username": "benw2003_23xo",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 13618,
+      "previousComparable": 5,
+      "hours": 87.06,
+      "liveDays": 29,
+      "validDays": 25,
+      "agencyDays": 34
+    },
+    {
+      "username": "sonofanarchygaming0",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 13591,
+      "previousComparable": 67978,
+      "hours": 41.81,
+      "liveDays": 15,
+      "validDays": 14,
+      "agencyDays": 156
+    },
+    {
+      "username": "balmyhercules94",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 13478,
+      "previousComparable": 42646,
+      "hours": 8.38,
+      "liveDays": 8,
+      "validDays": 4,
+      "agencyDays": 197
+    },
+    {
+      "username": "evalilyox",
+      "manager": "Team Nick",
+      "diamonds": 12900,
+      "previousComparable": 15004,
+      "hours": 41.050000000000004,
+      "liveDays": 28,
+      "validDays": 14,
+      "agencyDays": 186
+    },
+    {
+      "username": "grandad.buppy",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 12669,
+      "previousComparable": 70090,
+      "hours": 82.57999999999998,
+      "liveDays": 27,
+      "validDays": 22,
+      "agencyDays": 92
+    },
+    {
+      "username": "elliemasterss_15",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 12269,
+      "previousComparable": 56367,
+      "hours": 49.92,
+      "liveDays": 27,
+      "validDays": 25,
+      "agencyDays": 76
+    },
+    {
+      "username": "stitchworkmatt",
+      "manager": "Team Mattrowland253",
+      "diamonds": 12260,
+      "previousComparable": 15909,
+      "hours": 28.370000000000005,
+      "liveDays": 11,
+      "validDays": 11,
+      "agencyDays": 348
+    },
+    {
+      "username": "bagzey_",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 12220,
+      "previousComparable": 0,
+      "hours": 151.12999999999994,
+      "liveDays": 21,
+      "validDays": 18,
+      "agencyDays": 27
+    },
+    {
+      "username": "charlis_valley",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 12074,
+      "previousComparable": 27199,
+      "hours": 37.01,
+      "liveDays": 11,
+      "validDays": 10,
+      "agencyDays": 126
+    },
+    {
+      "username": "alphawolffe92",
+      "manager": "Team Astryx",
+      "diamonds": 11869,
+      "previousComparable": 0,
+      "hours": 27.17,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 15
+    },
+    {
+      "username": "angrycabbage88",
+      "manager": "Team Mattrowland253",
+      "diamonds": 11818,
+      "previousComparable": 12542,
+      "hours": 93.66,
+      "liveDays": 21,
+      "validDays": 16,
+      "agencyDays": 72
+    },
+    {
+      "username": "maskedgamer08",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 11120,
+      "previousComparable": 20786,
+      "hours": 105.43999999999998,
+      "liveDays": 26,
+      "validDays": 24,
+      "agencyDays": 91
+    },
+    {
+      "username": "pissedasusual",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 11117,
+      "previousComparable": 7525,
+      "hours": 143.83,
+      "liveDays": 26,
+      "validDays": 25,
+      "agencyDays": 151
+    },
+    {
+      "username": "epicgamerz129",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 10969,
+      "previousComparable": 5724,
+      "hours": 36.28,
+      "liveDays": 13,
+      "validDays": 12,
+      "agencyDays": 100
+    },
+    {
+      "username": "itznerraw",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 10391,
+      "previousComparable": 23965,
+      "hours": 125.84000000000002,
+      "liveDays": 23,
+      "validDays": 23,
+      "agencyDays": 86
+    },
+    {
+      "username": "xinoaz",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 10176,
+      "previousComparable": 19563,
+      "hours": 198.27000000000004,
+      "liveDays": 29,
+      "validDays": 28,
+      "agencyDays": 76
+    },
+    {
+      "username": "jamivx1",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 10053,
+      "previousComparable": 9106,
+      "hours": 104.88,
+      "liveDays": 22,
+      "validDays": 21,
+      "agencyDays": 97
+    },
+    {
+      "username": "janemasters1",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 9749,
+      "previousComparable": 1010,
+      "hours": 11.8,
+      "liveDays": 20,
+      "validDays": 9,
+      "agencyDays": 49
+    },
+    {
+      "username": "tarajane1524",
+      "manager": "Team Nick",
+      "diamonds": 9595,
+      "previousComparable": 3684,
+      "hours": 2.3699999999999997,
+      "liveDays": 3,
+      "validDays": 1,
+      "agencyDays": 146
+    },
+    {
+      "username": "scaryterrylive07",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 9549,
+      "previousComparable": 9218,
+      "hours": 94.32999999999998,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 150
+    },
+    {
+      "username": "sebachu999",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 9540,
+      "previousComparable": 27780,
+      "hours": 32.96,
+      "liveDays": 11,
+      "validDays": 11,
+      "agencyDays": 205
+    },
+    {
+      "username": "cieran_muir27",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 9525,
+      "previousComparable": 1159,
+      "hours": 75.47,
+      "liveDays": 26,
+      "validDays": 23,
+      "agencyDays": 37
+    },
+    {
+      "username": "bigdadgaming",
+      "manager": "Team Astryx",
+      "diamonds": 9045,
+      "previousComparable": 15730,
+      "hours": 52.28999999999999,
+      "liveDays": 15,
+      "validDays": 13,
+      "agencyDays": 201
+    },
+    {
+      "username": "imbigtoucan",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 8698,
+      "previousComparable": 94,
+      "hours": 7.329999999999999,
+      "liveDays": 6,
+      "validDays": 4,
+      "agencyDays": 397
+    },
+    {
+      "username": "_bainesyyyyx",
+      "manager": "Team Carrie",
+      "diamonds": 8628,
+      "previousComparable": 0,
+      "hours": 8.17,
+      "liveDays": 2,
+      "validDays": 2,
+      "agencyDays": 5
+    },
+    {
+      "username": "tactical_unit101",
+      "manager": "Team Nick",
+      "diamonds": 8516,
+      "previousComparable": 0,
+      "hours": 34.440000000000005,
+      "liveDays": 10,
+      "validDays": 9,
+      "agencyDays": 12
+    },
+    {
+      "username": "yorkshireyetii",
+      "manager": "Team Mattrowland253",
+      "diamonds": 8500,
+      "previousComparable": 10434,
+      "hours": 42.989999999999995,
+      "liveDays": 12,
+      "validDays": 9,
+      "agencyDays": 107
+    },
+    {
+      "username": "mrlankyj",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 7791,
+      "previousComparable": 20957,
+      "hours": 47.43,
+      "liveDays": 21,
+      "validDays": 15,
+      "agencyDays": 114
+    },
+    {
+      "username": "sarahbp89",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 7668,
+      "previousComparable": 4439,
+      "hours": 82.64999999999999,
+      "liveDays": 26,
+      "validDays": 25,
+      "agencyDays": 185
+    },
+    {
+      "username": "aidanhatcher1",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 7534,
+      "previousComparable": 11219,
+      "hours": 13.959999999999999,
+      "liveDays": 16,
+      "validDays": 4,
+      "agencyDays": 69
+    },
+    {
+      "username": "itz_tiernan",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 7507,
+      "previousComparable": 18422,
+      "hours": 27.050000000000004,
+      "liveDays": 15,
+      "validDays": 8,
+      "agencyDays": 66
+    },
+    {
+      "username": "dylanb6984",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 7396,
+      "previousComparable": 5065,
+      "hours": 15.04,
+      "liveDays": 17,
+      "validDays": 3,
+      "agencyDays": 59
+    },
+    {
+      "username": "davjacsam",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 7324,
+      "previousComparable": 0,
+      "hours": 21.44,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 44
+    },
+    {
+      "username": "sgtgramps",
+      "manager": "Team Astryx",
+      "diamonds": 7231,
+      "previousComparable": 0,
+      "hours": 5.85,
+      "liveDays": 3,
+      "validDays": 3,
+      "agencyDays": 241
+    },
+    {
+      "username": "emilyoverton865",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 6932,
+      "previousComparable": 3379,
+      "hours": 5.11,
+      "liveDays": 8,
+      "validDays": 4,
+      "agencyDays": 179
+    },
+    {
+      "username": "no1fitzy",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 6707,
+      "previousComparable": 1687,
+      "hours": 114.97,
+      "liveDays": 24,
+      "validDays": 18,
+      "agencyDays": 266
+    },
+    {
+      "username": "codexsystems",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 6605,
+      "previousComparable": 2356,
+      "hours": 22.01,
+      "liveDays": 11,
+      "validDays": 9,
+      "agencyDays": 234
+    },
+    {
+      "username": "bondedfx",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 6393,
+      "previousComparable": 1712,
+      "hours": 83.86999999999999,
+      "liveDays": 21,
+      "validDays": 17,
+      "agencyDays": 188
+    },
+    {
+      "username": "nekro858",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 6238,
+      "previousComparable": 4075,
+      "hours": 19.580000000000002,
+      "liveDays": 10,
+      "validDays": 10,
+      "agencyDays": 191
+    },
+    {
+      "username": "tkosimracing",
+      "manager": "Team Nick",
+      "diamonds": 6189,
+      "previousComparable": 8368,
+      "hours": 31.67,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 66
+    },
+    {
+      "username": "that.mum.over.there",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 6187,
+      "previousComparable": 10683,
+      "hours": 19.950000000000003,
+      "liveDays": 13,
+      "validDays": 12,
+      "agencyDays": 266
+    },
+    {
+      "username": "ronsherer2",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 5853,
+      "previousComparable": 2889,
+      "hours": 37.300000000000004,
+      "liveDays": 25,
+      "validDays": 21,
+      "agencyDays": 69
+    },
+    {
+      "username": "alfpea",
+      "manager": "Team Itsriverlea1",
+      "diamonds": 5742,
+      "previousComparable": 0,
+      "hours": 14.73,
+      "liveDays": 6,
+      "validDays": 6,
+      "agencyDays": 16
+    },
+    {
+      "username": "jordanjones759",
+      "manager": "Team Carrie",
+      "diamonds": 5705,
+      "previousComparable": 4354,
+      "hours": 0.84,
+      "liveDays": 19,
+      "validDays": 0,
+      "agencyDays": 82
+    },
+    {
+      "username": "leannebasslineduck",
+      "manager": "Team Carrie",
+      "diamonds": 5231,
+      "previousComparable": 1888,
+      "hours": 40.629999999999995,
+      "liveDays": 26,
+      "validDays": 26,
+      "agencyDays": 44
+    },
+    {
+      "username": "womanlikedanii",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 4977,
+      "previousComparable": 1954,
+      "hours": 18.93,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 236
+    },
+    {
+      "username": "wdbc_irish_rebel",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 4969,
+      "previousComparable": 8363,
+      "hours": 158.32000000000002,
+      "liveDays": 28,
+      "validDays": 28,
+      "agencyDays": 272
+    },
+    {
+      "username": "enrobso30",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 4875,
+      "previousComparable": 15867,
+      "hours": 29.74,
+      "liveDays": 9,
+      "validDays": 9,
+      "agencyDays": 70
+    },
+    {
+      "username": "xobabygirlox",
+      "manager": "Team Mattrowland253",
+      "diamonds": 4533,
+      "previousComparable": 60434,
+      "hours": 31.36,
+      "liveDays": 12,
+      "validDays": 11,
+      "agencyDays": 103
+    },
+    {
+      "username": "phil7645",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 4257,
+      "previousComparable": 4517,
+      "hours": 11.809999999999999,
+      "liveDays": 19,
+      "validDays": 6,
+      "agencyDays": 145
+    },
+    {
+      "username": "mostlyghostly_1",
+      "manager": "Team Astryx",
+      "diamonds": 3869,
+      "previousComparable": 12435,
+      "hours": 21.419999999999998,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 117
+    },
+    {
+      "username": "joestanton05",
+      "manager": "Team Carrie",
+      "diamonds": 3838,
+      "previousComparable": 0,
+      "hours": 4.25,
+      "liveDays": 2,
+      "validDays": 2,
+      "agencyDays": 18
+    },
+    {
+      "username": "patshillings",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3757,
+      "previousComparable": 720,
+      "hours": 74.38000000000001,
+      "liveDays": 29,
+      "validDays": 29,
+      "agencyDays": 188
+    },
+    {
+      "username": "thefatdadplays",
+      "manager": "Team Mattrowland253",
+      "diamonds": 3662,
+      "previousComparable": 14732,
+      "hours": 6.159999999999999,
+      "liveDays": 4,
+      "validDays": 4,
+      "agencyDays": 85
+    },
+    {
+      "username": "bruisedcucumber93",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3659,
+      "previousComparable": 0,
+      "hours": 11.25,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 28
+    },
+    {
+      "username": "ftpragequit",
+      "manager": "Team Astryx",
+      "diamonds": 3614,
+      "previousComparable": 4772,
+      "hours": 5.359999999999999,
+      "liveDays": 5,
+      "validDays": 2,
+      "agencyDays": 132
+    },
+    {
+      "username": "lyss_the_snail",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3537,
+      "previousComparable": 5242,
+      "hours": 35.59,
+      "liveDays": 12,
+      "validDays": 11,
+      "agencyDays": 189
+    },
+    {
+      "username": "bpeakyy",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3482,
+      "previousComparable": 7287,
+      "hours": 19.53,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 234
+    },
+    {
+      "username": "meganmariehebron2000",
+      "manager": "Team Mattrowland253",
+      "diamonds": 3390,
+      "previousComparable": 2480,
+      "hours": 49.67999999999999,
+      "liveDays": 17,
+      "validDays": 15,
+      "agencyDays": 63
+    },
+    {
+      "username": "cjmgaming",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3338,
+      "previousComparable": 5050,
+      "hours": 58.08,
+      "liveDays": 21,
+      "validDays": 19,
+      "agencyDays": 148
+    },
+    {
+      "username": "cloudyzgames",
+      "manager": "Team Astryx",
+      "diamonds": 3161,
+      "previousComparable": 10786,
+      "hours": 11.31,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 59
+    },
+    {
+      "username": "minigazz",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 3044,
+      "previousComparable": 14041,
+      "hours": 83.69000000000001,
+      "liveDays": 24,
+      "validDays": 24,
+      "agencyDays": 97
+    },
+    {
+      "username": "sinthehometeamheroes",
+      "manager": "Team Nick",
+      "diamonds": 3019,
+      "previousComparable": 0,
+      "hours": 6.82,
+      "liveDays": 4,
+      "validDays": 3,
+      "agencyDays": 9
+    },
+    {
+      "username": "kraken25000",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2988,
+      "previousComparable": 1114,
+      "hours": 28.729999999999997,
+      "liveDays": 8,
+      "validDays": 8,
+      "agencyDays": 213
+    },
+    {
+      "username": "stockportgamer",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2967,
+      "previousComparable": 4897,
+      "hours": 6.4799999999999995,
+      "liveDays": 3,
+      "validDays": 3,
+      "agencyDays": 156
+    },
+    {
+      "username": "dan_iow_lad",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 2940,
+      "previousComparable": 1196,
+      "hours": 23.06,
+      "liveDays": 24,
+      "validDays": 19,
+      "agencyDays": 78
+    },
+    {
+      "username": "stego.spencerx",
+      "manager": "Team Carrie",
+      "diamonds": 2783,
+      "previousComparable": 0,
+      "hours": 14.770000000000001,
+      "liveDays": 6,
+      "validDays": 5,
+      "agencyDays": 117
+    },
+    {
+      "username": "badger_army",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2774,
+      "previousComparable": 3028,
+      "hours": 6.45,
+      "liveDays": 3,
+      "validDays": 2,
+      "agencyDays": 92
+    },
+    {
+      "username": "d4ry1dix0n23",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 2721,
+      "previousComparable": 0,
+      "hours": 59.23000000000001,
+      "liveDays": 22,
+      "validDays": 19,
+      "agencyDays": 26
+    },
+    {
+      "username": "khaoticfamily",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 2671,
+      "previousComparable": 1724,
+      "hours": 20.669999999999998,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 63
+    },
+    {
+      "username": "wrxghty11",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2554,
+      "previousComparable": 8717,
+      "hours": 18.48,
+      "liveDays": 11,
+      "validDays": 7,
+      "agencyDays": 92
+    },
+    {
+      "username": "gtatipstrickslocations",
+      "manager": "Team Astryx",
+      "diamonds": 2525,
+      "previousComparable": 4359,
+      "hours": 57.9,
+      "liveDays": 17,
+      "validDays": 11,
+      "agencyDays": 151
+    },
+    {
+      "username": "masdamondi",
+      "manager": "Team Astryx",
+      "diamonds": 2485,
+      "previousComparable": 6421,
+      "hours": 41.09,
+      "liveDays": 15,
+      "validDays": 14,
+      "agencyDays": 149
+    },
+    {
+      "username": "juggssy",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 2471,
+      "previousComparable": 21831,
+      "hours": 3.63,
+      "liveDays": 5,
+      "validDays": 2,
+      "agencyDays": 394
+    },
+    {
+      "username": "dantheduck26",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2067,
+      "previousComparable": 7840,
+      "hours": 10.76,
+      "liveDays": 5,
+      "validDays": 5,
+      "agencyDays": 81
+    },
+    {
+      "username": "josharr55",
+      "manager": "Team Carrie",
+      "diamonds": 1983,
+      "previousComparable": 0,
+      "hours": 20.66,
+      "liveDays": 13,
+      "validDays": 9,
+      "agencyDays": 15
+    },
+    {
+      "username": "bradleytanner583",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 1971,
+      "previousComparable": 5946,
+      "hours": 14.59,
+      "liveDays": 10,
+      "validDays": 9,
+      "agencyDays": 65
+    },
+    {
+      "username": "bundojr",
+      "manager": "Team Astryx",
+      "diamonds": 1943,
+      "previousComparable": 0,
+      "hours": 4.18,
+      "liveDays": 3,
+      "validDays": 2,
+      "agencyDays": 99
+    },
+    {
+      "username": "madshooterpro",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1905,
+      "previousComparable": 5569,
+      "hours": 90.27000000000001,
+      "liveDays": 19,
+      "validDays": 17,
+      "agencyDays": 176
+    },
+    {
+      "username": "davidwallis69",
+      "manager": "Team Nick",
+      "diamonds": 1873,
+      "previousComparable": 6245,
+      "hours": 49.220000000000006,
+      "liveDays": 13,
+      "validDays": 12,
+      "agencyDays": 128
+    },
+    {
+      "username": "aelrixx_",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1798,
+      "previousComparable": 17239,
+      "hours": 6.38,
+      "liveDays": 5,
+      "validDays": 3,
+      "agencyDays": 56
+    },
+    {
+      "username": "8bit_emm",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1767,
+      "previousComparable": 3239,
+      "hours": 13.549999999999999,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 91
+    },
+    {
+      "username": "rockguitaristrespawn",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1647,
+      "previousComparable": 196,
+      "hours": 45.67,
+      "liveDays": 28,
+      "validDays": 20,
+      "agencyDays": 125
+    },
+    {
+      "username": "spicywater5234",
+      "manager": "Team Astryx",
+      "diamonds": 1647,
+      "previousComparable": 0,
+      "hours": 7.500000000000001,
+      "liveDays": 4,
+      "validDays": 3,
+      "agencyDays": 164
+    },
+    {
+      "username": "mrnadesgaming",
+      "manager": "Team Astryx",
+      "diamonds": 1572,
+      "previousComparable": 1116,
+      "hours": 5.59,
+      "liveDays": 2,
+      "validDays": 2,
+      "agencyDays": 241
+    },
+    {
+      "username": "geeeertcha",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1523,
+      "previousComparable": 1847,
+      "hours": 37.05,
+      "liveDays": 15,
+      "validDays": 13,
+      "agencyDays": 135
+    },
+    {
+      "username": "lucifersdollyxo",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 1504,
+      "previousComparable": 2134,
+      "hours": 1.55,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 321
+    },
+    {
+      "username": "lilmissmaudi5",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1463,
+      "previousComparable": 318,
+      "hours": 41.79,
+      "liveDays": 19,
+      "validDays": 16,
+      "agencyDays": 206
+    },
+    {
+      "username": "ljr2701",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 1463,
+      "previousComparable": 5518,
+      "hours": 25.32,
+      "liveDays": 16,
+      "validDays": 8,
+      "agencyDays": 56
+    },
+    {
+      "username": "owen28990",
+      "manager": "Team Nick",
+      "diamonds": 1389,
+      "previousComparable": 111665,
+      "hours": 1.54,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 170
+    },
+    {
+      "username": "icequeen19951",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1368,
+      "previousComparable": 1815,
+      "hours": 20.03,
+      "liveDays": 19,
+      "validDays": 10,
+      "agencyDays": 104
+    },
+    {
+      "username": "lowri.roberts",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 1301,
+      "previousComparable": 1236,
+      "hours": 9.960000000000003,
+      "liveDays": 14,
+      "validDays": 7,
+      "agencyDays": 112
+    },
+    {
+      "username": "pidgeknight",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 1264,
+      "previousComparable": 6075,
+      "hours": 27.43,
+      "liveDays": 10,
+      "validDays": 8,
+      "agencyDays": 181
+    },
+    {
+      "username": "enzorussorp",
+      "manager": "Team Astryx",
+      "diamonds": 1255,
+      "previousComparable": 11730,
+      "hours": 5.3,
+      "liveDays": 5,
+      "validDays": 3,
+      "agencyDays": 76
+    },
+    {
+      "username": "thepokemillennial",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 1253,
+      "previousComparable": 261,
+      "hours": 15.569999999999999,
+      "liveDays": 9,
+      "validDays": 9,
+      "agencyDays": 399
+    },
+    {
+      "username": "jiggyly_tits",
+      "manager": "Team Chloechapman014",
+      "diamonds": 1231,
+      "previousComparable": 0,
+      "hours": 4.96,
+      "liveDays": 11,
+      "validDays": 1,
+      "agencyDays": 36
+    },
+    {
+      "username": "cynocles",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1213,
+      "previousComparable": 11,
+      "hours": 72.94,
+      "liveDays": 19,
+      "validDays": 16,
+      "agencyDays": 347
+    },
+    {
+      "username": "xiiifr3sh",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 1203,
+      "previousComparable": 1434,
+      "hours": 3.4899999999999998,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 398
+    },
+    {
+      "username": "postie83",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1147,
+      "previousComparable": 1012,
+      "hours": 40.38,
+      "liveDays": 11,
+      "validDays": 11,
+      "agencyDays": 282
+    },
+    {
+      "username": "archivezuk",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 1146,
+      "previousComparable": 624,
+      "hours": 9.040000000000001,
+      "liveDays": 8,
+      "validDays": 3,
+      "agencyDays": 131
+    },
+    {
+      "username": "jax1viper",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1047,
+      "previousComparable": 7189,
+      "hours": 50.94999999999999,
+      "liveDays": 17,
+      "validDays": 16,
+      "agencyDays": 91
+    },
+    {
+      "username": "inkedbarber97",
+      "manager": "Team Carrie",
+      "diamonds": 1037,
+      "previousComparable": 692,
+      "hours": 20.46,
+      "liveDays": 15,
+      "validDays": 8,
+      "agencyDays": 123
+    },
+    {
+      "username": "chrissywakeup570",
+      "manager": "Team Carrie",
+      "diamonds": 1002,
+      "previousComparable": 0,
+      "hours": 1.01,
+      "liveDays": 3,
+      "validDays": 0,
+      "agencyDays": 14
+    },
+    {
+      "username": "muzzaa__",
+      "manager": "Team Astryx",
+      "diamonds": 930,
+      "previousComparable": 0,
+      "hours": 1.62,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 124
+    },
+    {
+      "username": "justthatdad_",
+      "manager": "Team Astryx",
+      "diamonds": 895,
+      "previousComparable": 7719,
+      "hours": 30.66,
+      "liveDays": 13,
+      "validDays": 12,
+      "agencyDays": 201
+    },
+    {
+      "username": "clairedunne1740",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 878,
+      "previousComparable": 1998,
+      "hours": 26.46,
+      "liveDays": 11,
+      "validDays": 10,
+      "agencyDays": 384
+    },
+    {
+      "username": "nateorplate",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 875,
+      "previousComparable": 1435,
+      "hours": 16.35,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 262
+    },
+    {
+      "username": "sophiescosygames",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 821,
+      "previousComparable": 916,
+      "hours": 19.55,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 235
+    },
+    {
+      "username": "respawn_and_rough",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 792,
+      "previousComparable": 2406,
+      "hours": 4.1,
+      "liveDays": 3,
+      "validDays": 2,
+      "agencyDays": 97
+    },
+    {
+      "username": "wayyydj",
+      "manager": "Team Carrie",
+      "diamonds": 781,
+      "previousComparable": 4938,
+      "hours": 16.43,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 87
+    },
+    {
+      "username": "itzz_sxlar",
+      "manager": "Team Mattrowland253",
+      "diamonds": 711,
+      "previousComparable": 9744,
+      "hours": 3.45,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 101
+    },
+    {
+      "username": "caz5689xo",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 684,
+      "previousComparable": 0,
+      "hours": 14.13,
+      "liveDays": 13,
+      "validDays": 6,
+      "agencyDays": 19
+    },
+    {
+      "username": "kaijutokk",
+      "manager": "Team Mattrowland253",
+      "diamonds": 674,
+      "previousComparable": 1478,
+      "hours": 16.01,
+      "liveDays": 8,
+      "validDays": 6,
+      "agencyDays": 117
+    },
+    {
+      "username": "ghostairsoftt",
+      "manager": "Team Astryx",
+      "diamonds": 668,
+      "previousComparable": 0,
+      "hours": 16.78,
+      "liveDays": 5,
+      "validDays": 5,
+      "agencyDays": 100
+    },
+    {
+      "username": "mrfiveo",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 656,
+      "previousComparable": 516,
+      "hours": 16.769999999999996,
+      "liveDays": 9,
+      "validDays": 8,
+      "agencyDays": 103
+    },
+    {
+      "username": "rob.tuffery",
+      "manager": "Team Chloechapman014",
+      "diamonds": 563,
+      "previousComparable": 0,
+      "hours": 7.24,
+      "liveDays": 5,
+      "validDays": 2,
+      "agencyDays": 11
+    },
+    {
+      "username": "xrxgames",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 563,
+      "previousComparable": 393,
+      "hours": 26.7,
+      "liveDays": 8,
+      "validDays": 8,
+      "agencyDays": 169
+    },
+    {
+      "username": "1freyawinter",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 542,
+      "previousComparable": 12263,
+      "hours": 0.39,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 223
+    },
+    {
+      "username": "imfiizzl1",
+      "manager": "Team Nick",
+      "diamonds": 522,
+      "previousComparable": 0,
+      "hours": 57.61000000000001,
+      "liveDays": 13,
+      "validDays": 13,
+      "agencyDays": 21
+    },
+    {
+      "username": "jayteewsn",
+      "manager": "Team Astryx",
+      "diamonds": 518,
+      "previousComparable": 2805,
+      "hours": 2.74,
+      "liveDays": 7,
+      "validDays": 1,
+      "agencyDays": 133
+    },
+    {
+      "username": "rich35ukuk",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 493,
+      "previousComparable": 3470,
+      "hours": 15.24,
+      "liveDays": 7,
+      "validDays": 7,
+      "agencyDays": 190
+    },
+    {
+      "username": "viiezv",
+      "manager": "Team Astryx",
+      "diamonds": 485,
+      "previousComparable": 8261,
+      "hours": 13.1,
+      "liveDays": 13,
+      "validDays": 7,
+      "agencyDays": 242
+    },
+    {
+      "username": "xmysticmuse3",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 476,
+      "previousComparable": 4025,
+      "hours": 7.67,
+      "liveDays": 3,
+      "validDays": 3,
+      "agencyDays": 52
+    },
+    {
+      "username": "billy_869_",
+      "manager": "Team Astryx",
+      "diamonds": 379,
+      "previousComparable": 253,
+      "hours": 46.17,
+      "liveDays": 19,
+      "validDays": 15,
+      "agencyDays": 92
+    },
+    {
+      "username": "megankd05",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 371,
+      "previousComparable": 1545,
+      "hours": 7,
+      "liveDays": 4,
+      "validDays": 3,
+      "agencyDays": 119
+    },
+    {
+      "username": "matt_gaming80",
+      "manager": "Team Astryx",
+      "diamonds": 368,
+      "previousComparable": 1487,
+      "hours": 62.57000000000001,
+      "liveDays": 14,
+      "validDays": 14,
+      "agencyDays": 227
+    },
+    {
+      "username": "soph04x0",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 350,
+      "previousComparable": 504,
+      "hours": 4.1000000000000005,
+      "liveDays": 6,
+      "validDays": 1,
+      "agencyDays": 57
+    },
+    {
+      "username": "astro_nebula_",
+      "manager": "Team Astryx",
+      "diamonds": 313,
+      "previousComparable": 0,
+      "hours": 0.8,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 22
+    },
+    {
+      "username": "cainzywez",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 311,
+      "previousComparable": 155,
+      "hours": 17.14,
+      "liveDays": 4,
+      "validDays": 4,
+      "agencyDays": 399
+    },
+    {
+      "username": "emzlisle",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 303,
+      "previousComparable": 0,
+      "hours": 1.11,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 22
+    },
+    {
+      "username": "kgshadowzplays",
+      "manager": "Team Astryx",
+      "diamonds": 303,
+      "previousComparable": 584,
+      "hours": 4.96,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 106
+    },
+    {
+      "username": "carrotnibbler58",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 228,
+      "previousComparable": 5,
+      "hours": 9.3,
+      "liveDays": 5,
+      "validDays": 5,
+      "agencyDays": 119
+    },
+    {
+      "username": "jamiekealofficial",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 210,
+      "previousComparable": 400,
+      "hours": 28.550000000000004,
+      "liveDays": 15,
+      "validDays": 12,
+      "agencyDays": 400
+    },
+    {
+      "username": "evenspartangames",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 207,
+      "previousComparable": 0,
+      "hours": 14.599999999999998,
+      "liveDays": 7,
+      "validDays": 5,
+      "agencyDays": 19
+    },
+    {
+      "username": "itz_ninsaa",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 207,
+      "previousComparable": 77,
+      "hours": 2.43,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 97
+    },
+    {
+      "username": "steffan.lewis1315",
+      "manager": "Team Carrie",
+      "diamonds": 199,
+      "previousComparable": 0,
+      "hours": 0.58,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 3
+    },
+    {
+      "username": "keolake1",
+      "manager": "Team Itsriverlea1",
+      "diamonds": 188,
+      "previousComparable": 0,
+      "hours": 1.38,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 5
+    },
+    {
+      "username": "fc24toglory18",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 184,
+      "previousComparable": 495,
+      "hours": 11.290000000000001,
+      "liveDays": 15,
+      "validDays": 5,
+      "agencyDays": 54
+    },
+    {
+      "username": "blazing_joker",
+      "manager": "Team Mattrowland253",
+      "diamonds": 153,
+      "previousComparable": 4980,
+      "hours": 3.36,
+      "liveDays": 2,
+      "validDays": 2,
+      "agencyDays": 83
+    },
+    {
+      "username": "alex.clarke29",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 144,
+      "previousComparable": 0,
+      "hours": 29.08,
+      "liveDays": 8,
+      "validDays": 8,
+      "agencyDays": 17
+    },
+    {
+      "username": "jamjars215",
+      "manager": "Team Mattrowland253",
+      "diamonds": 123,
+      "previousComparable": 0,
+      "hours": 1.99,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 5
+    },
+    {
+      "username": "grantplayysgames",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 122,
+      "previousComparable": 1,
+      "hours": 45.220000000000006,
+      "liveDays": 15,
+      "validDays": 15,
+      "agencyDays": 172
+    },
+    {
+      "username": "kaydkamara",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 121,
+      "previousComparable": 1110,
+      "hours": 35.74,
+      "liveDays": 13,
+      "validDays": 10,
+      "agencyDays": 242
+    },
+    {
+      "username": "scottishhaggis",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 110,
+      "previousComparable": 0,
+      "hours": 6.1,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 5
+    },
+    {
+      "username": "deadlywar03",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 102,
+      "previousComparable": 3485,
+      "hours": 28.49,
+      "liveDays": 15,
+      "validDays": 14,
+      "agencyDays": 400
+    },
+    {
+      "username": "tinkybellgaming909",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 99,
+      "previousComparable": 0,
+      "hours": 2.94,
+      "liveDays": 2,
+      "validDays": 2,
+      "agencyDays": 174
+    },
+    {
+      "username": "tattooed_oaks",
+      "manager": "Team Chloechapman014",
+      "diamonds": 94,
+      "previousComparable": 0,
+      "hours": 13.25,
+      "liveDays": 5,
+      "validDays": 3,
+      "agencyDays": 9
+    },
+    {
+      "username": "itsdraihd",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 89,
+      "previousComparable": 4282,
+      "hours": 4.33,
+      "liveDays": 3,
+      "validDays": 3,
+      "agencyDays": 59
+    },
+    {
+      "username": "codythayer25",
+      "manager": "Team Mattrowland253",
+      "diamonds": 84,
+      "previousComparable": 0,
+      "hours": 6.23,
+      "liveDays": 3,
+      "validDays": 3,
+      "agencyDays": 9
+    },
+    {
+      "username": "thepointychin",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 68,
+      "previousComparable": 57,
+      "hours": 14.16,
+      "liveDays": 4,
+      "validDays": 4,
+      "agencyDays": 83
+    },
+    {
+      "username": "tinarobertson16",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 53,
+      "previousComparable": 875,
+      "hours": 0,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 158
+    },
+    {
+      "username": "carguy09_2",
+      "manager": "Team Nick",
+      "diamonds": 51,
+      "previousComparable": 0,
+      "hours": 8.53,
+      "liveDays": 7,
+      "validDays": 4,
+      "agencyDays": 33
+    },
+    {
+      "username": "snovvtrooper",
+      "manager": "Team Carrie",
+      "diamonds": 49,
+      "previousComparable": 67,
+      "hours": 2.9699999999999998,
+      "liveDays": 4,
+      "validDays": 1,
+      "agencyDays": 105
+    },
+    {
+      "username": "captainmarkv1",
+      "manager": "Team Astryx",
+      "diamonds": 41,
+      "previousComparable": 1711,
+      "hours": 47.29000000000001,
+      "liveDays": 20,
+      "validDays": 15,
+      "agencyDays": 234
+    },
+    {
+      "username": "luciferzvoidx",
+      "manager": "Team Xxob4byg1rloxx",
+      "diamonds": 40,
+      "previousComparable": 0,
+      "hours": 1.5699999999999998,
+      "liveDays": 2,
+      "validDays": 0,
+      "agencyDays": 5
+    },
+    {
+      "username": "wasabegamin",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 26,
+      "previousComparable": 94,
+      "hours": 22.7,
+      "liveDays": 14,
+      "validDays": 10,
+      "agencyDays": 239
+    },
+    {
+      "username": "jay_lufc93",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 15,
+      "previousComparable": 358,
+      "hours": 58.49,
+      "liveDays": 15,
+      "validDays": 13,
+      "agencyDays": 206
+    },
+    {
+      "username": "999trix_",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 15,
+      "previousComparable": 85,
+      "hours": 0,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 105
+    },
+    {
+      "username": "theoneandonlyharibokidd",
+      "manager": "Team Chloechapman014",
+      "diamonds": 11,
+      "previousComparable": 0,
+      "hours": 2.0700000000000003,
+      "liveDays": 3,
+      "validDays": 1,
+      "agencyDays": 10
+    },
+    {
+      "username": "coco_fever",
+      "manager": "Team Astryx",
+      "diamonds": 10,
+      "previousComparable": 5562,
+      "hours": 14.489999999999998,
+      "liveDays": 8,
+      "validDays": 5,
+      "agencyDays": 60
+    },
+    {
+      "username": "lofttomari",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 9,
+      "previousComparable": 239,
+      "hours": 15.350000000000001,
+      "liveDays": 7,
+      "validDays": 6,
+      "agencyDays": 119
+    },
+    {
+      "username": "benji.on.tiktok",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 8,
+      "previousComparable": 959,
+      "hours": 2.34,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 283
+    },
+    {
+      "username": "aprilaries650",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 7,
+      "previousComparable": 1198,
+      "hours": 2.01,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 114
+    },
+    {
+      "username": "flipbookgaming",
+      "manager": "Team Astryx",
+      "diamonds": 6,
+      "previousComparable": 376,
+      "hours": 43.53,
+      "liveDays": 9,
+      "validDays": 9,
+      "agencyDays": 186
+    },
+    {
+      "username": "lawlesskj",
+      "manager": "Team Chloechapman014",
+      "diamonds": 6,
+      "previousComparable": 0,
+      "hours": 1.46,
+      "liveDays": 1,
+      "validDays": 1,
+      "agencyDays": 3
+    },
+    {
+      "username": "gamervet9",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 4,
+      "previousComparable": 67,
+      "hours": 2.79,
+      "liveDays": 3,
+      "validDays": 2,
+      "agencyDays": 283
+    },
+    {
+      "username": "toddytokky22",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 3,
+      "previousComparable": 0,
+      "hours": 0.08,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 3
+    },
+    {
+      "username": "tvp_trip",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 2,
+      "previousComparable": 0,
+      "hours": 0.15,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 202
+    },
+    {
+      "username": "queeniek90",
+      "manager": "Team Byrnegemmaicloudcom",
+      "diamonds": 2,
+      "previousComparable": 0,
+      "hours": 0.61,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 17
+    },
+    {
+      "username": "gaming.on.me.tod",
+      "manager": "Team Astryx",
+      "diamonds": 1,
+      "previousComparable": 0,
+      "hours": 2.3,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 159
+    },
+    {
+      "username": "rynamosbabygirlttv",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 1,
+      "previousComparable": 0,
+      "hours": 11.649999999999999,
+      "liveDays": 6,
+      "validDays": 4,
+      "agencyDays": 117
+    },
+    {
+      "username": "crawty",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 5
+    },
+    {
+      "username": "thekursedeggy",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 26
+    },
+    {
+      "username": "mistyfivem",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 86
+    },
+    {
+      "username": "egcenigma88",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 136,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 397
+    },
+    {
+      "username": "chilledmac",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 158,
+      "hours": 0.45,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 58
+    },
+    {
+      "username": "wolfmangaming",
+      "manager": "Team Juggsyrespawn",
+      "diamonds": 0,
+      "previousComparable": 3212,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 279
+    },
+    {
+      "username": "islandmonkey92",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 1.3599999999999999,
+      "liveDays": 2,
+      "validDays": 1,
+      "agencyDays": 294
+    },
+    {
+      "username": "little_slippy1",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 172,
+      "hours": 0.46,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 77
+    },
+    {
+      "username": "demonic_resserection",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 5639,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 92
+    },
+    {
+      "username": "just.zenn_",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 102,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 40
+    },
+    {
+      "username": "f0rf0xsakeffs",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 10
+    },
+    {
+      "username": "her_twat_ingear",
+      "manager": "Team Carrie",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 120
+    },
+    {
+      "username": "aaliyahlampard1",
+      "manager": "Team Chloechapman014",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0.01,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 10
+    },
+    {
+      "username": "anonymouschild78",
+      "manager": "Team Astryx",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 183
+    },
+    {
+      "username": "loanzism",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 5
+    },
+    {
+      "username": "gamingattraction85",
+      "manager": "Team Astryx",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 23
+    },
+    {
+      "username": "onlyteeteee",
+      "manager": "Team Astryx",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 176
+    },
+    {
+      "username": "john430uk",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 9
+    },
+    {
+      "username": "theaakj17",
+      "manager": "Team Chloechapman014",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 12
+    },
+    {
+      "username": "gavzywz",
+      "manager": "Team Astryx",
+      "diamonds": 0,
+      "previousComparable": 1307,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 161
+    },
+    {
+      "username": "liamftnw",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 271
+    },
+    {
+      "username": "myroomiswood",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 9077,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 122
+    },
+    {
+      "username": "thackers123",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 184
+    },
+    {
+      "username": "kirstys_00",
+      "manager": "Team Paradoxrespawnhot",
+      "diamonds": 0,
+      "previousComparable": 43320,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 229
+    },
+    {
+      "username": "duffy_0831",
+      "manager": "Team Carrie",
+      "diamonds": 0,
+      "previousComparable": 1842,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 118
+    },
+    {
+      "username": "its.chaos.gaming",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 2840,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 119
+    },
+    {
+      "username": "666.didds",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 16241,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 99
+    },
+    {
+      "username": "nicolecarrott",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 120,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 353
+    },
+    {
+      "username": "alteredpixelz",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 18.39,
+      "liveDays": 8,
+      "validDays": 8,
+      "agencyDays": 256
+    },
+    {
+      "username": "grantyplays",
+      "manager": "Team Mattrowland253",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0.07,
+      "liveDays": 1,
+      "validDays": 0,
+      "agencyDays": 5
+    },
+    {
+      "username": "paulb1234",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 1220,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 63
+    },
+    {
+      "username": "nickrespawn",
+      "manager": "Team Nick",
+      "diamonds": 0,
+      "previousComparable": 30274,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 63
+    },
+    {
+      "username": "james_higham",
+      "manager": "Team Lukematthew121hotmailcouk",
+      "diamonds": 0,
+      "previousComparable": 0,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 182
+    },
+    {
+      "username": "_cezza",
+      "manager": "Team Nick",
+      "diamonds": 0,
+      "previousComparable": 1301,
+      "hours": 0,
+      "liveDays": 0,
+      "validDays": 0,
+      "agencyDays": 276
+    }
+  ],
+  "managerLabels": [
+    {
+      "key": "lukematthew121hotmailcouk",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "luke_matthew121"
+      ]
+    },
+    {
+      "key": "carriemanager",
+      "configuredName": "Team Carrie",
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "carrie_manager"
+      ]
+    },
+    {
+      "key": "mattrowland253",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "mattrowland253"
+      ]
+    },
+    {
+      "key": "astryxplays",
+      "configuredName": "Team Astryx",
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "astryxplays"
+      ]
+    },
+    {
+      "key": "nickrespawn7",
+      "configuredName": "Team Nick",
+      "uploadedTeams": [
+        "Respawn",
+        "Team Nick"
+      ],
+      "rawLocalparts": [
+        "nickrespawn7"
+      ]
+    },
+    {
+      "key": "paradoxrespawnhot",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "paradoxrespawn"
+      ]
+    },
+    {
+      "key": "juggsyrespawn",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "juggsyrespawn"
+      ]
+    },
+    {
+      "key": "chloechapman014",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "chloechapman014"
+      ]
+    },
+    {
+      "key": "byrnegemmaicloudcom",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "byrne.gemma"
+      ]
+    },
+    {
+      "key": "itsriverlea1",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "itsriverlea1"
+      ]
+    },
+    {
+      "key": "xxob4byg1rloxx",
+      "configuredName": null,
+      "uploadedTeams": [
+        "Respawn"
+      ],
+      "rawLocalparts": [
+        "xxob4byg1rloxx"
+      ]
+    }
+  ],
+  "lowDetails": {
+    "under1kHours": 976.9900000000006,
+    "under1kLive": 72,
+    "lowEstablished30": 75,
+    "lowEstablished30Zero": 25,
+    "lowPreviousOver10k": [
+      {
+        "username": "1freyawinter",
+        "diamonds": 542,
+        "previous": 12263
+      },
+      {
+        "username": "kirstys_00",
+        "diamonds": 0,
+        "previous": 43320
+      },
+      {
+        "username": "666.didds",
+        "diamonds": 0,
+        "previous": 16241
+      },
+      {
+        "username": "nickrespawn",
+        "diamonds": 0,
+        "previous": 30274
+      }
+    ],
+    "under5kNew": 20
+  }
+}

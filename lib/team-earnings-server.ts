@@ -59,9 +59,17 @@ export function earningsAvailableMonths(){return monthOptions(true);}
 
 export async function earningsExchangeRate(manual:number|null){
  if(manual!==null)return {rate:manual,date:new Date().toISOString().slice(0,10),source:'Manual'};
+ const revolutKey=process.env.REVOLUT_BUSINESS_API_KEY;
+ if(revolutKey){
+  const response=await fetch('https://b2b.revolut.com/api/1.0/rate?from=USD&to=GBP&amount=1',{headers:{Authorization:`Bearer ${revolutKey}`,Accept:'application/json'},next:{revalidate:300},signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error('Revolut rate unavailable. Check the read-only API connection or enter a manual USD → GBP rate.');
+  const data=await response.json();
+  if(data.from?.currency!=='USD'||data.to?.currency!=='GBP'||typeof data.rate!=='number'||!Number.isFinite(data.rate)||data.rate<=0||data.rate>10||!Number.isFinite(Date.parse(data.rate_date)))throw Error('Revolut returned an invalid USD → GBP rate.');
+  return {rate:data.rate,date:data.rate_date.slice(0,10),source:'Revolut'};
+ }
  const response=await fetch('https://api.frankfurter.dev/v2/rate/USD/GBP?providers=ecb',{next:{revalidate:3600},signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('Exchange rate unavailable. Enter a USD → GBP rate in settings.');
  const data=await response.json();
  if(!Number.isFinite(data.rate)||data.rate<=0||!/^\d{4}-\d{2}-\d{2}$/.test(data.date))throw Error('The exchange rate response was invalid.');
- return {rate:Number(data.rate),date:String(data.date),source:'ECB via Frankfurter'};
+ return {rate:Number(data.rate),date:String(data.date),source:'ECB via Frankfurter',notice:'Revolut is not connected. Using the ECB reference rate.'};
 }

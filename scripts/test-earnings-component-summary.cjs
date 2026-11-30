@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('node:assert/strict');
+function load(file,deps={}){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,Map,Set,require:n=>deps[n]});return exports;}
+const engine=load('lib/team-earnings.ts'),summary=load('lib/earnings-component-summary.ts',{'./team-earnings':engine}),owner='owner:Team Dan / James',group='Team Dan / James';
+const creators=[{id:'l5',username:'l5',managerKey:owner,diamonds:1000000,previousDiamonds:200000,hours:80,validDays:22},{id:'l3',username:'l3',managerKey:owner,diamonds:200000,previousDiamonds:200000,hours:40,validDays:15},{id:'downline',username:'downline',managerKey:'manager',diamonds:9000000,previousDiamonds:0,hours:80,validDays:22}];
+const settings=engine.defaultEarningsSettings();settings.incrementalOverride=10;
+const result=engine.calculateTeamEarnings(creators,engine.earningsAgencySummary(creators),[{key:owner,name:'Dan / James',group,parent:null,owner:true},{key:'manager',name:'Manager',group,parent:owner}],settings,10,'2026-11'),rows=summary.earningsComponentSummary(result.creators,owner);
+assert.equal(rows.find(r=>r.key==='diamonds:10').diamonds,1200000);assert.equal(rows.find(r=>r.key==='activity:5').diamonds,1000000);assert.equal(rows.find(r=>r.key==='activity:5').rate,3.5);assert.equal(rows.find(r=>r.key==='activity:3').diamonds,200000);assert(rows.some(r=>r.key.startsWith('rankup:')));assert(rows.some(r=>r.key.startsWith('maintenance:')));
+const total=result.nodes.find(n=>n.key===owner).corePayoutCents;assert.equal(rows.reduce((s,r)=>s+r.usdCents,0),total,'Components must sum to direct core earnings, excluding manager split earnings');
+assert.equal(summary.componentCurrencyCents(rows,.78491).reduce((s,n)=>s+n,0),Math.round(total*.78491),'GBP penny rounding must reconcile');
+assert.equal(rows.filter(r=>r.key.startsWith('activity')).reduce((s,r)=>s+r.creators,0),2,'Each creator counts only at their achieved activeness level');
+console.log('Earnings breakdown passed: direct diamonds, achieved activeness levels, rank-up and maintenance, exact core totals and GBP rounding.');
