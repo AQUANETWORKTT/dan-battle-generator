@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
+import {loadManualManagerChanges} from '@/lib/manual-manager-changes-server';
+import {applyManualManagerChanges} from '@/lib/manual-manager-changes';
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +24,7 @@ export async function GET(req: Request) {
         .or("data_period.is.null,data_period.neq.mature_month_total");
 
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ date, count: data?.length || 0, rows: data || [] });
+      return NextResponse.json({ date, count: data?.length || 0, rows: applyManualManagerChanges(data||[],await loadManualManagerChanges()) });
     }
 
     if (!/^\d{4}-\d{2}$/.test(month)) {
@@ -93,7 +95,7 @@ export async function GET(req: Request) {
       startDate,
       endDate,
       count: posterRows.length,
-      rows: posterRows,
+      rows: applyManualManagerChanges(posterRows as Record<string,unknown>[],await loadManualManagerChanges()),
     });
   } catch (error) {
     return NextResponse.json(

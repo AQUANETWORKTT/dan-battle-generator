@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
+import {revalidateTag} from 'next/cache';
 import {randomUUID} from 'node:crypto';
 import {SEARCH_COOKIE,searchSessionValid} from '@/lib/creator-api-search/auth';
 import {database} from '@/lib/creator-api-search/db';
@@ -50,6 +51,7 @@ async function handle(request:NextRequest){
   const saved=stored.data?await db.from('poster_templates').update(values).eq('id',stored.data.id).eq('updated_at',stored.data.updated_at).select('updated_at').maybeSingle():await db.from('poster_templates').insert(values).select('updated_at').maybeSingle();
   if(saved.error?.code==='23505'||!saved.error&&!saved.data)return json({error:'Settings changed while saving. Reload and try again.'},409);
   if(saved.error)throw Error(saved.error.message);
+  revalidateTag('team-earnings-direct-history',{expire:0});
   let fx=null;try{fx=await earningsExchangeRate(next.usdToGbpOverride);}catch{}
   return json({settings:next,updatedAt:saved.data!.updated_at,fx});
  }catch(error){return json({error:error instanceof Error?error.message:'Could not load earnings.'},400);}

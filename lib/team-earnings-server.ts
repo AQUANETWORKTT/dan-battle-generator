@@ -9,7 +9,7 @@ import {earningsManagerAssignments} from './earnings-manager-assignments';
 
 async function buildSources(month?:string){
  const db=database();
- const [overview,setting]=await Promise.all([month?loadOverviewForMonth(month):loadOverview(null,true),db.from('poster_templates').select('template_json').eq('name','manager-assignment-settings').maybeSingle()]);
+ const [overview,setting]=await Promise.all([month?loadOverviewForMonth(month):loadOverview(null,true,false),db.from('poster_templates').select('template_json').eq('name','manager-assignment-settings').maybeSingle()]);
  if(setting.error)throw Error(setting.error.message);
  const assignments=setting.data?.template_json?.assignments||{};
  const {groups,names,parents,deleted}=earningsManagerAssignments(assignments);

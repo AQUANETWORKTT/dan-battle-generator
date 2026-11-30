@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
+import {loadManualManagerChanges} from '@/lib/manual-manager-changes-server';
+import {applyManualManagerChanges} from '@/lib/manual-manager-changes';
 
 export const dynamic = "force-dynamic";
 
@@ -131,8 +133,9 @@ export async function GET() {
       hasMore = batch.length === 1000;
     }
 
+    const effectiveRows=applyManualManagerChanges(rows,await loadManualManagerChanges());
     const latestByCreator = new Map<string, CreatorStat>();
-    for (const row of rows) { const key = getCreatorKey(row); if (key) latestByCreator.set(key, row); }
+    for (const row of effectiveRows) { const key = getCreatorKey(row); if (key) latestByCreator.set(key, row); }
     // The Team Poster Builder is controlled by Manager Assignments. Do not
     // surface one-off/raw export emails until they have been intentionally
     // added and named there.

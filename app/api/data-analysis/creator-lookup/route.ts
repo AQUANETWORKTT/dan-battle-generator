@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 import { buildCreatorHistory } from "@/lib/creator-history";
+import {loadManualManagerChanges} from '@/lib/manual-manager-changes-server';
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
  try {
@@ -31,6 +32,7 @@ export async function GET(request: Request) {
    if((data||[]).length<1000)break;
   }
   const history=buildCreatorHistory(rows);
-  return NextResponse.json({creatorId,...history,count:rows.length});
+  const manual=(await loadManualManagerChanges())[creatorId];
+  return NextResponse.json({creatorId,...history,...(manual?{uploadedManager:history.manager,manager:manual.managerEmail,manualManagerChange:manual}:{}),count:rows.length});
  }catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Could not load creator history."},{status:500});}
 }

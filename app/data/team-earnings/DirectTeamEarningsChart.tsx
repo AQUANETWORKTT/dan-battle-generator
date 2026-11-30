@@ -1,0 +1,14 @@
+'use client';
+import {useEffect,useState} from 'react';
+type Entry={month:string;usdCents?:number;gbpRateOverride?:number|null;through?:string;error?:string};
+export default function DirectTeamEarningsChart({currency,month,currentCents,currentFx,revision}:{currency:'GBP'|'USD';month:string;currentCents:number;currentFx:number|null;revision:string|null}){
+ const [retry,setRetry]=useState(0),[saved,setSaved]=useState<{key:string;entries:Entry[];fx:number|null;error:string}|null>(null);
+ const key=JSON.stringify([revision,retry]),loading=saved?.key!==key,entries=saved?.entries||[],baseFx=saved?.fx??null,error=saved?.error||'';
+ useEffect(()=>{const controller=new AbortController();fetch('/api/data/team-earnings/history',{cache:'no-store',signal:controller.signal}).then(async r=>{const data=await r.json();if(!r.ok)throw Error(data.error||'Could not load chart.');if(!controller.signal.aborted)setSaved({key,entries:data.entries,fx:data.fx,error:''});}).catch(e=>{if(!controller.signal.aborted)setSaved({key,entries:[],fx:null,error:e.message});});return ()=>controller.abort();},[key]);
+ const rows=entries.map(entry=>{const usd=entry.month===month?currentCents:entry.usdCents,rate=entry.month===month?currentFx:entry.gbpRateOverride??baseFx;return {...entry,value:usd===undefined?null:currency==='USD'?usd:rate===null?null:Math.round(usd*rate)};});
+ const max=Math.max(1,...rows.map(row=>row.value||0)),cash=(cents:number)=>new Intl.NumberFormat('en-GB',{style:'currency',currency,maximumFractionDigits:2}).format(cents/100);
+ return <section className="earn-direct-history" aria-label="Dan James direct team monthly earnings">
+  <h4>Direct team earnings by month</h4><p>Direct creators only · excludes manager split earnings and incentives.</p>
+  {loading?<p role="status">Loading monthly earnings…</p>:error?<p role="alert">{error} <button type="button" onClick={()=>setRetry(r=>r+1)}>Retry</button></p>:!rows.length?<p>No monthly earnings data available.</p>:<div className="earn-direct-history-scroll"><div className="earn-direct-history-bars" role="img" aria-label={rows.map(row=>`${row.month}: ${row.value===null?'unavailable':cash(row.value)}`).join('; ')} style={{minWidth:Math.max(300,rows.length*110)}}>{rows.map(row=><div className="earn-direct-history-column" key={row.month}><strong>{row.value===null?'Unavailable':cash(row.value)}</strong><div className="earn-direct-history-track"><div className={'earn-direct-history-bar '+(row.month===month?'selected':'')} style={{height:row.value===null?0:`${Math.max(row.value>0?1:0,row.value/max*100)}%`}}/></div><span>{new Date(row.month+'-01T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'Europe/London'})}</span>{row.through&&<small>Through {Number(row.through.slice(-2))}</small>}</div>)}</div></div>}
+ </section>;
+}

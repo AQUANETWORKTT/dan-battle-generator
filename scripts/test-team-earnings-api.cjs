@@ -4,7 +4,7 @@ const engine=load('lib/team-earnings.ts');let saved=null,fxFail=false,sourceRead
 const sources={month:'2026-11',managers:[{key:'owner:Team Dan / James',name:'Dan / James',group:'Team Dan / James',owner:true,parent:null}]};
 const db={from(){let action='read',values,filters=[];const q={select(){return q},eq(key,value){filters.push(row=>row[key]===value);return q},insert(value){action='insert';values=value;return q},update(value){action='update';values=value;return q},async maybeSingle(){if(action==='read')return {data:saved,error:null};if(action==='insert'&&saved)return {data:null,error:{code:'23505'}};if(action==='update'&&(!saved||!filters.every(f=>f(saved))))return {data:null,error:null};saved={id:'settings',...values};return {data:{updated_at:saved.updated_at},error:null};}};return q}};
 const route=load('app/api/data/team-earnings/route.ts',{
- 'next/server':{NextResponse:{json:(body,{status=200}={})=>({body,status})}},
+ 'next/cache':{revalidateTag:()=>{}},'next/server':{NextResponse:{json:(body,{status=200}={})=>({body,status})}},
  '@/lib/creator-api-search/auth':{SEARCH_COOKIE:'owner',searchSessionValid:value=>value==='yes'},
  '@/lib/creator-api-search/db':{database:()=>db},'@/lib/team-earnings':engine,
  '@/lib/team-earnings-server':{earningsAvailableMonths:async()=>['2026-11','2026-10'],loadTeamEarningsSources:async()=>{sourceReads++;return sources;},earningsExchangeRate:async manual=>{if(fxFail&&manual===null)throw Error('FX unavailable');return {rate:manual??.8,date:'2026-11-20',source:'Test reference rate'};}},

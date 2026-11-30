@@ -4,6 +4,8 @@ import {database} from '@/lib/creator-api-search/db';
 import {portalResultCache} from '@/lib/portal-result-cache';
 import {h2hDirectoryMembers} from '@/lib/h2h-export-directory';
 import {h2hUsername} from '@/lib/h2h-export-groups';
+import {loadManualManagerChanges} from '@/lib/manual-manager-changes-server';
+import {applyManualManagerChanges} from '@/lib/manual-manager-changes';
 
 // Export membership is a roster/assignment lookup, not an earnings or activity filter.
 const directory=portalResultCache(async()=>{
@@ -15,10 +17,10 @@ const directory=portalResultCache(async()=>{
  if(latest.error||settings.error||!latest.data)throw Error('Agency roster unavailable.');
  const rows:Record<string,unknown>[]=[];
  for(let from=0;;from+=1000){
-  const page=await db.from('creator_daily_stats').select('id,creator_username,manager_email,email,group_name,agency,team').eq('stat_date',latest.data.stat_date).or('data_period.is.null,data_period.neq.mature_month_total').order('id').range(from,from+999);
+  const page=await db.from('creator_daily_stats').select('id,creator_id,creator_username,manager_email,email,group_name,agency,team').eq('stat_date',latest.data.stat_date).or('data_period.is.null,data_period.neq.mature_month_total').order('id').range(from,from+999);
   if(page.error)throw Error(page.error.message);rows.push(...page.data);if(page.data.length<1000)break;
  }
- return {latest:latest.data.stat_date,members:h2hDirectoryMembers(rows,settings.data?.template_json?.assignments||{})};
+ return {latest:latest.data.stat_date,members:h2hDirectoryMembers(applyManualManagerChanges(rows,await loadManualManagerChanges()),settings.data?.template_json?.assignments||{})};
 },'h2h-export-assignment-directory-v1');
 
 export async function POST(request:NextRequest){
