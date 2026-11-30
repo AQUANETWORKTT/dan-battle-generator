@@ -9,8 +9,8 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { FIRST_CLASS_CAPTAINS, FIRST_CLASS_CREATORS, FIRST_CLASS_VICE_CAPTAINS } from "@/lib/first-class-tournament";
 import { managerPosterReturnLink } from "../../../../lib/manager-poster-access";
-import {PhotoFrameOverlay} from '@/lib/PhotoFrameOverlay';
-import type {PosterPhotoFrame} from '@/lib/poster-photo-frame';
+import {PhotoFrameOverlay} from '../../../../lib/PhotoFrameOverlay';
+import type {PosterPhotoFrame} from '../../../../lib/poster-photo-frame';
 
 type Battle = {
   id: string;
