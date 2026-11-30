@@ -1,3 +1,4 @@
+import type {PosterPhotoFrame} from './poster-photo-frame';
 export const POSTER_WIDTH=1024, POSTER_HEIGHT=1536;
 export const TEAM_DAN_POSTER_TEMPLATE_NAME="team-dan-poster";
 export type CreatorStat = {
@@ -18,6 +19,7 @@ export type CreatorStat = {
 };
 
 export type TeamPosterElement = {
+  photoFrame?: PosterPhotoFrame;
   id: string;
   kind: "avatar" | "username" | "diamonds" | "hours" | "text";
   x: number;

@@ -9,6 +9,8 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { FIRST_CLASS_CAPTAINS, FIRST_CLASS_CREATORS, FIRST_CLASS_VICE_CAPTAINS } from "@/lib/first-class-tournament";
 import { managerPosterReturnLink } from "../../../../lib/manager-poster-access";
+import {PhotoFrameOverlay} from '@/lib/PhotoFrameOverlay';
+import type {PosterPhotoFrame} from '@/lib/poster-photo-frame';
 
 type Battle = {
   id: string;
@@ -54,6 +56,7 @@ type ManagerLeaderboardStat = {
 type PosterElementKey = "avatar1" | "avatar2" | "username1" | "username2" | "date";
 
 type PosterElement = {
+  photoFrame?: PosterPhotoFrame;
   x: number;
   y: number;
   width: number;
@@ -89,6 +92,7 @@ type PosterTemplateRow = {
 };
 
 type TeamPosterElement = {
+  photoFrame?: PosterPhotoFrame;
   id: string;
   kind: "avatar" | "username" | "diamonds" | "hours" | "text";
   x: number;
@@ -2928,6 +2932,8 @@ function renderText(
 
             {renderAvatar("avatar1", battle.image1, "Avatar 1", battle.name1)}
             {renderAvatar("avatar2", battle.image2, "Avatar 2", battle.name2)}
+            <PhotoFrameOverlay element={activeTemplate.avatar1}/>
+            <PhotoFrameOverlay element={activeTemplate.avatar2}/>
             {renderText("username1", displayName1, 58)}
             {renderText("username2", displayName2, 58)}
             {renderText("date", displayDate, 62)}
@@ -3830,6 +3836,7 @@ function renderText(
               .map((element) => (
               <Rnd
                 key={element.id}
+                style={{zIndex:element.kind==='avatar'?undefined:1}}
                 bounds="parent"
                 size={{ width: element.width, height: element.height }}
                 position={{ x: element.x, y: element.y }}
@@ -3930,6 +3937,7 @@ function renderText(
               </Rnd>
             );
           })}
+          {teamPosterTemplate.elements.filter(element=>element.kind==='avatar').map(element=><PhotoFrameOverlay key={'frame-'+element.id} element={{...element,height:element.width}}/>)}
         </div>
       </div>
     );

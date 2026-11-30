@@ -1,4 +1,5 @@
 "use client";
+import {PhotoFrameOverlay} from '@/app/generator/PhotoFrame';
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -222,6 +223,7 @@ function PosterPreview({ template, renderSignature }: { template: TeamPosterTemp
           className={`absolute flex items-center justify-center ${element.kind === "avatar" ? "overflow-hidden" : "overflow-visible"}`}
           style={{
             left: element.x,
+            zIndex: element.kind === 'avatar' ? undefined : 1,
             top: element.y,
             width: element.width,
             // Avatar slots always remain square, so profile photos can never be stretched.
@@ -242,6 +244,7 @@ function PosterPreview({ template, renderSignature }: { template: TeamPosterTemp
           )}
         </div>
       ))}
+      {template.elements.filter(element=>element.kind==='avatar').map(element=><PhotoFrameOverlay key={'frame-'+element.id} element={{...element,height:element.width}}/>)}
     </div>
   );
 }

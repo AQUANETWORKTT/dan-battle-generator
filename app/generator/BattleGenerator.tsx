@@ -2,6 +2,8 @@
 import {clearManagerPageData} from "@/lib/manager-page-data";
 import {cleanPosterPermissions,posterModeAllowed,type PosterPortalPermissions} from '@/lib/poster-portal-permissions';
 import PortalPermissions from './PortalPermissions';
+import {PhotoFrameControls,PhotoFrameOverlay} from './PhotoFrame';
+import type {PosterPhotoFrame} from '@/lib/poster-photo-frame';
 import { h2hTeamSlots } from "@/lib/h2h-2v2";
 
 import {
@@ -100,6 +102,7 @@ type TwoVTwoPosterElementKey =
   | "date";
 
 type PosterElement = {
+  photoFrame?: PosterPhotoFrame;
   x: number;
   y: number;
   width: number;
@@ -142,6 +145,7 @@ type PosterTemplateRow = {
 };
 
 type TeamPosterElement = {
+  photoFrame?: PosterPhotoFrame;
   id: string;
   kind: "avatar" | "username" | "diamonds" | "hours" | "text";
   x: number;
@@ -1921,6 +1925,15 @@ export default function BattleGenerator({
     updateWholeTemplateJson(fallback.template_json);
     setSelectedElement("avatar1");
     setTemplateStatus("Template deleted.");
+  }
+
+  async function uploadPhotoFrame(file:File){
+    const supabase=getPosterSupabaseClient();
+    if(!supabase)throw Error('Image storage is unavailable. Please check the connection and try again.');
+    const filePath=`photo-frames/${crypto.randomUUID()}.png`;
+    const {error}=await supabase.storage.from('poster-backgrounds').upload(filePath,file,{cacheControl:'31536000',contentType:'image/png'});
+    if(error)throw Error(`Frame upload failed: ${error.message}`);
+    return supabase.storage.from('poster-backgrounds').getPublicUrl(filePath).data.publicUrl;
   }
 
   async function handleBackgroundUpload(
@@ -4001,6 +4014,7 @@ export default function BattleGenerator({
                   ) : null,
                   true,
                 )}
+                <PhotoFrameOverlay element={active[avatar]}/>
                 {render(
                   username,
                   <div
@@ -4324,6 +4338,8 @@ export default function BattleGenerator({
 
             {renderAvatar("avatar1", battle.image1, "Avatar 1", battle.name1)}
             {renderAvatar("avatar2", battle.image2, "Avatar 2", battle.name2)}
+            <PhotoFrameOverlay element={activeTemplate.avatar1}/>
+            <PhotoFrameOverlay element={activeTemplate.avatar2}/>
             {renderText("username1", displayName1, 58)}
             {renderText("username2", displayName2, 58)}
             {renderText("date", displayDate, 62)}
@@ -4504,6 +4520,7 @@ export default function BattleGenerator({
         </div>
         <div className="grid grid-cols-1 2xl:grid-cols-[300px_minmax(420px,1fr)_360px] gap-5 items-start">
           <aside className="space-y-4">
+            {key.startsWith('avatar')&&<PhotoFrameControls key={key} value={element.photoFrame} upload={uploadPhotoFrame} onChange={photoFrame=>updateTwoVTwoElement(key,{photoFrame})}/>}
             <div className="bg-black/30 border border-white/10 rounded-lg p-4 space-y-4">
               <p className="text-cyan-300 font-black uppercase tracking-widest text-sm">
                 2v2 Template Selector
@@ -4930,6 +4947,7 @@ export default function BattleGenerator({
                 {ELEMENT_LABELS[selectedElement]} Position
               </p>
 
+              {selectedElement.startsWith('avatar')&&<PhotoFrameControls key={selectedElement} value={element.photoFrame} upload={uploadPhotoFrame} onChange={photoFrame=>updateTemplateElement(selectedElement,{photoFrame})}/>}
               <div className="grid grid-cols-2 gap-3">
                 <label>
                   <p className="text-white/55 text-xs font-black uppercase tracking-widest mb-2">
@@ -6004,6 +6022,7 @@ export default function BattleGenerator({
             return (
               <Rnd
                 key={element.id}
+                style={{zIndex:element.kind==='avatar'?undefined:1}}
                 bounds="parent"
                 scale={scale}
                 size={{
@@ -6071,6 +6090,7 @@ export default function BattleGenerator({
               </Rnd>
             );
           })}
+          {teamPosterTemplate.elements.filter(element=>element.kind==='avatar').map(element=><PhotoFrameOverlay key={'frame-'+element.id} element={{...element,height:element.width}}/>)}
         </div>
       </div>
     );
@@ -6351,6 +6371,7 @@ export default function BattleGenerator({
 
                 {selectedElement.kind === "avatar" ? (
                   <>
+                    <PhotoFrameControls key={selectedElement.id} value={selectedElement.photoFrame} upload={uploadPhotoFrame} onChange={photoFrame=>updateTeamPosterElement(selectedElement.id,{photoFrame})}/>
                     <label
                       htmlFor={avatarInputId}
                       className="block cursor-pointer rounded-lg bg-yellow-300 px-4 py-4 text-center text-xs font-black uppercase tracking-widest text-black hover:bg-yellow-200"

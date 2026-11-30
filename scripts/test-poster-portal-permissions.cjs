@@ -3,7 +3,8 @@ function load(file,deps){const exports={};vm.runInNewContext(ts.transpileModule(
 const aliases=load('lib/recruitment-manager-aliases.ts',{}),model=load('lib/poster-portal-permissions.ts',{'./recruitment-manager-aliases':aliases});
 assert.equal(model.cleanPosterPermissions(null).sections.length,0);assert.equal(model.posterModeAllowed('single',model.cleanPosterPermissions({})),true);assert.equal(model.posterModeAllowed('mass',model.cleanPosterPermissions({})),false);assert.equal(model.posterModeAllowed('templates',{sections:['templates']}),false);assert.equal(model.posterPermissionKey('firstclassagency_ash@outlook.com'),model.posterPermissionKey('firstclassagency_kyranash@outlook.com'));
 let counter=0;const records=new Map();
-const layout={avatar1:{},avatar2:{},username1:{},username2:{}};
+const frame={imageUrl:'https://example.com/frame.png',scale:110,offsetX:2,offsetY:-3};
+const layout={avatar1:{photoFrame:frame},avatar2:{},username1:{},username2:{}};
 records.set('global',{id:'global',name:'Global',template_json:layout});records.set('extra',{id:'extra',name:'Extra',template_json:layout});records.set('private-b',{id:'private-b',name:'Other private',template_json:{...layout,portalOwner:'b',portalName:'Private B'}});
 const db={from(){let filters=[],operation='select',values,id;const q={select(){return q},eq(k,v){filters.push([k,v]);return q},in(k,v){filters.push([k,v]);return q},order(){return q},async range(){return execute()},async maybeSingle(){const r=execute();return {...r,data:r.data[0]||null}},async single(){const r=execute();return {...r,data:r.data[0]||null}},update(v){operation='update';values=v;return q},delete(){operation='delete';return q},insert(v){operation='insert';values=v;return q},async upsert(v){if(Array.isArray(v)){for(const item of v)await db.from().upsert(item);return {data:null,error:null};}const prior=[...records.values()].find(r=>r.name===v.name);const row={id:prior?.id||'new'+(++counter),...v};records.set(row.id,row);return {data:null,error:null}},then(resolve,reject){return Promise.resolve(execute()).then(resolve,reject)}};
 function execute(){let rows=[...records.values()].filter(row=>filters.every(([k,v])=>{const current=k==='template_json->>portalOwner'?row.template_json.portalOwner:row[k];return Array.isArray(v)?v.includes(current):current===v;}));if(operation==='insert'){const row={id:'new'+(++counter),...values};records.set(row.id,row);rows=[row];}if(operation==='update')rows=rows.map(row=>{const next={...row,...values};records.set(row.id,next);return next;});if(operation==='delete')rows.forEach(row=>records.delete(row.id));return {data:rows,error:null};}return q;}};
@@ -21,7 +22,7 @@ async function grant(key,sections,templateIds=[]){return permissionApi.PATCH(req
  assert.equal((await permissionApi.PATCH(request('PATCH',{managerKey:'a',sections:['mass'],templateIds:[]},{manager:'a'}))).status,401);
  assert.equal((await grant('missing',['mass'])).status,400);assert.equal((await grant('a',['invalid'])).status,400);
  assert.equal((await call('POST',{template:{name:'Denied',template_json:layout}})).status,403);
- let data=await (await call('GET')).json();assert.deepEqual(data.templates.map(r=>r.id),['global']);assert.equal(data.permissions.sections.length,0);
+ let data=await (await call('GET')).json();assert.deepEqual(data.templates.map(r=>r.id),['global']);assert.equal(data.permissions.sections.length,0);assert.deepEqual(data.templates[0].template_json.avatar1.photoFrame,frame,'Every manager receives the complete saved PNG overlay, without needing editor permission');
  assert.equal((await grant('a',['mass','h2h','templates'],['extra'])).status,200);
  data=await (await call('GET',{}, {manager:'a',guest:'signed'})).json();assert.deepEqual(data.templates.map(r=>r.id),['global','extra'],'A guest cookie must not hide a signed manager grant');assert(data.permissions.sections.includes('mass'));
  const b=await (await call('GET',{}, {manager:'b'})).json();assert.deepEqual(b.templates.map(r=>r.id),['global'],'A grant must not affect other managers');
@@ -31,7 +32,7 @@ async function grant(key,sections,templateIds=[]){return permissionApi.PATCH(req
  data=await (await call('GET')).json();assert.equal(data.defaults['poster-template-default'],saved.template.id);assert(!data.templates.some(r=>r.id==='private-b'));
  assert.equal((await grant('a',[])).status,200);assert.equal((await call('POST',{template:{id:saved.template.id,name:'Now denied',template_json:layout}})).status,403);
  data=await (await call('GET')).json();assert.deepEqual(data.templates.map(r=>r.id),['global']);assert.equal(data.defaults['poster-template-default'],'global');
- const guest=await (await call('GET',{}, {guest:'signed'})).json();assert.deepEqual(guest.templates.map(r=>r.id),['global']);assert.equal(guest.permissions.sections.length,0);
+ const guest=await (await call('GET',{}, {guest:'signed'})).json();assert.deepEqual(guest.templates.map(r=>r.id),['global']);assert.equal(guest.permissions.sections.length,0);assert.deepEqual(guest.templates[0].template_json.avatar1.photoFrame,frame,'Poster-only users also receive the frame');
  assert.equal((await call('GET',{}, {})).status,401);
  // Bulk changes must touch only the chosen flag, preserving individual grants.
  await grant('a',['h2h','templates'],['extra']);await grant('b',['2v2']);

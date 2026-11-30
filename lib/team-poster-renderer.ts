@@ -4,6 +4,7 @@ import path from 'node:path';
 import {lookup} from 'node:dns/promises';
 import {isIP} from 'node:net';
 import type {Browser} from 'playwright-core';
+import {photoFrameBounds} from './poster-photo-frame';
 import {fallbackAvatarFor,type TeamPosterTemplate} from './team-poster-model';
 
 
@@ -69,8 +70,9 @@ export function createPosterRenderer(browser:Browser,fallbacks:Record<string,str
   for(let i=0;i<users.length;i+=3)await Promise.all(users.slice(i,i+3).map(avatar));
   const elements=[];for(const e of template.elements){let image='';if(e.kind==='avatar'&&e.value){image=await avatar(e.value.toLowerCase());if(!image)missing.add(e.value.toLowerCase());}
    const style=`position:absolute;display:flex;align-items:center;justify-content:center;left:${Number(e.x)}px;top:${Number(e.y)}px;width:${Number(e.width)}px;height:${Number(e.kind==='avatar'?e.width:e.height)}px;overflow:${e.kind==='avatar'?'hidden':'visible'};border-radius:${e.kind==='avatar'?'999px':'0'};color:${escape(e.color||'#FACC15')};font-family:${escape(e.fontFamily||'Luckiest Guy')};font-size:${Number(e.fontSize||37)}px;font-weight:${Number(e.fontWeight||900)};${e.kind==='avatar'?'':'text-shadow:3px 3px 0 #000;'}white-space:nowrap;`;
-   elements.push(`<div style="${style}">${e.kind==='avatar'?(image?`<img src="${image}" style="width:100%;height:100%;object-fit:cover"/>`:''):escape(e.value)}</div>`);
+   elements.push(`<div style="${style}z-index:${e.kind==='avatar'?0:1};">${e.kind==='avatar'?(image?`<img src="${image}" style="width:100%;height:100%;object-fit:cover"/>`:''):escape(e.value)}</div>`);
   }
+  for(const e of template.elements)if(e.kind==='avatar'&&e.photoFrame?.imageUrl){const b=photoFrameBounds({...e,height:e.width},e.photoFrame),image=await embed(e.photoFrame.imageUrl);elements.push(`<img src="${escape(image)}" style="position:absolute;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;object-fit:fill;pointer-events:none"/>`);}
   const page=await browser.newPage({viewport:{width:1024,height:1536},deviceScaleFactor:1,javaScriptEnabled:false});
   // Every image/font is embedded. A saved layout cannot initiate web requests.
   await page.route('**/*',route=>route.abort());
