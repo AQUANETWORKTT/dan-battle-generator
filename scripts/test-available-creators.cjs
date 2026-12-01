@@ -47,7 +47,7 @@ const route=load('app/api/available-creators/route.ts',{'@/lib/available-creator
 function request(method='GET',access='',admin=false,body={}){return {method,nextUrl:new URL('https://firstclassagency.management/api/available-creators'+(access?'?access='+access:'')),cookies:{get:key=>({value:admin?(key==='signed'?'valid':'true'):'true'})},headers:new Headers({origin:'https://firstclassagency.management'}),json:async()=>body};}
 (async()=>{
  const premium={...directory.rows[0],username:'premium_test',invitationType:'Premium'};directory.rows.push(premium);
- for(const admin of [true,false]){const result=await (await route.GET(request('GET',admin?'':token,admin))).json();assert(result.rows.every(row=>row.invitationType==='Regular'));assert(!result.rows.some(row=>row.username==='premium_test'));}
+ for(const admin of [true,false]){const result=await (await route.GET(request('GET',admin?'':token,admin))).json();assert(result.rows.every(row=>['Regular','Premium'].includes(row.invitationType)));assert(result.rows.some(row=>row.username==='premium_test'));}
  directory.rows.pop();
  let body='{"avatarLarger":"https:\\u002F\\u002Fexample.test/a?x=1\\u0026y=2"}';
  const scraper=load('lib/tiktok-profile-avatar.ts',{}, {AbortSignal,fetch:async()=>({ok:true,text:async()=>body})});
