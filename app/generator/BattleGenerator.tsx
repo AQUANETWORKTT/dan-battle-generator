@@ -16,7 +16,7 @@ import {
 } from "react";
 import { Rnd } from "react-rnd";
 import { createClient } from "@supabase/supabase-js";
-import * as htmlToImage from "html-to-image";
+import {exportPosterPng} from '@/lib/poster-export';
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import {
@@ -2241,7 +2241,7 @@ export default function BattleGenerator({
     const node = teamPosterRef.current;
     if (!node) return;
 
-    const blob = await htmlToImage.toBlob(node, {
+    const blob = await exportPosterPng(node, {
       cacheBust: true,
       pixelRatio: 1,
       width: TEAM_POSTER_WIDTH,
@@ -2750,7 +2750,7 @@ export default function BattleGenerator({
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     );
     try {
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: 1,
         backgroundColor: managerLeaderboardTemplate.backgroundUrl
@@ -3573,7 +3573,7 @@ export default function BattleGenerator({
 
       await waitForPosterImages(node);
 
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: window.matchMedia("(max-width: 700px)").matches ? 1 : 2,
         backgroundColor: "#000000",
@@ -3854,7 +3854,7 @@ export default function BattleGenerator({
     if (!node) return;
     await document.fonts.ready;
     await waitForPosterImages(node);
-    const blob = await htmlToImage.toBlob(node, {
+    const blob = await exportPosterPng(node, {
       cacheBust: true,
       pixelRatio: 2,
       backgroundColor: "#000000",
@@ -5497,7 +5497,7 @@ export default function BattleGenerator({
     try {
       // The editor preview is scaled down for the page; exports must use the full canvas.
       node.style.transform = "none";
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: 1,
         width: TEAM_POSTER_WIDTH,

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { Rnd } from "react-rnd";
 import { createClient } from "@supabase/supabase-js";
-import * as htmlToImage from "html-to-image";
+import {exportPosterPng} from '../../../../lib/poster-export';
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { FIRST_CLASS_CAPTAINS, FIRST_CLASS_CREATORS, FIRST_CLASS_VICE_CAPTAINS } from "@/lib/first-class-tournament";
@@ -1593,7 +1593,7 @@ export default function BattleGeneratorPage() {
     const node = teamPosterRef.current;
     if (!node) return;
 
-    const blob = await htmlToImage.toBlob(node, {
+    const blob = await exportPosterPng(node, {
       cacheBust: true,
       pixelRatio: 1,
       width: TEAM_POSTER_WIDTH,
@@ -1893,7 +1893,7 @@ export default function BattleGeneratorPage() {
     setManagerLeaderboardEditMode(false);
     await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     try {
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: 1,
         backgroundColor: managerLeaderboardTemplate.backgroundUrl ? undefined : "transparent",
@@ -2474,7 +2474,7 @@ export default function BattleGeneratorPage() {
 
       await waitForPosterImages(node);
 
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: 2,
         backgroundColor: "#000000",
@@ -3601,7 +3601,7 @@ function renderText(
     try {
       // The editor preview is scaled down for the page; exports must use the full canvas.
       node.style.transform = "none";
-      const blob = await htmlToImage.toBlob(node, {
+      const blob = await exportPosterPng(node, {
         cacheBust: true,
         pixelRatio: 1,
         width: TEAM_POSTER_WIDTH,
