@@ -24,3 +24,8 @@ assert.equal(managerGreeting(new Date('2026-07-02T11:00:00Z')),'Good afternoon',
 const overviewCounts=managerDailyBrief({...data,newCreatorTotals:[{managerKey:'liv',count:4}],creators:[{...creator,lastLive:'2026-11-01',diamonds:999},{...creator,id:'new',lastLive:null,agencyDays:2,diamonds:0},{...creator,id:'active',lastLive:'2026-11-30',diamonds:1000}]},'Test',[],new Date('2026-12-01T10:00:00Z'),{diamonds:20000,recruits:8});assert.equal(overviewCounts.team.inactive,1);assert.equal(overviewCounts.team.under1000,2);assert.equal(overviewCounts.team.recruitCompletion,.5);
 
 assert.equal(brief.team.yesterdayDiamonds,0);assert.equal(managerDailyBrief(data,"Test",[],new Date("2026-12-02T10:00:00Z")).team.yesterdayDiamonds,null);
+
+assert.equal(brief.team.liveYesterday,0);assert.equal(managerDailyBrief({...data,creators:[{...creator,timeline:timeline.map(d=>({...d,hours:2,diamonds:10000}))}]},'Test',[],new Date('2026-12-01T10:00:00Z')).team.liveYesterday,1);
+const firstDay={...data,latest:'2026-12-01',month:'2026-12',creators:[{...creator,diamonds:3000,timeline:[{date:'2026-12-01',known:true,hours:1,diamonds:3000}]}],total:3000};const oneDayBrief=managerDailyBrief(firstDay,'Test',[],new Date('2026-12-02T10:00:00Z'));assert.equal(oneDayBrief.team.yesterdayDiamonds,oneDayBrief.team.diamonds);
+
+const {assignedJuniorKeys}=load('lib/manager-junior-keys.ts');assert.deepEqual(Array.from(assignedJuniorKeys(['lead','executive','junior','other','preview'],{executive:'lead',junior:'executive'},'lead')),['junior'],'Executives must not receive junior highlights, including in preview scopes');

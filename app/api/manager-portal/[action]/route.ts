@@ -1,3 +1,4 @@
+import {assignedJuniorKeys} from '@/lib/manager-junior-keys';
 import {isTestManager,TEST_SOURCE_KEY} from "@/lib/manager-test-preview";
 import {loadManagerLeaderboard} from '@/lib/manager-leaderboard-server';
 import {
@@ -331,15 +332,13 @@ async function handle(
     if (action === "overview" && req.method === "GET") {
       const assignments=await database().from('poster_templates').select('template_json').eq('name','manager-assignment-settings').maybeSingle();
       if(assignments.error)throw Error(assignments.error.message);
-      const parents=assignments.data?.template_json?.assignments?.managerParents||{}, executives=new Set(Object.values(parents).map(p=>recruitmentManagerIdentity(String(p)))), children=new Set(Object.keys(parents).map(recruitmentManagerIdentity)), root=isTestManager(account.manager_key)?TEST_SOURCE_KEY:account.manager_key;
+      const parents=assignments.data?.template_json?.assignments?.managerParents||{}, root=isTestManager(account.manager_key)?TEST_SOURCE_KEY:account.manager_key;
       return json({
         ...(await loadOverview(managedKeys)),
         testPreview:isTestManager(account.manager_key),
         quoteSeed: Number(account.number),
         executiveKey: root,
-        juniorManagerKeys: managedKeys.filter(
-          (key) => key !== root && children.has(key) && !executives.has(key),
-        ),
+        juniorManagerKeys: assignedJuniorKeys(managedKeys,parents,root),
       });
     }
     return json({ error: "Not found" }, 404);
