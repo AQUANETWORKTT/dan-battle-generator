@@ -1,3 +1,4 @@
+import {isTestManager,TEST_SOURCE_KEY} from "@/lib/manager-test-preview";
 import {loadManagerLeaderboard} from '@/lib/manager-leaderboard-server';
 import {
   listReminders,
@@ -140,11 +141,13 @@ async function handle(
       return r;
     }
     if (action === "unmanaged") {
-      const owner = searchSessionValid(req.cookies.get(SEARCH_COOKIE)?.value),
-        account = await accountForSession(token);
+      const account = await accountForSession(token),
+        preview=account&&isTestManager(account.manager_key),
+        owner = searchSessionValid(req.cookies.get(SEARCH_COOKIE)?.value)&&(!preview||req.nextUrl.searchParams.get('scope')==='owner');
       if (!owner && !account) return json({ error: "Please sign in." }, 401);
+      const previewKeys=preview?new Set(await managerAndJuniorKeys(account!.manager_key)):null;
       const visible = (await unmanagedCreators()).filter(
-        (item) => owner || item.managerKey === account!.manager_key,
+        (item) => owner || (previewKeys?previewKeys.has(item.managerKey):item.managerKey === account!.manager_key),
       );
       if (req.method === "GET") return json({ records: visible });
       const body = await req.json();
@@ -325,15 +328,20 @@ async function handle(
     }
     if (action === "development" && req.method === "GET")
       return json(await loadCreatorDevelopment(managedKeys));
-    if (action === "overview" && req.method === "GET")
+    if (action === "overview" && req.method === "GET") {
+      const assignments=await database().from('poster_templates').select('template_json').eq('name','manager-assignment-settings').maybeSingle();
+      if(assignments.error)throw Error(assignments.error.message);
+      const parents=assignments.data?.template_json?.assignments?.managerParents||{}, executives=new Set(Object.values(parents).map(p=>recruitmentManagerIdentity(String(p)))), children=new Set(Object.keys(parents).map(recruitmentManagerIdentity)), root=isTestManager(account.manager_key)?TEST_SOURCE_KEY:account.manager_key;
       return json({
         ...(await loadOverview(managedKeys)),
+        testPreview:isTestManager(account.manager_key),
         quoteSeed: Number(account.number),
-        executiveKey: account.manager_key,
+        executiveKey: root,
         juniorManagerKeys: managedKeys.filter(
-          (key) => key !== account.manager_key,
+          (key) => key !== root && children.has(key) && !executives.has(key),
         ),
       });
+    }
     return json({ error: "Not found" }, 404);
   } catch (e) {
     return json(

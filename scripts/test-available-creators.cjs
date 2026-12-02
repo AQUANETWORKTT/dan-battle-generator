@@ -42,12 +42,16 @@ const searchAuth=load('lib/creator-api-search/auth.ts',{'node:crypto':require('n
 class Reply extends Response{static json(body,init={}){return new Reply(JSON.stringify(body),{...init,headers:{'content-type':'application/json',...init.headers}});}}
 class SearchError extends Error{constructor(message,status=400){super(message);this.status=status;}}
 class ProviderError extends Error{}
-let reads=0,updates=0,marks=0;
-const route=load('app/api/available-creators/route.ts',{'@/lib/available-creators':model,'next/server':{NextResponse:Reply},'@/lib/creator-api-search/auth':{SEARCH_COOKIE:'signed',searchSessionValid:value=>value==='valid'},'@/lib/available-creators-auth':auth,'@/lib/available-creators-store':{readAvailableCreators:async()=>{reads++;return directory;},dismissAvailableCreator:async()=>({hiddenAt:stamp}),hideAvailableCreator:async()=>({hiddenAt:stamp}),markAvailableCreatorMessaged:async()=>{marks++;return {messagedAt:'2026-11-04T12:00:00Z'};},updateAvailableCreator:async()=>{updates++;return {ok:true};}},'@/lib/creator-api-search/service':{SearchError},'@/lib/creator-api-search/provider':{ProviderError}});
+let reads=0,updates=0,marks=0,historyReads=0;
+const route=load('app/api/available-creators/route.ts',{'@/lib/available-ranking-history-server':{readAvailableRankingHistory:async rows=>{historyReads++;return rows.map(row=>({username:row.username,total:123,days:[]}));}},'@/lib/available-creators':model,'next/server':{NextResponse:Reply},'@/lib/creator-api-search/auth':{SEARCH_COOKIE:'signed',searchSessionValid:value=>value==='valid'},'@/lib/available-creators-auth':auth,'@/lib/available-creators-store':{readAvailableCreators:async()=>{reads++;return directory;},dismissAvailableCreator:async()=>({hiddenAt:stamp}),hideAvailableCreator:async()=>({hiddenAt:stamp}),markAvailableCreatorMessaged:async()=>{marks++;return {messagedAt:'2026-11-04T12:00:00Z'};},updateAvailableCreator:async()=>{updates++;return {ok:true};}},'@/lib/creator-api-search/service':{SearchError},'@/lib/creator-api-search/provider':{ProviderError}});
 function request(method='GET',access='',admin=false,body={}){return {method,nextUrl:new URL('https://firstclassagency.management/api/available-creators'+(access?'?access='+access:'')),cookies:{get:key=>({value:admin?(key==='signed'?'valid':'true'):'true'})},headers:new Headers({origin:'https://firstclassagency.management'}),json:async()=>body};}
 (async()=>{
  const premium={...directory.rows[0],username:'premium_test',invitationType:'Premium'};directory.rows.push(premium);
  for(const admin of [true,false]){const result=await (await route.GET(request('GET',admin?'':token,admin))).json();assert(result.rows.every(row=>['Regular','Premium'].includes(row.invitationType)));assert(result.rows.some(row=>row.username==='premium_test'));}
+ assert.equal(historyReads,0,'Normal directory loads must not read ranking history');
+ const historyRequest=request('GET',token);historyRequest.nextUrl.searchParams.set('view','diamond-history');
+ directory.rows.push({...premium,username:'hidden',hiddenFromManager:true});
+ const rankingHistory=await (await route.GET(historyRequest)).json();assert.equal(historyReads,1);assert(rankingHistory.rows.some(row=>row.username==='premium_test'));assert(!rankingHistory.rows.some(row=>row.username==='hidden'));directory.rows.pop();
  directory.rows.pop();
  let body='{"avatarLarger":"https:\\u002F\\u002Fexample.test/a?x=1\\u0026y=2"}';
  const scraper=load('lib/tiktok-profile-avatar.ts',{}, {AbortSignal,fetch:async()=>({ok:true,text:async()=>body})});

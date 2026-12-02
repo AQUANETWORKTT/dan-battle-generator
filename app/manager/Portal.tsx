@@ -1,8 +1,10 @@
 "use client";
+import {confirmTaskCompletion} from "@/lib/confirm-task-completion";
 import {appLinkVisible,appLinkCompleted as isAppLinkCompleted,appLinkTaskId} from "@/lib/app-link-reminder";
 import MasterCreatorNotes from '@/app/data/our-team/MasterCreatorNotes';
 import DecliningCreators from '@/app/data/our-team/DecliningCreators';
 import ActivityTracker from "./ActivityTracker";
+import DailyBriefing from "./DailyBriefing";
 import {managerPageFetch,clearManagerPageData} from "@/lib/manager-page-data";
 import ManagerReminders from "./ManagerReminders";
 import ManagerNotes from "./ManagerNotes";
@@ -41,6 +43,7 @@ type CustomTask = {
   managerKey?: string;
 };
 type PortalOverview = Overview & {
+  testPreview?:boolean;
   executiveKey?: string;
   juniorManagerKeys?: string[];
 };
@@ -277,7 +280,7 @@ export function Summary({
   const [taskRecords, setTaskRecords] = useState<TaskRecord[]>([]);
   const [customTasks, setCustomTasks] = useState<CustomTask[]>([]);
   const [londonDate, setLondonDate] = useState("");
-  const executiveKey = (data as PortalOverview).executiveKey;
+  const juniorManagerKeys = (data as PortalOverview).juniorManagerKeys || [];
   const managerOptions = Array.from(
     new Map(
       data.creators.map((creator) => [creator.managerKey, creator.manager]),
@@ -316,7 +319,7 @@ export function Summary({
       appLinkCompleted +
       customTasks.filter((task) => task.completed).length;
   useEffect(() => {
-    void fetch("/api/manager-tasks", { cache: "no-store" })
+    void fetch("/api/manager-tasks"+(owner?"?scope=owner":""), { cache: "no-store" })
       .then((response) => response.json())
       .then((result) => {
         setTaskRecords(result.records || []);
@@ -349,6 +352,7 @@ export function Summary({
         task.completed,
     );
     const completed = !current;
+    if(completed&&!await confirmTaskCompletion())return;
     setTaskRecords((records) => [
       ...records.filter(
         (task) => !(task.id === id && task.managerKey === creator.managerKey),
@@ -356,7 +360,7 @@ export function Summary({
       { id, managerKey: creator.managerKey, completed, ...(completed ? {completedAt:new Date().toISOString()} : {}) },
     ]);
     try {
-      const response = await fetch("/api/manager-tasks", {
+      const response = await fetch("/api/manager-tasks"+(owner?"?scope=owner":""), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, managerKey: creator.managerKey, completed }),
@@ -394,7 +398,7 @@ export function Summary({
       if (!match) return window.alert("Choose a manager from the list.");
       managerKey = match.key;
     }
-    const response = await fetch("/api/manager-tasks", {
+    const response = await fetch("/api/manager-tasks"+(owner?"?scope=owner":""), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -411,13 +415,14 @@ export function Summary({
   }
   async function toggleCustomTask(task: CustomTask) {
     const completed = !task.completed;
+    if(completed&&!await confirmTaskCompletion())return;
     setCustomTasks((tasks) =>
       tasks.map((item) =>
         item.id === task.id ? { ...item, completed } : item,
       ),
     );
     try {
-      const response = await fetch("/api/manager-tasks", {
+      const response = await fetch("/api/manager-tasks"+(owner?"?scope=owner":""), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -642,12 +647,12 @@ export function Summary({
           }
         />
       )}
-      {tab === "today" && customTasks.length > 0 && (
+      {tab === "today" && customTasks.some(task=>!task.completed) && (
         <section className="manager-card" style={{ marginTop: 20 }}>
           <p className="manager-eyebrow">
             {owner ? "Master Portal tasks" : "My tasks"}
           </p>
-          {customTasks.map((task) => (
+          {customTasks.filter(task=>!task.completed).map((task) => (
             <label
               key={task.id}
               className="morning-complete"
@@ -704,7 +709,7 @@ export function Summary({
           </p>
         </section>
       )}
-      {tab === "today" && data.creators.some((c) => c.agencyDays === 15) && (
+      {tab === "today" && data.creators.some((c) => c.agencyDays === 15&&!taskRecords.some(t=>t.id===`profile:${data.month}:${c.id}`&&t.managerKey===c.managerKey&&t.completed)) && (
         <section className="profile-update-reminder profile-update-compact">
           <div>
             <h2>Profile picture changes</h2>
@@ -712,7 +717,7 @@ export function Summary({
           </div>
           <div className="profile-update-people">
             {data.creators
-              .filter((c) => c.agencyDays === 15)
+              .filter((c) => c.agencyDays === 15&&!taskRecords.some(t=>t.id===`profile:${data.month}:${c.id}`&&t.managerKey===c.managerKey&&t.completed))
               .map((c) => (
                 <div
                   key={c.id}
@@ -726,7 +731,7 @@ export function Summary({
                     )
                       ? " completed"
                       : "") +
-                    (executiveKey && executiveKey !== c.managerKey
+                    (juniorManagerKeys.includes(c.managerKey)
                       ? " junior-task"
                       : "")
                   }
@@ -737,8 +742,8 @@ export function Summary({
                       <strong>@{c.username}</strong>
                     </div>
                     <span className="manager-muted">
-                      {executiveKey && executiveKey !== c.managerKey
-                        ? `Junior manager · ${c.manager.replace(/^Team\s+/i, "")}`
+                      {juniorManagerKeys.includes(c.managerKey)
+                        ? `Manager · ${c.manager.replace(/^Team\s+/i, "")}`
                         : c.manager}
                     </span>
                   </div>
@@ -809,7 +814,7 @@ export function Summary({
           creators={data.creators}
           month={data.month}
           records={taskRecords}
-          executiveKey={executiveKey}
+          juniorManagerKeys={juniorManagerKeys}
           showManager={owner}
           onToggle={(creator) => {
             const fullCreator = data.creators.find(
@@ -1089,7 +1094,7 @@ export default function Dashboard({
     };
   }, [owner]);
   useEffect(() => {
-    void portalRequest("unmanaged")
+    void portalRequest("unmanaged"+(owner?"?scope=owner":""))
       .then((data) => setUnmanaged(data.records || []))
       .catch(() => {});
   }, []);
@@ -1102,7 +1107,7 @@ export default function Dashboard({
       );
     });
     if (!returned) return;
-    void portalRequest("unmanaged", { action: "return", id: returned.id })
+    void portalRequest("unmanaged"+(owner?"?scope=owner":""), { action: "return", id: returned.id })
       .then((data) => setUnmanaged(data.records || []))
       .catch(() => {});
   }, [source, unmanaged]);
@@ -1151,6 +1156,7 @@ export default function Dashboard({
     : null;
   return (
     <section>
+      {!owner&&!creators&&source?.testPreview&&<DailyBriefing/>}
       {!creators && !hideQuote && (
         <DailyQuote loading={!source && !error} seed={source?.quoteSeed || 0} />
       )}{" "}
@@ -1228,7 +1234,7 @@ export default function Dashboard({
                   .sort((a, b) => a[1].localeCompare(b[1]))
                   .map(([key, name]) => (
                     <option key={key} value={key}>
-                      {!owner && source.executiveKey !== key
+                      {!owner && source.juniorManagerKeys?.includes(key)
                         ? `${name} · Junior manager`
                         : name}
                     </option>
@@ -1280,7 +1286,7 @@ export default function Dashboard({
                     className={
                       "creator-roster-row chat-colour-" +
                       chatProfileColour(c.agencyDays, c.previousDiamonds).key +
-                      (data.executiveKey && data.executiveKey !== c.managerKey
+                      (data.juniorManagerKeys?.includes(c.managerKey)
                         ? " junior-creator"
                         : "")
                     }
@@ -1303,7 +1309,7 @@ export default function Dashboard({
                     <div className="creator-roster-name">
                       <h2>@{c.username}</h2>
                       <span>
-                        {data.executiveKey && data.executiveKey !== c.managerKey
+                        {data.juniorManagerKeys?.includes(c.managerKey)
                           ? `${c.manager} · Junior manager`
                           : "This month"}
                       </span>
@@ -1408,7 +1414,7 @@ export function ManageCreator({
   ) {
     setBusy(true);
     try {
-      const data = await portalRequest("unmanaged", {
+      const data = await portalRequest("unmanaged"+(window.location.pathname.startsWith("/data")?"?scope=owner":""), {
         action: "move",
         creator,
         reason,
@@ -1524,7 +1530,7 @@ function UnmanagedPanel({
   showTeams: boolean;
 }) {
   async function restore(id: string) {
-    const data = await portalRequest("unmanaged", { action: "return", id });
+    const data = await portalRequest("unmanaged"+(window.location.pathname.startsWith("/data")?"?scope=owner":""), { action: "return", id });
     onChanged?.(data.records || []);
   }
   const label = (reason: string) =>

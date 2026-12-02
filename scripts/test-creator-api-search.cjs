@@ -20,7 +20,7 @@ Query.prototype.or=function(){this.filters.push(row=>!row.payload?.region||row.p
 const queryEq=Query.prototype.eq;Query.prototype.eq=function(key,value){if(key==='payload->>region'){this.filters.push(row=>row.payload?.region===value);return this;}return queryEq.call(this,key,value);};
 Query.prototype.range=function(start,end){this.sliceRange=[start,end+1];return this;};
 const queryThen=Query.prototype.then;Query.prototype.then=function(ok,fail){const range=this.sliceRange;return queryThen.call(this,result=>ok(range&&Array.isArray(result.data)?{...result,data:result.data.slice(...range)}:result),fail);};
-let replies=[];const service=load('lib/creator-api-search/service.ts',{'./db':storage,'./types':types,'./history':historyLogic,'./provider':{...provider,tikleap:async path=>{const fn=replies.shift();assert(fn,'Unexpected provider call '+path);return{body:await fn(path),headers:{},path};}}});
+let replies=[];const service=load('lib/creator-api-search/service.ts',{'../available-ranking-history':load('lib/available-ranking-history.ts'),'./db':storage,'./types':types,'./history':historyLogic,'./provider':{...provider,tikleap:async path=>{const fn=replies.shift();assert(fn,'Unexpected provider call '+path);return{body:await fn(path),headers:{},path};}}});
 class Reply{constructor(body,opts={}){this.body=body;this.status=opts.status||200;this.cookies={set(){}};}static json(body,opts){return new Reply(body,opts);}}
 (async()=>{
  assert(auth.searchSessionValid(auth.searchSessionToken()));assert(!auth.searchSessionValid('true'));assert(!auth.searchSessionValid(auth.searchSessionToken().replace('leadership','manager')));

@@ -10,12 +10,15 @@ import {
 import { database } from "./creator-api-search/db";
 import { GET as managerAssignments } from "@/app/api/data-analysis/manager-assignments/route";
 import { recruitmentManagerIdentity } from "./recruitment-manager-aliases";
+import {TEST_MANAGER_KEY,TEST_SOURCE_KEY} from './manager-test-preview';
 
 const assignmentKey = (value: string) =>
   value.toLowerCase().replace(/[^a-z0-9]/g, "");
 export const firstClassManagerGroup = (group: unknown) =>
   group === "Team Dan / James" || group === "Team Mike / Indi";
 export async function managerAndJuniorKeys(manager: string) {
+  const preview=manager===TEST_MANAGER_KEY;
+  if(preview)manager=TEST_SOURCE_KEY;
   const r = await database()
     .from("poster_templates")
     .select("template_json")
@@ -38,7 +41,7 @@ export async function managerAndJuniorKeys(manager: string) {
         changed = true;
       }
   }
-  return [...keys];
+  return [...keys,...(preview?[TEST_MANAGER_KEY]:[])];
 }
 export async function managerRole(manager: string) {
   const root = recruitmentManagerIdentity(manager),
@@ -74,12 +77,12 @@ async function allowedManagerKeys() {
   check(r.error);
   const a = r.data?.template_json?.assignments || {},
     deleted = new Set((a.deletedManagers || []).map(assignmentKey));
-  return new Set<string>(
+  return new Set<string>([TEST_MANAGER_KEY,...
     Object.entries(a.managerGroups || {})
       .filter(
         ([k, g]) => firstClassManagerGroup(g) && !deleted.has(assignmentKey(k)),
       )
-      .map(([k]) => recruitmentManagerIdentity(k)),
+      .map(([k]) => recruitmentManagerIdentity(k))],
   );
 }
 
@@ -341,6 +344,7 @@ export async function syncAccounts() {
     candidates.set(key, label);
     if (group === "Team Mike / Indi") mikeIndiKeys.add(key);
   }
+  if((saved.data||[]).some(a=>a.manager_key===TEST_MANAGER_KEY))candidates.set(TEST_MANAGER_KEY,'Test');
   for (const [key, name] of candidates) {
     const existing = (saved.data || []).find((a) => a.manager_key === key);
     if (!existing) {
@@ -383,7 +387,7 @@ export async function syncAccounts() {
     }
   }
   for (const old of saved.data || [])
-    if (!candidates.has(old.manager_key) && old.enabled) {
+    if (old.manager_key!==TEST_MANAGER_KEY&&!candidates.has(old.manager_key) && old.enabled) {
       const r = await db
         .from(accounts)
         .update({ enabled: false, version: old.version + 1 })

@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('node:assert/strict');
+const exports_={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/available-ranking-history.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:exports_,Date,Intl,Map,Set,Number,Math});
+const {recordRankingDay,availableRankingHistory,rankingScanDay}=exports_;
+assert.equal(rankingScanDay('2026-06-01T23:30:00Z'),'2026-06-02','London day follows daylight saving');
+const base={username:'alice',creatorId:'11111',diamonds:100,league:'A1',rank:1};
+let row=recordRankingDay(base,undefined,'2026-11-29T10:00:00Z');row=recordRankingDay({...base,diamonds:300},row,'2026-11-29T13:00:00Z');assert.equal(row.rankingDays.length,1);assert.equal(row.rankingDays[0].diamonds,300);
+row=recordRankingDay({...base,diamonds:50},row,'2026-11-30T13:00:00Z');assert.equal(row.rankingDays.length,2,'A later day adds a new observation, not a cumulative difference');
+assert.equal(recordRankingDay({...base,creatorId:'22222'},row,'2026-12-01T13:00:00Z').rankingDays.length,1,'Reused usernames must not inherit a different account’s history');
+const run=(id,stamp,rows,region='GB',created=stamp)=>({id,created_at:created,updated_at:stamp,payload:{region,results:{A1:rows}}});
+const creators=[{username:'renamed',creatorId:'11111',region:'GB'},{username:'bob',region:'GB'},{username:'missing',region:'GB'}];
+const runs=[run('1','2026-11-30T13:00:00Z',[row]),run('2','2026-11-29T14:00:00Z',[{...base,diamonds:250}]),run('3','2026-11-30T15:00:00Z',[{username:'bob',diamonds:900}]),run('4','2026-11-30T17:00:00Z',[{...base,diamonds:99999}],'AU'),run('5','2026-11-30T17:00:00Z',[{username:'renamed',creatorId:'different',diamonds:99999}]),run('6','2026-11-30T01:00:00Z',[{username:'missing',diamonds:999}],'GB','2026-11-29T23:00:00Z')];
+const result=availableRankingHistory(runs,creators);assert.equal(result[0].username,'bob');const alice=result.find(r=>r.username==='renamed');assert.equal(alice.total,300);assert.equal(alice.days.length,2);assert.equal(alice.days.find(d=>d.date==='2026-11-29').diamonds,250,'Latest value wins even if lower');assert.equal(alice.bestDay,250);assert.equal(result.find(r=>r.username==='missing').days.length,0,'Undated legacy fetch spanning midnight must not invent dates');assert.equal(availableRankingHistory(runs,[]).length,0);
+console.log('PASS: latest scan per day, no duplicate totals, multi-day preservation, London dates, ID renames, account/region isolation, missing days and descending totals.');

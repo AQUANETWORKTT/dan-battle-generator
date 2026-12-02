@@ -12,6 +12,7 @@ import { fullManagerAccess } from "@/lib/manager-portal-mode";
 import { database } from "@/lib/creator-api-search/db";
 import { randomUUID } from "node:crypto";
 
+import {isTestManager} from "@/lib/manager-test-preview";
 const NAME = "manager-task-completions-v1";
 type Task = {
   id: string;
@@ -29,11 +30,11 @@ type CustomTask = {
   completedAt?: string;
 };
 
-async function tasks() {
+async function tasks(name=NAME) {
   const result = await database()
     .from("poster_templates")
     .select("template_json")
-    .eq("name", NAME)
+    .eq("name", name)
     .maybeSingle();
   if (result.error) throw Error(result.error.message);
   const records = result.data?.template_json?.records;
@@ -60,10 +61,10 @@ async function tasks() {
       : [],
   };
 }
-async function save(records: Task[], customTasks: CustomTask[]) {
+async function save(records: Task[], customTasks: CustomTask[], name=NAME) {
   const result = await database().from("poster_templates").upsert(
     {
-      name: NAME,
+      name,
       template_json: { records, customTasks },
       background_url: null,
       updated_at: new Date().toISOString(),
@@ -74,10 +75,9 @@ async function save(records: Task[], customTasks: CustomTask[]) {
 }
 
 async function handle(request: NextRequest) {
-  const owner = searchSessionValid(request.cookies.get(SEARCH_COOKIE)?.value);
-  const account = owner
-    ? null
-    : await accountForSession(request.cookies.get(MANAGER_COOKIE)?.value);
+  const signedAccount=await accountForSession(request.cookies.get(MANAGER_COOKIE)?.value);
+  const owner = searchSessionValid(request.cookies.get(SEARCH_COOKIE)?.value)&&(!signedAccount||!isTestManager(signedAccount.manager_key)||request.nextUrl.searchParams.get('scope')==='owner');
+  const account = owner ? null : signedAccount;
   const json = (data: unknown, status = 200) =>
     NextResponse.json(data, {
       status,
@@ -89,7 +89,8 @@ async function handle(request: NextRequest) {
     const managedKeys = owner
       ? null
       : new Set(await managerAndJuniorKeys(account!.manager_key));
-    const all = await tasks();
+    const storageName=account&&isTestManager(account.manager_key)?NAME+":test":NAME;
+    const all = await tasks(storageName);
     const visibleRecords = all.records.filter(
       (task) => owner || managedKeys!.has(task.managerKey),
     );
@@ -124,7 +125,7 @@ async function handle(request: NextRequest) {
         createdAt: new Date().toISOString(),
       };
       const next = [...all.customTasks, task];
-      await save(all.records, next);
+      await save(all.records, next,storageName);
       return json({
         records: visibleRecords,
         customTasks: owner
@@ -200,7 +201,7 @@ async function handle(request: NextRequest) {
       ),
       record,
     ];
-    await save(next, all.customTasks);
+    await save(next, all.customTasks,storageName);
     return json({
       records: next.filter(
         (task) => owner || managedKeys!.has(task.managerKey),

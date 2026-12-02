@@ -1,4 +1,5 @@
 "use client";
+import {confirmTaskCompletion} from "@/lib/confirm-task-completion";
 import { useEffect, useState } from "react";
 import { Picture } from "./Portal";
 import {
@@ -73,6 +74,7 @@ export default function MorningMessages({
     [choices, setChoices] = useState<Record<string, number>>({});
   async function toggle(item: Message) {
     const completed = !item.completed;
+    if(completed&&!await confirmTaskCompletion())return;
     setItems((all) =>
       all.map((x) =>
         x.id === item.id && x.date === item.date ? { ...x, completed } : x,
@@ -201,35 +203,7 @@ export default function MorningMessages({
         Loading morning messages…
       </p>
     );
-  if (allComplete)
-    return (
-      <details className="profile-update-reminder task-section-complete">
-        <summary
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            cursor: "pointer",
-            fontFamily: "var(--font-norwester), Impact, sans-serif",
-            fontSize: 20,
-            color: "#eed397",
-          }}
-        >
-          <span>Morning messages</span>
-          <span>✅</span>
-        </summary>
-        <div className="task-section-content morning-messages">
-          {selected.map((item) => (
-            <article key={item.id} className="morning-message completed">
-              <Picture username={item.username} />
-              <div className="morning-message-content">
-                <h3>@{item.username}</h3>
-              </div>
-            </article>
-          ))}
-        </div>
-      </details>
-    );
+  if (allComplete) return null;
   if (!selected.length) return null;
   return (
     <>
@@ -251,7 +225,7 @@ export default function MorningMessages({
           Complete morning messages
         </button>
       )}
-      {selected.map((item) => {
+      {selected.filter(item=>!item.completed).map((item) => {
         const choiceKey = item.date + ":" + item.id,
           sample = congratulationsMessage(
             choices[choiceKey] ?? 0,

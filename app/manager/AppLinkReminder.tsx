@@ -1,5 +1,5 @@
 "use client";
-import {appLinkVisible,appLinkCompleted} from "@/lib/app-link-reminder";
+import {appLinkVisible,appLinkCompleted,appLinkOverdue} from "@/lib/app-link-reminder";
 import { useState } from "react";
 
 const APP_LINK_MESSAGE = `Hey! Just checking in, now you have been with us 3 days it’s time to get you registered on our FIRST CLASS APP 🤍✈️
@@ -20,9 +20,9 @@ Once you’re in, get familiar with it. This is going to play a big role in how 
 type Creator = { id: string; username: string; managerKey: string; manager: string; agencyDays: number | null; appLinkDays?: number | null; joinedDate?:string|null };
 type Task = { id: string; managerKey: string; completed: boolean; completedAt?: string };
 
-export default function AppLinkReminder({ creators, month, records, onToggle, executiveKey, showManager = false }: { creators: Creator[]; month: string; records: Task[]; onToggle: (creator: Creator) => void; executiveKey?: string; showManager?: boolean }) {
+export default function AppLinkReminder({ creators, month, records, onToggle, juniorManagerKeys = [], showManager = false }: { creators: Creator[]; month: string; records: Task[]; onToggle: (creator: Creator) => void; juniorManagerKeys?: string[]; showManager?: boolean }) {
   const [copied, setCopied] = useState(false);
-  const due = creators.filter(creator => appLinkVisible(creator,records));
+  const due = creators.filter(creator => appLinkVisible(creator,records)&&!appLinkCompleted(creator,records));
   const complete = due.length > 0 && due.every((creator) => appLinkCompleted(creator,records));
   if (!due.length) return null;
   async function copyMessage() {
@@ -36,7 +36,7 @@ export default function AppLinkReminder({ creators, month, records, onToggle, ex
       <button type="button" className="manager-button" onClick={() => void copyMessage()}>{copied ? "Copied" : "Copy First Class message"}</button>
     </div>
     <div className="profile-update-people">
-      {due.map((creator) => { const completed = appLinkCompleted(creator,records), junior = executiveKey && creator.managerKey !== executiveKey, managerName = creator.manager.replace(/^Team\s+/i, ''), label = showManager ? managerName : junior ? `Junior manager · ${managerName}` : 'Send First Class app link'; return <div key={creator.id} className={'profile-update-person' + (completed ? ' completed' : '') + (junior ? ' junior-task' : '')}><div><strong>@{creator.username}</strong><span className="manager-muted">{label}</span></div><label className="morning-complete"><span>Done</span><input type="checkbox" checked={completed} onChange={() => onToggle(creator)} /></label></div>; })}
+      {due.map((creator) => { const completed = appLinkCompleted(creator,records), junior = juniorManagerKeys.includes(creator.managerKey), managerName = creator.manager.replace(/^Team\s+/i, ''), label = !showManager && junior ? `Junior manager · ${managerName}` : managerName; return <div key={creator.id} className={'profile-update-person' + (completed ? ' completed' : '') + (junior ? ' junior-task' : '')}><div><strong>@{creator.username}</strong><span className="manager-muted">{label}</span>{appLinkOverdue(creator)&&<small className="app-link-overdue">Overdue · day {creator.appLinkDays}</small>}</div><label className="morning-complete"><span>Done</span><input type="checkbox" checked={completed} onChange={() => onToggle(creator)} /></label></div>; })}
     </div>
     </div>;
   if (complete) return <details className="profile-update-reminder app-link-reminder task-section-complete"><summary style={{display:'flex',alignItems:'center',justifyContent:'space-between',cursor:'pointer',fontFamily:'var(--font-norwester), Impact, sans-serif',fontSize:20,color:'#eed397'}}><span>Send First Class app link</span><span>✅</span></summary>{content}</details>;
