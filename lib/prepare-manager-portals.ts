@@ -29,5 +29,6 @@ export async function prepareManagerPortals(){
   const results=await Promise.allSettled(batch.map(([,run])=>run()));
   results.forEach((r,i)=>{if(r.status==='rejected'){failures.push(batch[i][0]);console.error('Portal preparation failed:',batch[i][0],r.reason instanceof Error?r.reason.message:'Unknown error');}});
  }
+ try{const {prepareManagerBriefings}=await import('./manager-daily-brief-server');await prepareManagerBriefings();}catch(error){failures.push('daily briefings');console.error('Briefing preparation failed',error instanceof Error?error.message:'Unknown error');}
  return {ready:failures.length===0,failures};
 }

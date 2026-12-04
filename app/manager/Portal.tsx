@@ -1156,7 +1156,7 @@ export default function Dashboard({
     : null;
   return (
     <section>
-      {!owner&&!creators&&source?.testPreview&&<DailyBriefing/>}
+      {!owner&&!creators&&source&&<DailyBriefing/>}
       {!creators && !hideQuote && (
         <DailyQuote loading={!source && !error} seed={source?.quoteSeed || 0} />
       )}{" "}

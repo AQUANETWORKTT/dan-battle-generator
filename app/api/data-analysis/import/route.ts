@@ -1,4 +1,3 @@
-import {after} from 'next/server';
 import {queueTeamPosterPreparation} from "@/lib/team-poster-preparation";
 import {invalidatePortalData} from '@/lib/manager-portal-cache';
 import {NextResponse } from "next/server";
@@ -587,7 +586,6 @@ export async function POST(req: Request) {
       }
 
       invalidatePortalData();
-    after(async()=>{try{const {prepareTestBriefing}=await import('@/lib/manager-daily-brief-server');await prepareTestBriefing();}catch(e){console.error('Test briefing preparation failed',e instanceof Error?e.message:'Unknown error');}});
       return NextResponse.json({
         success: true,
         mode: importMode,
@@ -674,8 +672,9 @@ export async function POST(req: Request) {
       (row) => row.graduation_status
     ).length;
 
+    const {recordBriefingUpload}=await import('@/lib/manager-daily-brief-server');
+    await recordBriefingUpload(allRows.map(row=>String(row.stat_date)));
     invalidatePortalData();
-    after(async()=>{try{const {prepareTestBriefing}=await import('@/lib/manager-daily-brief-server');await prepareTestBriefing();}catch(e){console.error('Test briefing preparation failed',e instanceof Error?e.message:'Unknown error');}});
     await queueTeamPosterPreparation(new URL(req.url).origin);
     return NextResponse.json({
       success: true,
