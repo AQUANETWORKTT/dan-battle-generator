@@ -11,7 +11,7 @@ import {recruitmentManagerIdentity} from './recruitment-manager-aliases';
 import {database} from './creator-api-search/db';
 import {overview,Stat,managerKey,portalCreatorActive} from './manager-overview';
 import {unstable_cache} from 'next/cache';
-const recruitmentTotals=unstable_cache(async()=>{const r=await recruitmentLeaderboard(new Request('https://firstclassagency.management/api/data-analysis/recruitment-leaderboard?period=month'));if(!r.ok)throw Error('Could not load new creator totals.');return (await r.json()).managers as {key:string;group:string;recruits:number;diamonds:number}[];},['portal-recruitment-totals-v3'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
+const recruitmentTotals=unstable_cache(async()=>{const r=await recruitmentLeaderboard(new Request('https://firstclassagency.management/api/data-analysis/recruitment-leaderboard?period=month'));if(!r.ok)throw Error('Could not load new creator totals.');return (await r.json()).managers as {key:string;group:string;recruits:number;diamonds:number}[];},['portal-recruitment-totals-v4'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
 const fields='id,creator_id,creator_username,manager_email,email,agency,team,group_name,stat_date,data_period,diamonds,live_hours,matches,live_streams,graduation_status,valid_live_days,days_since_joining,join_time';
 async function readOverview(scope:string|null,allAgencies=false,_day?:string,includeAllFirstClass=false,month?:string,manualTransfers=true){
  const db=database();let latestQuery=db.from('creator_daily_stats').select('stat_date').or('data_period.is.null,data_period.neq.mature_month_total');
@@ -37,10 +37,10 @@ async function readOverview(scope:string|null,allAgencies=false,_day?:string,inc
 }
 // Auth is checked by the API. Shared snapshots are filtered to the manager scope before returning.
 // Compress the shared snapshot to keep large agencies below hosting cache-entry limits.
-const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v17'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
+const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v18'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
 export async function loadOverviewSnapshot(includeAllFirstClass:boolean,allAgencies=false,manualTransfers=true){
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v17',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
+ const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v18',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
  return base;
 }
 export async function loadOverview(scope:string|string[]|null,allAgencies=false,manualTransfers=true){

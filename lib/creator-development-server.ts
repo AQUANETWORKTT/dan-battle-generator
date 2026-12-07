@@ -23,7 +23,7 @@ async function read(includeAllFirstClass:boolean){const overview=await loadOverv
  const sort=(a:{status:string;remaining:number},b:{status:string;remaining:number})=>(order[a.status]-order[b.status])||b.remaining-a.remaining;
  return {month,latest:overview.latest,graduation:graduation.sort(sort),mature:matureCreators.sort(sort),maintain:maintain.sort(sort)};
 }
-const snapshot=portalResultCache(read,'manager-creator-development-v7');
+const snapshot=portalResultCache(read,'manager-creator-development-v8');
 export async function loadCreatorDevelopment(scope:string|string[]|null){
  const base=await snapshot(true);if(!scope)return base;
  const keys=new Set(Array.isArray(scope)?scope:[scope]),filter=(rows:typeof base.maintain)=>rows.filter(c=>keys.has(c.managerKey));

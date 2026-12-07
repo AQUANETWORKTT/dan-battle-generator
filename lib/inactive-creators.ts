@@ -24,7 +24,7 @@ async function read(includeAllFirstClass:boolean){
  }).sort((a,b)=>b.bestDiamonds-a.bestDiamonds||a.username.localeCompare(b.username));
  return {month:overview.month,latest:overview.latest,creators};
 }
-const snapshot=portalResultCache(read,'inactive-creators-v4');
+const snapshot=portalResultCache(read,'inactive-creators-v5');
 export async function loadInactiveCreators(scope:string|string[]|null){
  const base=await snapshot(true);if(!scope)return base;
  const keys=new Set(Array.isArray(scope)?scope:[scope]);return {...base,creators:base.creators.filter(c=>keys.has(c.managerKey))};

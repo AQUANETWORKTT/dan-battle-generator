@@ -8,3 +8,6 @@ assert.equal(plan[0].folder,'First Class/Team Kyran & Ash');assert.equal(plan[1]
 assert.equal(plan[2].folder,'First Class/Team Rach');assert.equal(plan[3].folder,'Respawn');assert.equal(plan[4].folder,'Unsorted');assert.equal(plan[5].folder,'Unsorted');
 assert.equal(plan.length,6,'No poster is dropped');
 console.log('Assignment directory passed: saved manager names/groups override old upload groups, Kyran & Ash aliases combine, Rach gets own First Class folder, unknowns are kept.');
+
+const separated=h2hDirectoryMembers([{creator_username:'kyran_creator',manager_email:'firstclassagency_kyran@outlook.com'},{creator_username:'ash_creator',manager_email:'firstclassagency_kyranash@outlook.com'}],{managerGroups:{firstclassagencykyranoutlookcom:'Team Dan / James',firstclassagencykyranashoutlookcom:'Team Dan / James'},managerNames:{firstclassagencykyranoutlookcom:'Team Kyran',firstclassagencykyranashoutlookcom:'Team Ash'}});
+const separatedPlan=h2hExportPlan([{name1:'kyran_creator'},{name1:'ash_creator'}],separated);assert.equal(separatedPlan[0].folder,'First Class/Team Kyran');assert.equal(separatedPlan[1].folder,'First Class/Team Ash');

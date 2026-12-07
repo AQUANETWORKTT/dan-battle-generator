@@ -36,3 +36,5 @@ async function run(){
  console.log('Bulk lookup passed: normalization, exact matching, order/duplicates, aliases, summaries, copy text, 10,000 inputs, indexed batching, paginated fallback, rename resolution and lazy history.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
+
+const splitAssignments={managerGroups:{firstclassagencykyranoutlookcom:'New Managers',firstclassagencykyranashoutlookcom:'Team Dan / James'},managerNames:{firstclassagencykyranoutlookcom:'Team Kyran',firstclassagencykyranashoutlookcom:'Team Ash'}};assert.equal(model.lookupManager({manager_email:'firstclassagency_kyran@outlook.com'},splitAssignments),'Team Kyran');assert.equal(model.lookupManager({manager_email:'firstclassagency_kyranash@outlook.com'},splitAssignments),'Team Ash');

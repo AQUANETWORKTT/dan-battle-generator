@@ -27,7 +27,7 @@ const isExcludedManager = (value: unknown) => managerIdentity(value) === "mikeha
 // Team Kyran instead of dropping it because Brandy is now excluded.
 const BRANDY_IDENTITIES = new Set(["brandyfalconer33", "brandyfalconer35"]);
 const KYRAN_MANAGER_KEY = KYRAN_ASH_KEY;
-const KYRAN_MANAGER_NAME = "Team Kyran & Ash";
+const KYRAN_MANAGER_NAME = "Team Ash";
 const isBrandyManager = (value: unknown) => BRANDY_IDENTITIES.has(managerIdentity(value));
 const managerRaw = (row: Row) => text(row.manager_email || row.creator_network_manager || row["Creator Network manager"] || row.email);
 // Permanent Manager Diamonds attribution requested for Dan Bradley. Apply it

@@ -48,3 +48,5 @@ async function grant(key,sections,templateIds=[]){return permissionApi.PATCH(req
  console.log('Portal permissions passed: unchanged defaults, signed leadership writes, per-manager grants/revocation, guest isolation, additional designs, private template copies, ownership checks and private defaults.');
  console.log('All-managers checks passed: mixed access, bulk enable/disable, bulk designs, unrelated individual grants preserved and unauthorized bulk writes rejected.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+assert.notEqual(model.posterPermissionKey("firstclassagency_kyran@outlook.com"),model.posterPermissionKey("firstclassagency_kyranash@outlook.com"),"Kyran and Ash must not inherit each other’s portal permissions after the split");

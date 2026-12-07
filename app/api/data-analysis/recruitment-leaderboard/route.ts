@@ -128,7 +128,7 @@ export async function GET(request: Request) {
       const managerKey = recruitmentTeamOwner(savedManager);
       if (recruitmentManagerIdentity(savedManager) !== managerKey) continue;
       if (!managerKey || deleted.has(managerKey) || isExcludedManager(managerKey) || isKjbManager(managerKey) || group === "Excluded") continue;
-      managers.set(managerKey, { key: managerKey, manager: nameForManager(managerKey) || (managerKey === KYRAN_ASH_KEY ? "Team Kyran & Ash" : label(savedManager)), group: groupForManager(managerKey) === "Unassigned" ? group : groupForManager(managerKey), recruits: 0, diamonds: 0, hours: 0, dph: 0 });
+      managers.set(managerKey, { key: managerKey, manager: nameForManager(managerKey) || (managerKey === KYRAN_ASH_KEY ? "Team Ash" : label(savedManager)), group: groupForManager(managerKey) === "Unassigned" ? group : groupForManager(managerKey), recruits: 0, diamonds: 0, hours: 0, dph: 0 });
     }
     for (const recruit of recruits) {
       const current = managers.get(recruit.managerKey) || { key: recruit.managerKey, manager: recruit.manager, group: recruit.group, recruits: 0, diamonds: 0, hours: 0, dph: 0 };

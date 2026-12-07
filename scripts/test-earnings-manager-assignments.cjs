@@ -6,3 +6,8 @@ const result=earningsManagerAssignments({managerGroups:{[combined]:'Team Dan / J
 assert.equal(result.groups[canonical],'Team Dan / James');assert.equal(result.names[canonical],'Team Kyran & Ash');assert(!result.deleted.has(canonical));assert(result.deleted.has('removed'));assert(!result.groups.removed);assert.equal(result.parents.demi,canonical);
 const deleted=earningsManagerAssignments({managerGroups:{[combined]:'Team Dan / James'},deletedManagers:[combined]});assert(deleted.deleted.has(canonical));assert(!deleted.groups[canonical],'An actually deleted combined account must stay removed');
 console.log('Earnings assignments passed: retired aliases cannot hide the active Kyran & Ash team; canonical names, parent links and real deletions are preserved.');
+
+const {recruitmentManagerIdentity}=load('lib/recruitment-manager-aliases.ts');
+assert.equal(recruitmentManagerIdentity('firstclassagency_kyran@outlook.com'),'firstclassagencykyran');assert.equal(recruitmentManagerIdentity('firstclassagency_kyranash@outlook.com'),canonical);
+const split=earningsManagerAssignments({managerGroups:{[combined]:'Team Dan / James',[kyran]:'New Managers',[ash]:'Team Dan / James'},managerNames:{[combined]:'Team Ash',[kyran]:'Team Kyran',[ash]:'Team Ash'},deletedManagers:[ash],managerParents:{demi:combined,chloe:combined,gem:combined}});
+assert.equal(split.names[canonical],'Team Ash');assert.equal(split.names.firstclassagencykyran,'Team Kyran');assert.equal(split.groups.firstclassagencykyran,'New Managers');assert.equal(split.parents.demi,canonical);assert(!split.deleted.has('firstclassagencykyran'));

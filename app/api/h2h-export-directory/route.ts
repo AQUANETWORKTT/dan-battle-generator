@@ -21,7 +21,7 @@ const directory=portalResultCache(async()=>{
   if(page.error)throw Error(page.error.message);rows.push(...page.data);if(page.data.length<1000)break;
  }
  return {latest:latest.data.stat_date,members:h2hDirectoryMembers(applyManualManagerChanges(rows,await loadManualManagerChanges()),settings.data?.template_json?.assignments||{})};
-},'h2h-export-assignment-directory-v1');
+},'h2h-export-assignment-directory-v2');
 
 export async function POST(request:NextRequest){
  if(!searchSessionValid(request.cookies.get(SEARCH_COOKIE)?.value))return NextResponse.json({error:'Sign in through Leadership to use agency-only exports.'},{status:401});
