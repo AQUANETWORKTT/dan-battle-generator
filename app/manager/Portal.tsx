@@ -352,7 +352,7 @@ export function Summary({
         task.completed,
     );
     const completed = !current;
-    if(completed&&!await confirmTaskCompletion())return;
+    if(kind==="app-link"&&completed&&!await confirmTaskCompletion())return;
     setTaskRecords((records) => [
       ...records.filter(
         (task) => !(task.id === id && task.managerKey === creator.managerKey),
@@ -415,7 +415,6 @@ export function Summary({
   }
   async function toggleCustomTask(task: CustomTask) {
     const completed = !task.completed;
-    if(completed&&!await confirmTaskCompletion())return;
     setCustomTasks((tasks) =>
       tasks.map((item) =>
         item.id === task.id ? { ...item, completed } : item,

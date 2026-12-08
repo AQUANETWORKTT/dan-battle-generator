@@ -66,7 +66,7 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
   const [images,setImages] = useState<Record<string,string>>({});
   const [selected,setSelected] = useState('');
   const [busy,setBusy] = useState(false);
-  const [inAgencyOnly,setInAgencyOnly] = useState(false);
+  const useAgencyFolders = allowAgencyFolders;
   const [status,setStatus] = useState('Paste matchups or load your November 2nd list.');
   const [exportBattle,setExportBattle] = useState<H2HPoster | null>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -134,12 +134,12 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
   }
 
   async function download(all: boolean) {
-    if (!posters.length || (!inAgencyOnly&&(all ? missing.length : selectedMissing)) || errors.length) return;
+    if (!posters.length || (!useAgencyFolders&&(all ? missing.length : selectedMissing)) || errors.length) return;
     const candidates = all ? posters : previews;
     const abort = new AbortController();controller.current=abort;markBusy(true);
     try {
       let plan=candidates.map(poster=>({poster,folder:''}));
-      if(inAgencyOnly){
+      if(useAgencyFolders){
         setStatus('Checking agency creators and export folders…');
         const response=await fetch('/api/h2h-export-directory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[...new Set(candidates.map(p=>p.name1))]}),signal:abort.signal});
         const body=await response.json();
@@ -152,7 +152,7 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
       await document.fonts.ready;
       const zip=new JSZip();
       const unsorted=plan.filter(entry=>entry.folder==='Unsorted').length;
-      const exportSummary=inAgencyOnly?`${targets.length} posters to export · ${unsorted} in Unsorted. `:'';
+      const exportSummary=useAgencyFolders?`${targets.length} posters to export · ${unsorted} in Unsorted. `:'';
       const manifest=[twoVTwo?'File,Top left,Top right,Bottom left,Bottom right,Date,Time':'File,Creator 1,Creator 2,Date,Time'];
       for(let i=0;i<targets.length;i++) {
         if(abort.signal.aborted)throw Error('Download cancelled. No incomplete ZIP was saved.');
@@ -174,8 +174,8 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
       setStatus(exportSummary+'Preparing ZIP…');
       const blob=await zip.generateAsync({type:'blob'});
       if(abort.signal.aborted)throw Error('Download cancelled.');
-      saveAs(blob,`H2H-${twoVTwo?'2V2-':''}${date}-${targets.length}-posters${inAgencyOnly?'-in-agency':''}.zip`);
-      setStatus(`Downloaded ${targets.length} posters${inAgencyOnly?` in agency/manager folders · ${unsorted} in Unsorted · none skipped`:''}.`);
+      saveAs(blob,`H2H-${twoVTwo?'2V2-':''}${date}-${targets.length}-posters${useAgencyFolders?'-by-team':''}.zip`);
+      setStatus(`Downloaded ${targets.length} posters${useAgencyFolders?` in agency/manager folders · ${unsorted} in Unsorted · none skipped`:''}.`);
     } catch(error) {setStatus(error instanceof Error?error.message:'Download failed.');}
     finally {setExportBattle(null);markBusy(false);}
   }
@@ -204,9 +204,8 @@ export default function H2HPosterBuilder({templateControls,renderPoster,getAvata
       <div role="status" aria-live="polite" className="rounded-xl border border-white/15 bg-black/35 p-4 text-sm"><p className="mb-2 font-bold text-yellow-200">{parsed.rows.length} matchups · {parsed.rows.length*count} posters · {missing.length} pictures missing</p>{status}{busy && <button className="ml-3 font-bold text-red-200 underline" onClick={()=>controller.current?.abort()}>Cancel</button>}</div>
       {!!errors.length && <div role="alert" className="rounded-xl border border-red-300/30 bg-red-950/30 p-4 text-sm text-red-200">{errors.map((error,i)=><p key={i}>{error}</p>)}</div>}
       {!!checks.warnings.length && <div className="rounded-xl border border-amber-300/30 p-4 text-sm text-amber-200">{checks.warnings.map(w=><p key={w}>{w}</p>)}</div>}
-      {allowAgencyFolders&&<label className="flex items-center gap-3 rounded-xl border border-yellow-300/25 bg-yellow-300/5 p-4 text-sm font-bold text-yellow-200"><input type="checkbox" checked={inAgencyOnly} disabled={busy} onChange={e=>setInAgencyOnly(e.target.checked)}/>In agency only</label>}
-      {inAgencyOnly&&<p className="text-xs text-white/60">Export every poster. Sub-agencies get one folder each; First Class is split by manager. Anything unmatched goes into Unsorted. Nothing is skipped.</p>}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><button className={button} disabled={busy||!posters.length||(!inAgencyOnly&&!!missing.length)} onClick={()=>void download(true)}>Download all {posters.length || parsed.rows.length*count} posters</button><button className={button} disabled={busy||!previews.length||(!inAgencyOnly&&selectedMissing)} onClick={()=>void download(false)}>Download selected matchup</button></div>
+      {useAgencyFolders&&<p className="text-xs text-white/60">Export every poster. Sub-agencies get one folder each; First Class is split by manager. Anything unmatched goes into Unsorted. Nothing is skipped.</p>}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><button className={button} disabled={busy||!posters.length||(!useAgencyFolders&&!!missing.length)} onClick={()=>void download(true)}>Download all {posters.length || parsed.rows.length*count} posters</button><button className={button} disabled={busy||!previews.length||(!useAgencyFolders&&selectedMissing)} onClick={()=>void download(false)}>Download selected matchup</button></div>
       {!!names.length && <details className="rounded-xl border border-white/15 p-4" open={previewRequested && missing.length>0}><summary className="cursor-pointer font-bold text-yellow-200">Creator pictures · {names.length}</summary>
         <div className="mt-3 grid grid-cols-2 gap-3">{names.map(name=><label key={name.toLowerCase()} data-h2h-photo={name.toLowerCase()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!busy)void upload(name,e.dataTransfer.files?.[0]);}} className={`flex min-h-44 min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-3 text-center ${images[name.toLowerCase()]?'border-white/20 bg-white/5':'border-yellow-300/60 bg-yellow-300/5'} ${busy?'opacity-60':''}`}>
           {images[name.toLowerCase()]?<img src={images[name.toLowerCase()]} alt={name} className="h-20 w-20 rounded-full object-cover"/>:<span className="flex h-20 w-20 items-center justify-center rounded-full bg-black/50 text-xs text-yellow-200">Missing photo</span>}

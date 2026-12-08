@@ -1,5 +1,4 @@
 "use client";
-import {confirmTaskCompletion} from "@/lib/confirm-task-completion";
 import { useEffect, useState } from "react";
 import { Picture } from "./Portal";
 import {
@@ -74,7 +73,6 @@ export default function MorningMessages({
     [choices, setChoices] = useState<Record<string, number>>({});
   async function toggle(item: Message) {
     const completed = !item.completed;
-    if(completed&&!await confirmTaskCompletion())return;
     setItems((all) =>
       all.map((x) =>
         x.id === item.id && x.date === item.date ? { ...x, completed } : x,
