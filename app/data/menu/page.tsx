@@ -51,6 +51,7 @@ const originalGroups: Array<{ title: string; description: string; accent: Accent
     { href: "/data/focus-target-tracker", number: "23", label: "Focus targets", title: "Manager Target Tracker", description: "Specific creators from Team Dan / James managers to track monthly progress.", accent: "emerald" },
   ] },
   { title: "Creator Analysis", description: "Performance analysis, creator health and agency intelligence.", accent: "purple", workspaces: [
+    { href: "/data/creator-overview", number: "CO", label: "Daily team activity", title: "Creator Overview", description: "A spreadsheet view of daily diamonds, missed LIVE days and month-on-month progress for your selected team.", accent: "emerald" },
     { href: "/creator-intelligence", number: "02", label: "Creator health", title: "New Health Score System", description: "Creator health scoring, manager groups, reports and performance trends in one place.", accent: "sky" },
     { href: "/data/creator-performance-review", number: "32", label: "Creator review", title: "Performance Review", description: "Review two months of activity, quality and recency for First Class Agency_Dan or the wider Team Dan / James group.", accent: "purple" },
     { href: "/data/starlight-creators", number: "33", label: "Campaigns", title: "Starlight Creators", description: "Upload daily Starlight exports, rank First Class managers and identify creators who still need support.", accent: "yellow" },
