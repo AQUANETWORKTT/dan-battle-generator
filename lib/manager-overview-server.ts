@@ -20,7 +20,7 @@ async function readOverview(scope:string|null,allAgencies=false,_day?:string,inc
  if(latest.error)throw Error(latest.error.message);if(!latest.data)throw Error(month?`No creator uploads for ${month}.`:'No creator uploads yet.');
  const settings=await db.from('poster_templates').select('template_json').eq('name','manager-assignment-settings').maybeSingle();if(settings.error)throw Error(settings.error.message);
  const a=settings.data?.template_json?.assignments||{},groups=Object.fromEntries(Object.entries(a.managerGroups||{}).map(([k,v])=>[k.toLowerCase().replace(/[^a-z0-9]/g,''),String(v)])),inPortalGroup=(row:Stat)=>Object.entries(groups).some(([key,group])=>recruitmentManagerIdentity(key)===managerKey(row)&&(group==='Team Dan / James'||includeAllFirstClass&&group==='Team Mike / Indi'));
- const end=String(latest.data.stat_date),d=new Date(end+'T12:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-1);const start=d.toISOString().slice(0,10),roster:Stat[]=[],rows:Stat[]=[];
+ const end=String(latest.data.stat_date),d=new Date(end+'T12:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-1);const rollingStart=new Date(new Date(end+'T12:00:00Z').getTime()-29*86400000).toISOString().slice(0,10),start=[d.toISOString().slice(0,10),rollingStart].sort()[0],roster:Stat[]=[],rows:Stat[]=[];
  for(let from=0;;from+=1000){const r=await db.from('creator_daily_stats').select(fields).eq('stat_date',end).order('id').range(from,from+999);if(r.error)throw Error(r.error.message);roster.push(...r.data);if(r.data.length<1000)break;}
  const transfers=manualTransfers&&!month?await loadManualManagerChanges():{};
  const effectiveRoster=applyManualManagerChanges(roster,transfers);
@@ -37,10 +37,10 @@ async function readOverview(scope:string|null,allAgencies=false,_day?:string,inc
 }
 // Auth is checked by the API. Shared snapshots are filtered to the manager scope before returning.
 // Compress the shared snapshot to keep large agencies below hosting cache-entry limits.
-const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v18'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
+const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v20'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
 export async function loadOverviewSnapshot(includeAllFirstClass:boolean,allAgencies=false,manualTransfers=true){
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v18',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
+ const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v20',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
  return base;
 }
 export async function loadOverview(scope:string|string[]|null,allAgencies=false,manualTransfers=true){

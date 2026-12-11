@@ -1,4 +1,5 @@
 "use client";
+import {swapTwoVTwo,applyTwoVTwoPhoto,twoVTwoPhotoRequests} from '@/lib/two-v-two-state';
 import {clearManagerPageData} from "@/lib/manager-page-data";
 import {cleanPosterPermissions,posterModeAllowed,type PosterPortalPermissions} from '@/lib/poster-portal-permissions';
 import PortalPermissions from './PortalPermissions';
@@ -1224,6 +1225,8 @@ export default function BattleGenerator({
   const [singleBattle, setSingleBattle] = useState<Battle>(() =>
     createBattle(`single-${stableId}`),
   );
+  const twoVTwoRequests = useRef<ReturnType<typeof twoVTwoPhotoRequests> | null>(null);
+  if (!twoVTwoRequests.current) twoVTwoRequests.current = twoVTwoPhotoRequests();
   const [twoVTwoBattle, setTwoVTwoBattle] = useState<TwoVTwoBattle>({
     home1: "",
     home2: "",
@@ -3413,6 +3416,7 @@ export default function BattleGenerator({
   }
 
   function clearTwoVTwoPoster() {
+    twoVTwoRequests.current!.reset();
     setTwoVTwoBattle({
       home1: "",
       home2: "",
@@ -3435,31 +3439,11 @@ export default function BattleGenerator({
   }
 
   function swapTwoVTwoOpponents() {
-    setTwoVTwoBattle((current) => ({
-      ...current,
-      home1: current.home2,
-      home2: current.home1,
-      away1: current.away2,
-      away2: current.away1,
-      image1: current.image2,
-      image2: current.image1,
-      image3: current.image4,
-      image4: current.image3,
-    }));
+    setTwoVTwoBattle((current) => swapTwoVTwo(current, "opponents"));
   }
 
   function swapTwoVTwoSides() {
-    setTwoVTwoBattle((current) => ({
-      ...current,
-      home1: current.away1,
-      home2: current.away2,
-      away1: current.home1,
-      away2: current.home2,
-      image1: current.image3,
-      image2: current.image4,
-      image3: current.image1,
-      image4: current.image2,
-    }));
+    setTwoVTwoBattle((current) => swapTwoVTwo(current, "sides"));
   }
 
   async function readTwoVTwoPaste() {
@@ -3490,13 +3474,13 @@ export default function BattleGenerator({
     });
   }
 
-  async function autoFillTwoVTwoAvatar(
-    field: "image1" | "image2" | "image3" | "image4",
-    username: string,
-  ) {
+  async function autoFillTwoVTwoAvatar(field: "image1" | "image2" | "image3" | "image4", username: string) {
+    if (!username.trim()) return;
+    const expectedImage = twoVTwoBattle[field];
+    const request = twoVTwoRequests.current!.begin(username);
     const avatar = await fetchTikTokAvatar(username);
-    if (avatar)
-      setTwoVTwoBattle((current) => ({ ...current, [field]: avatar }));
+    if (avatar && twoVTwoRequests.current!.current(request))
+      setTwoVTwoBattle((current) => applyTwoVTwoPhoto(current, field, username, expectedImage, avatar));
   }
 
   async function imageToDataUrl(src: string) {
@@ -3779,12 +3763,13 @@ export default function BattleGenerator({
     const inputId = `two-v-two-${field}`;
     const image = twoVTwoBattle[field];
     const setImage = (file: File) => {
+      const username = twoVTwoBattle[usernameField], expectedImage = twoVTwoBattle[field];
+      const request = twoVTwoRequests.current!.begin(username);
       const reader = new FileReader();
-      reader.onload = () =>
-        setTwoVTwoBattle((current) => ({
-          ...current,
-          [field]: String(reader.result || ""),
-        }));
+      reader.onload = () => {
+        if (twoVTwoRequests.current!.current(request))
+          setTwoVTwoBattle((current) => applyTwoVTwoPhoto(current, field, username, expectedImage, String(reader.result || "")));
+      };
       reader.readAsDataURL(file);
     };
     return (
@@ -4006,6 +3991,7 @@ export default function BattleGenerator({
                     </div>
                   ) : image ? (
                     <img
+                      key={`${avatar}-${name}-${image}`}
                       crossOrigin="anonymous"
                       src={addCacheBustToImageUrl(image, `${avatar}-${name}`)}
                       className="w-full h-full rounded-full object-cover"

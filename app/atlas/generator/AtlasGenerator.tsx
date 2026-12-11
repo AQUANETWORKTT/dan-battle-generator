@@ -1,4 +1,5 @@
 "use client";
+import {swapTwoVTwo,applyTwoVTwoPhoto,twoVTwoPhotoRequests} from '@/lib/two-v-two-state';
 
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Rnd } from "react-rnd";
@@ -888,6 +889,8 @@ export default function BattleGeneratorPage() {
   const [singleBattle, setSingleBattle] = useState<Battle>(() =>
     createBattle(`single-${stableId}`)
   );
+  const twoVTwoRequests = useRef<ReturnType<typeof twoVTwoPhotoRequests> | null>(null);
+  if (!twoVTwoRequests.current) twoVTwoRequests.current = twoVTwoPhotoRequests();
   const [twoVTwoBattle, setTwoVTwoBattle] = useState<TwoVTwoBattle>({ home1: "", home2: "", away1: "", away2: "", image1: "", image2: "", image3: "", image4: "", time: "", date: "" });
   const [twoVTwoDay, setTwoVTwoDay] = useState("");
   const [twoVTwoMonth, setTwoVTwoMonth] = useState(() => String(new Date().getMonth()));
@@ -2312,6 +2315,7 @@ export default function BattleGeneratorPage() {
   }
 
   function clearTwoVTwoPoster() {
+    twoVTwoRequests.current!.reset();
     setTwoVTwoBattle({ home1: "", home2: "", away1: "", away2: "", image1: "", image2: "", image3: "", image4: "", time: "", date: "" });
     setTwoVTwoDay("");
     setTwoVTwoMonth(String(new Date().getMonth()));
@@ -2320,31 +2324,11 @@ export default function BattleGeneratorPage() {
   }
 
   function swapTwoVTwoOpponents() {
-    setTwoVTwoBattle((current) => ({
-      ...current,
-      home1: current.home2,
-      home2: current.home1,
-      away1: current.away2,
-      away2: current.away1,
-      image1: current.image2,
-      image2: current.image1,
-      image3: current.image4,
-      image4: current.image3,
-    }));
+    setTwoVTwoBattle((current) => swapTwoVTwo(current, "opponents"));
   }
 
   function swapTwoVTwoSides() {
-    setTwoVTwoBattle((current) => ({
-      ...current,
-      home1: current.away1,
-      home2: current.away2,
-      away1: current.home1,
-      away2: current.home2,
-      image1: current.image3,
-      image2: current.image4,
-      image3: current.image1,
-      image4: current.image2,
-    }));
+    setTwoVTwoBattle((current) => swapTwoVTwo(current, "sides"));
   }
 
   async function readTwoVTwoPaste() {
@@ -2362,8 +2346,12 @@ export default function BattleGeneratorPage() {
   }
 
   async function autoFillTwoVTwoAvatar(field: "image1" | "image2" | "image3" | "image4", username: string) {
+    if (!username.trim()) return;
+    const expectedImage = twoVTwoBattle[field];
+    const request = twoVTwoRequests.current!.begin(username);
     const avatar = await fetchTikTokAvatar(username);
-    if (avatar) setTwoVTwoBattle((current) => ({ ...current, [field]: avatar }));
+    if (avatar && twoVTwoRequests.current!.current(request))
+      setTwoVTwoBattle((current) => applyTwoVTwoPhoto(current, field, username, expectedImage, avatar));
   }
 
   async function imageToDataUrl(src: string) {
@@ -2638,8 +2626,13 @@ export default function BattleGeneratorPage() {
     const inputId = `two-v-two-${field}`;
     const image = twoVTwoBattle[field];
     const setImage = (file: File) => {
+      const username = twoVTwoBattle[usernameField], expectedImage = twoVTwoBattle[field];
+      const request = twoVTwoRequests.current!.begin(username);
       const reader = new FileReader();
-      reader.onload = () => setTwoVTwoBattle((current) => ({ ...current, [field]: String(reader.result || "") }));
+      reader.onload = () => {
+        if (twoVTwoRequests.current!.current(request))
+          setTwoVTwoBattle((current) => applyTwoVTwoPhoto(current, field, username, expectedImage, String(reader.result || "")));
+      };
       reader.readAsDataURL(file);
     };
     return <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const file = event.dataTransfer.files?.[0]; if (file?.type.startsWith("image/")) setImage(file); }} className="rounded-lg border-2 border-dashed border-sky-300/40 bg-black/45 p-4 text-center hover:border-sky-300 transition">
@@ -2677,7 +2670,7 @@ export default function BattleGeneratorPage() {
       return <Rnd key={key} scale={scale} bounds="parent" lockAspectRatio={circle} position={{ x: element.x, y: element.y }} size={{ width: element.width, height: element.height }} onMouseDown={() => { setTwoVTwoSelectedElement(key); if (templateEditorMode === "2v2") setSelectedElement(key as PosterElementKey); }} onDragStop={(_, data) => updateTwoVTwoElement(key, { x: Math.round(data.x), y: Math.round(data.y) })} onResizeStop={(_, __, ref, ___, position) => updateTwoVTwoElement(key, { x: Math.round(position.x), y: Math.round(position.y), width: Math.round(ref.offsetWidth), height: Math.round(ref.offsetHeight) })} className={`${circle ? "rounded-full overflow-hidden" : ""} ${selected ? "ring-[8px] ring-sky-300" : "ring-[5px] ring-cyan-300/45"}`}>{content}</Rnd>;
     };
     const textStyle = (key: TwoVTwoPosterElementKey) => { const e = active[key]; return { fontFamily: `'${e.fontFamily || "Luckiest Guy"}', sans-serif`, fontSize: e.fontSize || 44, fontWeight: e.fontWeight || 900, color: e.color || "#5CEEFF", WebkitTextStroke: `${e.strokeWidth ?? 2}px ${e.strokeColor || "black"}`, textShadow: `${e.shadowX ?? 2}px ${e.shadowY ?? 2}px ${e.shadowBlur ?? 0}px ${e.shadowColor || "#000"}`, letterSpacing: `${e.letterSpacing ?? 1}px` } as CSSProperties; };
-    return <div className="overflow-hidden mx-auto bg-black rounded-lg" style={{ width: POSTER_WIDTH * scale, height: POSTER_HEIGHT * scale }}><div style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}><div ref={twoVTwoPosterRef} className="relative w-[1080px] h-[1920px] overflow-hidden bg-black"><img src={active.backgroundUrl || BRAND.posterBackground || undefined} className="absolute inset-0 w-full h-full object-cover" alt="" />{slots.map(([avatar, username, image, name, label]) => <Fragment key={avatar}>{render(avatar, twoVTwoEditMode ? <div className="w-full h-full rounded-full border-[8px] border-dashed border-cyan-300 bg-black/60 flex items-center justify-center text-cyan-200 text-3xl font-black">{label}</div> : image ? <img crossOrigin="anonymous" src={addCacheBustToImageUrl(image, `${avatar}-${name}`)} className="w-full h-full rounded-full object-cover" alt="" /> : null, true)}{render(username, <div className="w-full h-full flex items-center justify-center text-center leading-none whitespace-nowrap uppercase" style={textStyle(username)}>{twoVTwoEditMode ? label : name}</div>)}</Fragment>)}{render("date", <div className="w-full h-full flex items-center justify-center text-center leading-none whitespace-nowrap uppercase" style={textStyle("date")}>{twoVTwoEditMode ? "DATE | TIME" : dateText}</div>)}</div></div></div>;
+    return <div className="overflow-hidden mx-auto bg-black rounded-lg" style={{ width: POSTER_WIDTH * scale, height: POSTER_HEIGHT * scale }}><div style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}><div ref={twoVTwoPosterRef} className="relative w-[1080px] h-[1920px] overflow-hidden bg-black"><img src={active.backgroundUrl || BRAND.posterBackground || undefined} className="absolute inset-0 w-full h-full object-cover" alt="" />{slots.map(([avatar, username, image, name, label]) => <Fragment key={avatar}>{render(avatar, twoVTwoEditMode ? <div className="w-full h-full rounded-full border-[8px] border-dashed border-cyan-300 bg-black/60 flex items-center justify-center text-cyan-200 text-3xl font-black">{label}</div> : image ? <img key={`${avatar}-${name}-${image}`} crossOrigin="anonymous" src={addCacheBustToImageUrl(image, `${avatar}-${name}`)} className="w-full h-full rounded-full object-cover" alt="" /> : null, true)}{render(username, <div className="w-full h-full flex items-center justify-center text-center leading-none whitespace-nowrap uppercase" style={textStyle(username)}>{twoVTwoEditMode ? label : name}</div>)}</Fragment>)}{render("date", <div className="w-full h-full flex items-center justify-center text-center leading-none whitespace-nowrap uppercase" style={textStyle("date")}>{twoVTwoEditMode ? "DATE | TIME" : dateText}</div>)}</div></div></div>;
   }
 
   function PosterPreview({
