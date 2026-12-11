@@ -67,6 +67,9 @@ export async function earningsExchangeRate(manual:number|null){
   if(data.from?.currency!=='USD'||data.to?.currency!=='GBP'||typeof data.rate!=='number'||!Number.isFinite(data.rate)||data.rate<=0||data.rate>10||!Number.isFinite(Date.parse(data.rate_date)))throw Error('Revolut returned an invalid USD → GBP rate.');
   return {rate:data.rate,date:data.rate_date.slice(0,10),source:'Revolut'};
  }
+ return referenceExchangeRate();
+}
+export async function referenceExchangeRate(){
  const response=await fetch('https://api.frankfurter.dev/v2/rate/USD/GBP?providers=ecb',{next:{revalidate:3600},signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('Exchange rate unavailable. Enter a USD → GBP rate in settings.');
  const data=await response.json();
