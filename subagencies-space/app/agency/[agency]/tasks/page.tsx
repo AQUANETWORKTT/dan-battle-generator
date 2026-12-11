@@ -1,4 +1,5 @@
 "use client";
+import {agencyName} from "../../../../lib/agency-branding";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -47,7 +48,7 @@ export default function OwnerTasksPage() {
   return <main className="min-h-screen bg-[#080806] px-5 py-8 text-white sm:px-8" style={{ "--task-accent": accent } as React.CSSProperties}>
     <div className="mx-auto max-w-5xl">
       <header className="flex items-center justify-between gap-4"><Link href={`/agency/${agency}`} className="text-xs font-black uppercase tracking-[.18em]" style={{ color: accent }}>← BACK TO OWNER SPACE</Link><button type="button" onClick={() => void load()} className="rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-widest" style={{ borderColor: accent, color: accent }}>REFRESH TASKS</button></header>
-      <p className="mt-12 text-xs font-black uppercase tracking-[.3em]" style={{ color: accent }}>{agency.toUpperCase()} OWNER SPACE</p>
+      <p className="mt-12 text-xs font-black uppercase tracking-[.3em]" style={{ color: accent }}>{agencyName(agency).toUpperCase()} OWNER SPACE</p>
       <h1 className="mt-4 font-[family-name:var(--font-norwester)] text-5xl uppercase sm:text-6xl">TASK <span style={{ color: accent }}>SPACE</span></h1>
       <section className="mt-10 rounded-3xl border bg-white/[.04] p-5" style={{ borderColor: `${accent}55` }}>
         <div className="grid gap-3 md:grid-cols-2">

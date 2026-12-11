@@ -191,7 +191,7 @@ const TEAM_POSTER_GROUP_SOURCES: Record<string, string> = {
   "group:respawn": "Respawn",
   "group:paradise": "Paradise",
   "group:horizon": "Horizon",
-  "group:trident": "Trident",
+  "group:trident": "Aqua",
 };
 // The upload currently identifies Georgia as georgialilly.glow@gmail.com
 // (with a double "l"), so retain both known spellings for Team Gee.
@@ -324,7 +324,7 @@ const TEAM_POSTER_CATEGORY_LABELS: Record<TeamPosterCategory, string> = {
   "sub-agencies": "Whole Agencies",
   paradise: "Paradise",
   horizon: "Horizon",
-  trident: "Trident",
+  trident: "Aqua",
   respawn: "Respawn",
 };
 

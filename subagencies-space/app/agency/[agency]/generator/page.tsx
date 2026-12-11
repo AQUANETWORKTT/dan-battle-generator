@@ -1,4 +1,5 @@
 "use client";
+import AgencyLogo from "../../../components/AgencyLogo";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useParams } from "next/navigation";
@@ -372,7 +373,7 @@ const AGENCY_GENERATOR_THEMES: Record<string, { name: string; color: string; bac
   paradise: { name: "Paradise", color: "#facc15", background: "/agency-page-backgrounds/paradise.png" },
   respawn: { name: "Respawn", color: "#28d7c3", background: "" },
   horizon: { name: "Horizon", color: "#f97316", background: "/agency-page-backgrounds/horizon.png" },
-  trident: { name: "Trident", color: "#2563eb", background: "/agency-page-backgrounds/trident.png" },
+  trident: { name: "Aqua", color: "#2563eb", background: "/agency-page-backgrounds/trident.png" },
 };
 
 const DEFAULT_YEAR = 2026;
@@ -396,11 +397,11 @@ function makeId() {
   return crypto.randomUUID();
 }
 
-function createBattle(id?: string): Battle {
+function createBattle(id?: string, manager = BRAND.manager): Battle {
   return {
     id: id || makeId(),
     date: "",
-    manager: BRAND.manager,
+    manager,
     name1: "",
     name2: "",
     time: "",
@@ -888,7 +889,7 @@ export default function BattleGeneratorPage() {
   const [paste, setPaste] = useState("");
   const [singlePaste, setSinglePaste] = useState("");
   const [singleBattle, setSingleBattle] = useState<Battle>(() =>
-    createBattle(`single-${stableId}`)
+    createBattle(`single-${stableId}`, agencyBrand.manager)
   );
   const [singleDay, setSingleDay] = useState("");
   const [singleMonth, setSingleMonth] = useState(() => String(new Date().getMonth()));
@@ -929,7 +930,7 @@ export default function BattleGeneratorPage() {
     { value: "group:respawn", label: "Team Respawn — All Managers" },
     { value: "group:paradise", label: "Team Paradise — All Managers" },
     { value: "group:horizon", label: "Team Horizon — All Managers" },
-    { value: "group:trident", label: "Team Trident — All Managers" },
+    { value: "group:trident", label: "Team Aqua — All Managers" },
   ]);
   const [selectedTeamPosterElementId, setSelectedTeamPosterElementId] = useState("avatar-1");
   const [teamPosterStatus, setTeamPosterStatus] = useState("Team Dan poster builder ready.");
@@ -1984,7 +1985,7 @@ export default function BattleGeneratorPage() {
           { value: "group:respawn", label: "Team Respawn — All Managers" },
           { value: "group:paradise", label: "Team Paradise — All Managers" },
           { value: "group:horizon", label: "Team Horizon — All Managers" },
-          { value: "group:trident", label: "Team Trident — All Managers" },
+          { value: "group:trident", label: "Team Aqua — All Managers" },
           { value: "combined:lisa-g", label: "Team Lisa / G - Combined" },
           ...managers,
         ]);
@@ -2165,7 +2166,7 @@ export default function BattleGeneratorPage() {
   }
 
   function clearSinglePoster() {
-    setSingleBattle(createBattle(`single-${stableId}`));
+    setSingleBattle(createBattle(`single-${stableId}`, agencyBrand.manager));
     setSinglePaste("");
     setSingleDay("");
     setSingleMonth(String(new Date().getMonth()));
@@ -2311,7 +2312,7 @@ export default function BattleGeneratorPage() {
   const name2Raw = getTikTokUsername(parts[5] || "");
 
   const time = formatTime(parts[6] || parts[4] || "");
-  const manager = formatDate(parts[1] || BRAND.manager);
+  const manager = formatDate(parts[1] || agencyBrand.manager);
 
   const image1 = await fetchTikTokAvatar(name1Raw);
   const image2 = await fetchTikTokAvatar(name2Raw);
@@ -2338,7 +2339,7 @@ export default function BattleGeneratorPage() {
     const name2Raw = getTikTokUsername(parts[5] || "");
 
     const time = formatTime(parts[6] || parts[4] || "");
-    const manager = formatDate(parts[1] || BRAND.manager);
+    const manager = formatDate(parts[1] || agencyBrand.manager);
 
     const image1 = await fetchTikTokAvatar(name1Raw);
     const image2 = await fetchTikTokAvatar(name2Raw);
@@ -2503,7 +2504,7 @@ export default function BattleGeneratorPage() {
   async function downloadSinglePoster() {
     const battle: Battle = {
       ...singleBattle,
-      manager: BRAND.manager,
+      manager: agencyBrand.manager,
       name1: formatName(singleBattle.name1),
       name2: formatName(singleBattle.name2),
       date: formatDate(singleBattle.date),
@@ -2539,7 +2540,7 @@ export default function BattleGeneratorPage() {
     }
 
     const zipBlob = await zip.generateAsync({ type: "blob" });
-    saveAs(zipBlob, BRAND.zipName);
+    saveAs(zipBlob, agencyBrand.zipName);
   }
 
   async function downloadSelectedPoster() {
@@ -4030,7 +4031,7 @@ function renderText(
                 <option value="sub-agencies">Whole Agencies</option>
                 <option value="paradise">Paradise</option>
                 <option value="horizon">Horizon</option>
-                <option value="trident">Trident</option>
+                <option value="trident">Aqua</option>
                 <option value="respawn">Respawn</option>
               </select>
               <p className="mt-2 text-xs text-white/45">Saved with this layout. Team Diamonds Yesterday groups downloads by this category.</p>
@@ -4147,7 +4148,7 @@ function renderText(
   }
 
   return (
-    <div className="agency-generator-shell min-h-screen text-white p-8" style={{ "--generator-background": agencyTheme.background ? `url(${agencyTheme.background})` : "none", "--generator-accent": agencyTheme.color } as React.CSSProperties}>
+    <div data-agency={agencyId} className="agency-generator-shell min-h-screen text-white p-8" style={{ "--generator-background": agencyTheme.background ? `url(${agencyTheme.background})` : "none", "--generator-accent": agencyTheme.color } as React.CSSProperties}>
       <div className="max-w-[1700px] mx-auto space-y-6">
 	<div className="flex gap-3 mb-4">
   <a
@@ -4155,7 +4156,7 @@ function renderText(
     className="agency-generator-logo"
     aria-label={managerReturnUrl ? "Back to manager portal" : `Back to ${agencyTheme.name}`}
   >
-    <img src={`/agency-logos/${agencyId}.png`} alt={`${agencyTheme.name} agency`} />
+    <AgencyLogo agency={agencyId} width={132} height={56}/>
   </a>
   {managerReturnUrl && <a href={managerReturnUrl} className="rounded-lg border border-white/20 bg-black/40 px-4 py-3 text-xs font-black uppercase tracking-widest">Back to manager portal →</a>}
 

@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import AgencyLogo from "../../components/AgencyLogo";
+import {agencyName,isAqua} from "../../../lib/agency-branding";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -24,7 +25,7 @@ export default function AgencySpace() {
   const params = useParams<{ agency: string }>();
   const [backstage, setBackstage] = useState<{ updatedToday: boolean; latestDate: string } | null>(null);
   const [checkingBackstage, setCheckingBackstage] = useState(false);
-  const agency = params.agency?.toUpperCase() || "AGENCY";
+  const agency = agencyName(params.agency||"agency").toUpperCase();
   const theme = themes[params.agency] || { structure: "#facc15", accent: "#facc15", background: "" };
 
   async function checkBackstage() {
@@ -44,12 +45,13 @@ export default function AgencySpace() {
 
   return <main className="space-shell" style={{ "--agency": theme.structure, "--accent": theme.accent, "--page-background": theme.background ? `url(${theme.background})` : "none" } as React.CSSProperties}>
     <nav><Link href="/">← LOG OUT</Link></nav>
-    <div className="agency-space-logo"><Image src={`/agency-logos/${params.agency}.png`} alt={`${agency} agency`} width={700} height={400} priority /></div>
+    <div className="agency-space-logo"><AgencyLogo agency={params.agency} width={700} height={400} priority /></div>
     <div className="agency-workspace">
       <div className={`backstage-status ${updatedToday ? "updated" : "pending"}`}>
         <span>{updatedToday ? "BACKSTAGE UPDATED TODAY" : "BACKSTAGE NOT UPDATED"}</span>
         <button type="button" onClick={() => void checkBackstage()} disabled={checkingBackstage}>{checkingBackstage ? "CHECKING BACKSTAGE" : backstage?.latestDate ? `LATEST DATA: ${backstage.latestDate} · REFRESH` : "CHECK BACKSTAGE"}</button>
       </div>
+      {isAqua(params.agency)&&<Link className="poster-generator-link managers-link" href={`/agency/${params.agency}/leaderboard`}><span>AGENCY VIEW</span><strong>WHOLE AGENCY<br/>LEADERBOARD</strong><span className="poster-generator-cta">VIEW RANKINGS →</span></Link>}
       <Link className="poster-generator-link" href={`/agency/${params.agency}/generator`}>
         <span className="poster-generator-kicker">POSTER TOOL</span>
         <strong>BATTLE POSTER<br />GENERATOR</strong>

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import AgencyLogo from "../../../../components/AgencyLogo";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -23,7 +23,7 @@ export default function ManagerPortal() {
 
   return <main className="space-shell manager-portal" style={{ "--agency": accents[agency], "--accent": accents[agency] } as React.CSSProperties}>
     <nav><Link href={`/agency/${agency}/managers`}>BACK TO MANAGERS</Link></nav>
-    <div className="manager-portal-logo"><Image src={`/agency-logos/${agency}.png`} alt={`${agency} agency`} width={360} height={180} priority /></div>
+    <div className="manager-portal-logo"><AgencyLogo agency={agency} width={360} height={180} priority /></div>
     <p>{managerLabel}</p>
     <h1>MANAGER PORTAL</h1>
     <div className="agency-workspace">
