@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {agencyName,isAqua} from "../../../../lib/agency-branding";
+import {agencyName,isAqua,isAquaSourceGroup} from "../../../../lib/agency-branding";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 
@@ -17,7 +17,7 @@ export default function ManagersPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const visible = useMemo(() => managers, [managers]);
-  useEffect(() => { if(isAqua(agency)){setManagers([]);setLoading(false);return;}fetch("/api/data-analysis/manager-assignments").then((r) => r.json()).then((data) => setManagers((data.managers || []).filter((manager: { group?: string; name?: string }) => manager.group?.toLowerCase() === agency && manager.group !== "Recruitment" && !manager.name?.includes(" - ")).map((manager: { key: string; name: string }) => ({ manager_key: manager.key, manager_label: manager.name })))).catch(() => setManagers([])).finally(() => setLoading(false)); }, [agency]);
+  useEffect(() => { fetch("/api/data-analysis/manager-assignments").then((r) => r.json()).then((data) => setManagers((isAqua(agency)?data.aquaManagers||[]:data.managers || []).filter((manager: { group?: string; name?: string }) => (isAqua(agency)?isAquaSourceGroup(manager.group):manager.group?.toLowerCase() === agency) && manager.group !== "Recruitment" && !manager.name?.includes(" - ")).map((manager: { key: string; name: string }) => ({ manager_key: manager.key, manager_label: manager.name })))).catch(() => setManagers([])).finally(() => setLoading(false)); }, [agency]);
   function enter(event: React.FormEvent) { event.preventDefault(); if (!selected || (password.trim().toUpperCase() !== managerPassword(selected.manager_label) && password.trim().toUpperCase() !== "DAN44")) { setError("ACCESS DENIED"); return; } window.location.assign(`/agency/${agency}/managers/${encodeURIComponent(selected.manager_key)}?label=${encodeURIComponent(selected.manager_label)}`); }
   return <main className="space-shell" style={{ "--agency": accents[agency] || "#facc15", "--page-background": "none" } as React.CSSProperties}>
     <nav><Link href="/">BACK</Link></nav><p>MANAGER ACCESS</p><h1>{agencyName(agency)} MANAGERS</h1>

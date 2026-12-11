@@ -1,5 +1,5 @@
 "use client";
-import {agencyName} from "../../../../lib/agency-branding";
+import {agencyName,isAqua,isAquaSourceGroup} from "../../../../lib/agency-branding";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -12,8 +12,8 @@ const key = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export default function AgencyStrikesPage() {
   const { agency = "" } = useParams<{ agency: string }>(); const accent = accents[agency] || "#facc15"; const [managers, setManagers] = useState<Manager[]>([]); const [strikes, setStrikes] = useState<StrikeState>({}); const [status, setStatus] = useState("LOADING STRIKE RECORD...");
-  const visible = useMemo(() => managers.filter((manager) => manager.group?.toLowerCase() === agency.toLowerCase() && !manager.name.includes(" - ")).sort((a, b) => a.name.localeCompare(b.name)), [agency, managers]);
-  async function load() { if (!agency) return; setStatus("LOADING STRIKE RECORD..."); try { const [managerResponse, strikesResponse] = await Promise.all([fetch("/api/data-analysis/manager-assignments", { cache: "no-store" }), fetch(`/api/strikes?agency=${encodeURIComponent(agency)}`, { cache: "no-store" })]); const managerData = await managerResponse.json(); const strikeData = await strikesResponse.json(); if (!managerResponse.ok || !strikesResponse.ok) throw Error(managerData.error || strikeData.error); setManagers(managerData.managers || []); setStrikes(strikeData.strikes || {}); setStatus("SAVED AUTOMATICALLY."); } catch (error) { setStatus(error instanceof Error ? error.message : "COULD NOT LOAD STRIKES."); } }
+  const visible = useMemo(() => managers.filter((manager) => (isAqua(agency)?isAquaSourceGroup(manager.group):manager.group?.toLowerCase() === agency.toLowerCase()) && !manager.name.includes(" - ")).sort((a, b) => a.name.localeCompare(b.name)), [agency, managers]);
+  async function load() { if (!agency) return; setStatus("LOADING STRIKE RECORD..."); try { const [managerResponse, strikesResponse] = await Promise.all([fetch("/api/data-analysis/manager-assignments", { cache: "no-store" }), fetch(`/api/strikes?agency=${encodeURIComponent(agency)}`, { cache: "no-store" })]); const managerData = await managerResponse.json(); const strikeData = await strikesResponse.json(); if (!managerResponse.ok || !strikesResponse.ok) throw Error(managerData.error || strikeData.error); setManagers(isAqua(agency)?managerData.aquaManagers||[]:managerData.managers || []); setStrikes(strikeData.strikes || {}); setStatus("SAVED AUTOMATICALLY."); } catch (error) { setStatus(error instanceof Error ? error.message : "COULD NOT LOAD STRIKES."); } }
   // Loading follows the selected agency; the async request performs all state updates.
   // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => { void load(); }, [agency]);

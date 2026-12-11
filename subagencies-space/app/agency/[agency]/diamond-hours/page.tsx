@@ -1,4 +1,5 @@
 "use client";
+import {agencyName,isAqua,isAquaCreatorRow,AQUA_SOURCE_GROUP} from "../../../../lib/agency-branding";
 
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
@@ -191,7 +192,7 @@ const TEAM_POSTER_GROUP_SOURCES: Record<string, string> = {
   "group:respawn": "Respawn",
   "group:paradise": "Paradise",
   "group:horizon": "Horizon",
-  "group:trident": "Aqua",
+  "group:trident": AQUA_SOURCE_GROUP,
 };
 // The upload currently identifies Georgia as georgialilly.glow@gmail.com
 // (with a double "l"), so retain both known spellings for Team Gee.
@@ -204,6 +205,7 @@ function matchesTemplateManager(row: CreatorStat, template: TeamPosterTemplate, 
     const rowManagerKey = getManagerKey(row).replace(/[^a-z0-9]/g, "");
     return TEAM_LISA_G_MANAGER_KEYS.some((key) => rowManagerKey.includes(key));
   }
+  if(managerKey === "group:trident")return isAquaCreatorRow(row);
   const selectedGroup = TEAM_POSTER_GROUP_SOURCES[managerKey];
   if (selectedGroup) {
     return managerGroups[getManagerKey(row).replace(/[^a-z0-9]/g, "")] === selectedGroup;
@@ -565,7 +567,7 @@ export default function TeamDiamondsYesterdayPage() {
     respawn: templateCards.filter((item) => item.template.teamSide === "respawn"),
   };
   const missingManagers = useMemo(() => {
-    const group = teamPosterCategoryLabel(agencySide);
+    const group = isAqua(agencySide)?AQUA_SOURCE_GROUP:teamPosterCategoryLabel(agencySide);
     return assignedManagers.filter((manager) => manager.group === group && !agencyTemplates.some((item) => managerKeysMatch(manager.key, item.template.managerKey || "")));
   }, [agencySide, agencyTemplates, assignedManagers]);
 
@@ -579,7 +581,7 @@ export default function TeamDiamondsYesterdayPage() {
       setTemplates(savedTemplates);
       if (assignmentsResponse.ok) {
         const assignments = await assignmentsResponse.json();
-        setAssignedManagers(assignments.managers || []);
+        setAssignedManagers(isAqua(agencySide)?assignments.aquaManagers||[]:assignments.managers || []);
       }
     }
 
@@ -662,7 +664,7 @@ export default function TeamDiamondsYesterdayPage() {
 
       const statDate = await getLatestUploadedDate();
       const [res, exclusionsResponse, fallbacksResponse, assignmentsResponse] = await Promise.all([
-        fetch(`/api/data-analysis/daily-stats?month=${statDate.slice(0, 7)}&posterDate=${statDate}`, { cache: "no-store" }),
+        fetch(`/api/data-analysis/daily-stats?month=${statDate.slice(0, 7)}&posterDate=${statDate}&agency=${agencySide}`, { cache: "no-store" }),
         fetch("/api/data-analysis/excluded-creators", { cache: "no-store" }),
         fetch("/api/data-analysis/fallback-avatars", { cache: "no-store" }),
         fetch("/api/data-analysis/manager-assignments", { cache: "no-store" }),
@@ -860,7 +862,7 @@ export default function TeamDiamondsYesterdayPage() {
       const statDate = await getLatestUploadedDate();
       const month = statDate.slice(0, 7);
       const [res, exclusionsResponse, fallbacksResponse, assignmentsResponse] = await Promise.all([
-        fetch(`/api/data-analysis/daily-stats?month=${month}&t=${Date.now()}`, { cache: "no-store" }),
+        fetch(`/api/data-analysis/daily-stats?month=${month}&t=${Date.now()}&agency=${agencySide}`, { cache: "no-store" }),
         fetch("/api/data-analysis/excluded-creators", { cache: "no-store" }),
         fetch("/api/data-analysis/fallback-avatars", { cache: "no-store" }),
         fetch("/api/data-analysis/manager-assignments", { cache: "no-store" }),
@@ -972,7 +974,7 @@ export default function TeamDiamondsYesterdayPage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.3em] text-yellow-200/70">Team Posters</p>
-                <h1 className="mt-3 text-4xl font-black uppercase text-yellow-300 md:text-6xl">{agencySide} Diamond / Hours Posters</h1>
+                <h1 className="mt-3 text-4xl font-black uppercase text-yellow-300 md:text-6xl">{agencyName(agencySide)} Diamond / Hours Posters</h1>
               </div>
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={() => void downloadAllPosters(agencySide)} disabled={loading} className="rounded-xl bg-yellow-300 px-5 py-3 text-sm font-black uppercase text-black hover:bg-yellow-200 disabled:opacity-50">Download All Managers</button>

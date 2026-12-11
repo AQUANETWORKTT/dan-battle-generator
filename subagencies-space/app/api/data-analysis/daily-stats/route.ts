@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {isAqua,isAquaCreatorRow} from "../../../../lib/agency-branding";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 
 export const dynamic = "force-dynamic";
@@ -9,16 +10,13 @@ export async function GET(req: Request) {
     const month = searchParams.get("month") || "";
     const date = searchParams.get("date") || "";
     const posterDate = searchParams.get("posterDate") || "";
+    const aquaScope=isAqua(searchParams.get("agency")||""), scoped=(rows:unknown[])=>aquaScope?rows.filter(row=>isAquaCreatorRow(row as Record<string,unknown>)):rows;
 
     if (date) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ error: "Invalid date. Please use YYYY-MM-DD." }, { status: 400 });
-      const { data, error } = await submissionsSupabase
-        .from("creator_daily_stats")
-        .select("*")
-        .eq("stat_date", date)
-        .or("data_period.is.null,data_period.neq.mature_month_total");
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ date, count: data?.length || 0, rows: data || [] });
+      const all:Record<string,unknown>[]=[];
+      for(let from=0;;from+=1000){const page=await submissionsSupabase.from("creator_daily_stats").select("*").eq("stat_date",date).or("data_period.is.null,data_period.neq.mature_month_total").order("id").range(from,from+999);if(page.error)return NextResponse.json({error:page.error.message},{status:500});all.push(...page.data);if(page.data.length<1000)break;}
+      const rows=scoped(all);return NextResponse.json({date,count:rows.length,rows});
     }
 
     if (!/^\d{4}-\d{2}$/.test(month)) {
@@ -74,8 +72,8 @@ export async function GET(req: Request) {
       month,
       startDate,
       endDate,
-      count: posterRows.length,
-      rows: posterRows,
+      count: scoped(posterRows).length,
+      rows: scoped(posterRows),
     });
   } catch (error) {
     return NextResponse.json(

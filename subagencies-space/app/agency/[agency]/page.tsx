@@ -23,7 +23,7 @@ function expectedBackstageDate() {
 
 export default function AgencySpace() {
   const params = useParams<{ agency: string }>();
-  const [backstage, setBackstage] = useState<{ updatedToday: boolean; latestDate: string } | null>(null);
+  const [backstage, setBackstage] = useState<{ updatedToday: boolean; latestDate: string; hasAgencyData?: boolean } | null>(null);
   const [checkingBackstage, setCheckingBackstage] = useState(false);
   const agency = agencyName(params.agency||"agency").toUpperCase();
   const theme = themes[params.agency] || { structure: "#facc15", accent: "#facc15", background: "" };
@@ -33,7 +33,10 @@ export default function AgencySpace() {
     try {
       const response = await fetch("/api/data-analysis/upload-status?latest=true", { cache: "no-store" });
       const status = response.ok ? await response.json() : null;
-      setBackstage(status ? { latestDate: String(status.latestDate || ""), updatedToday: String(status.latestDate || "") === expectedBackstageDate() } : { latestDate: "", updatedToday: false });
+      const latestDate=String(status?.latestDate||"");
+      let hasAgencyData=true;
+      if(isAqua(params.agency)){hasAgencyData=false;if(latestDate){const scoped=await fetch(`/api/data-analysis/daily-stats?date=${latestDate}&agency=${params.agency}`,{cache:'no-store'});if(scoped.ok)hasAgencyData=Number((await scoped.json()).count)>0;}}
+      setBackstage({latestDate,hasAgencyData,updatedToday:hasAgencyData&&latestDate===expectedBackstageDate()});
     } catch { setBackstage({ latestDate: "", updatedToday: false }); }
     finally { setCheckingBackstage(false); }
   }
@@ -48,10 +51,9 @@ export default function AgencySpace() {
     <div className="agency-space-logo"><AgencyLogo agency={params.agency} width={700} height={400} priority /></div>
     <div className="agency-workspace">
       <div className={`backstage-status ${updatedToday ? "updated" : "pending"}`}>
-        <span>{updatedToday ? "BACKSTAGE UPDATED TODAY" : "BACKSTAGE NOT UPDATED"}</span>
+        <span>{isAqua(params.agency)&&backstage?.hasAgencyData===false?"WAITING FOR AQUA SUB AGENCY DATA":updatedToday ? "BACKSTAGE UPDATED TODAY" : "BACKSTAGE NOT UPDATED"}</span>
         <button type="button" onClick={() => void checkBackstage()} disabled={checkingBackstage}>{checkingBackstage ? "CHECKING BACKSTAGE" : backstage?.latestDate ? `LATEST DATA: ${backstage.latestDate} · REFRESH` : "CHECK BACKSTAGE"}</button>
       </div>
-      {isAqua(params.agency)&&<Link className="poster-generator-link managers-link" href={`/agency/${params.agency}/leaderboard`}><span>AGENCY VIEW</span><strong>WHOLE AGENCY<br/>LEADERBOARD</strong><span className="poster-generator-cta">VIEW RANKINGS →</span></Link>}
       <Link className="poster-generator-link" href={`/agency/${params.agency}/generator`}>
         <span className="poster-generator-kicker">POSTER TOOL</span>
         <strong>BATTLE POSTER<br />GENERATOR</strong>
@@ -64,7 +66,7 @@ export default function AgencySpace() {
       </Link> : <div className="coming-soon-card diamond-hours-card" aria-disabled="true">
         <span>POSTER TOOL</span>
         <strong>DIAMOND / HOURS<br />POSTERS</strong>
-        <em>WAITING FOR BACKSTAGE</em>
+        <em>{isAqua(params.agency)?"WAITING FOR AQUA DATA":"WAITING FOR BACKSTAGE"}</em>
       </div>}
       <div className="coming-soon-card health-score-card" aria-disabled="true">
         <span>AGENCY TOOL</span>

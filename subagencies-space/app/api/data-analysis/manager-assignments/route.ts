@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import {AQUA_SOURCE_GROUP,isAquaCreatorRow} from "../../../../lib/agency-branding";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 
 export const dynamic = "force-dynamic";
 
 const SETTINGS_NAME = "manager-assignment-settings";
-const GROUPS = ["Team Dan", "Team Mike / Indi", "Exempt", "Trident", "Horizon", "Paradise", "Aqua", "Respawn", "Unassigned", "Excluded"] as const;
+const GROUPS = ["Team Dan", "Team Mike / Indi", "Exempt", "Trident", "Horizon", "Paradise", "Aqua", "Respawn", "Unassigned", "Excluded", "Aqua Sub Agency"] as const;
 const PRESET_EXCLUDED_MANAGER_KEYS = ["jamesaquaagency", "teddie1", "teamalf", "firstclassagencyalf", "firstclassagencydan", "teamdan", "firstclassagencyjenson", "firstclassagencyjacob", "teamjacob", "cscott1232005", "trident125", "firstclassindi", "firstclassagencyindi", "teritilcock1994"];
 const MANAGER_DISPLAY_NAMES: Record<string, string> = { georgialilyglow: "G", teamgeorgialilyglow: "G", lisaruss1988: "Lisa", teamlisaruss1988: "Lisa" };
 type Group = (typeof GROUPS)[number];
@@ -21,6 +22,7 @@ function managerName(raw: string) {
   return local ? `Team ${local.split(" ").map((part) => part[0]?.toUpperCase() + part.slice(1)).join(" ")}` : "Unassigned";
 }
 function defaultGroup(row: CreatorStat): Group {
+  if(isAquaCreatorRow(row))return AQUA_SOURCE_GROUP;
   const manager = key(managerRaw(row));
   const source = `${row.team || ""} ${row.group_name || ""} ${row.agency || ""}`.toLowerCase();
   // Recruitment accounts are managed by Respawn owners. Their creators must
@@ -75,9 +77,12 @@ export async function GET() {
     if (manager && !managers.has(manager)) managers.set(manager, { key: manager, name: assignments.managerNames[manager] || managerName(managerRaw(row)), group: /(glenifarr|glenitar|jbollins997|lagsturbo|resili3recruits|resilientrecruits|mattyhorner60)/.test(manager) ? "Respawn" : assignments.managerGroups[manager] || (PRESET_EXCLUDED_MANAGER_KEYS.some((excluded) => manager.includes(excluded)) ? "Excluded" : defaultGroup(row)) });
   }
   for (const [manager, group] of Object.entries(assignments.managerGroups)) if (!managers.has(manager)) managers.set(manager, { key: manager, name: assignments.managerNames[manager] || `Team ${manager}`, group });
+  const aquaManagersByKey=new Map<string,{key:string;name:string;group:Group}>();
+  for(const row of rows){if(clean(row.stat_date)!==statDate||!isAquaCreatorRow(row))continue;const manager=key(managerRaw(row));if(manager)aquaManagersByKey.set(manager,{key:manager,name:assignments.managerNames[manager]||managerName(managerRaw(row)),group:AQUA_SOURCE_GROUP});}
+  const aquaManagers=[...aquaManagersByKey.values()].sort((a,b)=>a.name.localeCompare(b.name));
   const managerList = [...managers.values()].sort((a, b) => a.name.localeCompare(b.name));
   const managerGroups = Object.fromEntries(managerList.map((manager) => [manager.key, manager.group]));
-  return NextResponse.json({ statDate, groups: GROUPS, managers: managerList, managerGroups, assignments });
+  return NextResponse.json({ statDate, groups: GROUPS, managers: managerList, aquaManagers, managerGroups, assignments });
 }
 
 export async function PUT(request: Request) {

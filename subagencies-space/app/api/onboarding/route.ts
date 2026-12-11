@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {isAqua,isAquaCreatorRow} from "../../../lib/agency-branding";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +43,7 @@ export async function GET(request: Request) {
     // Use the assignment first. Older assignments did not persist every group,
     // so their export's sub-agency is a safe fallback until they are saved again.
     const assignedAgency = groups[key]?.toLowerCase() || inferredAgency(row);
-    if (agency && assignedAgency !== agency.toLowerCase()) continue;
+    if (isAqua(agency)?!isAquaCreatorRow(row):agency && assignedAgency !== agency.toLowerCase()) continue;
     // Recruiter accounts are rolled into their owner for data, but never belong
     // in a manager or owner onboarding list themselves.
     if ((names[key] || "").includes(" - ")) continue;

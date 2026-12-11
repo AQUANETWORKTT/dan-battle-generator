@@ -1,5 +1,6 @@
 "use client";
 import AgencyLogo from "../../../components/AgencyLogo";
+import {isAqua,isAquaCreatorRow,AQUA_SOURCE_GROUP} from "../../../../lib/agency-branding";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useParams } from "next/navigation";
@@ -876,7 +877,7 @@ export default function BattleGeneratorPage() {
   const [raceToGloryLayout, setRaceToGloryLayout] = useState<"single" | "split">("single");
   const raceToGloryPosterRef = useRef<HTMLDivElement | null>(null);
   const managerLeaderboardPosterRef = useRef<HTMLDivElement | null>(null);
-  const [selectedManagerLeaderboardGroup, setSelectedManagerLeaderboardGroup] = useState("All Groups");
+  const [selectedManagerLeaderboardGroup, setSelectedManagerLeaderboardGroup] = useState(isAqua(agencyId)?AQUA_SOURCE_GROUP:"All Groups");
   const [managerLeaderboardRows, setManagerLeaderboardRows] = useState<ManagerLeaderboardRow[]>([]);
   const [managerLeaderboardStatus, setManagerLeaderboardStatus] = useState(
     "Choose a Manager Assignments group, then load its current calendar-month manager leaderboard."
@@ -1645,7 +1646,7 @@ export default function BattleGeneratorPage() {
       const month = statDate.slice(0, 7);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(statDate)) throw new Error("No Creator Daily Stats upload is available.");
       const [response, exclusionsResponse, assignmentsResponse] = await Promise.all([
-        fetch(`/api/data-analysis/daily-stats?month=${month}`, { cache: "no-store" }),
+        fetch(`/api/data-analysis/daily-stats?month=${month}&agency=${agencyId}`, { cache: "no-store" }),
         fetch("/api/data-analysis/excluded-creators", { cache: "no-store" }),
         fetch("/api/data-analysis/manager-assignments", { cache: "no-store" }),
       ]);
@@ -1661,6 +1662,7 @@ export default function BattleGeneratorPage() {
       const hoursFor = (row: Record<string, unknown>) => numeric(row.live_hours || row.live_duration || row["LIVE duration"]);
       const rows = (json.rows || []).filter((row: Record<string, unknown>) => {
         if (row.stat_date !== statDate || !usernameFor(row) || hiddenUsernames.has(usernameFor(row))) return false;
+        if(isAqua(agencyId)){if(!isAquaCreatorRow(row))return false;if(managerKey==="group:trident"||managerKey==="team-dan"||managerKey==="first-class-all")return true;}
         const manager = managerFor(row);
         const managerKeyNormalized = manager.replace(/[^a-z0-9]/g, "");
         if (managerKey === "team-dan") {
@@ -1674,7 +1676,7 @@ export default function BattleGeneratorPage() {
           "group:respawn": "Respawn",
           "group:paradise": "Paradise",
           "group:horizon": "Horizon",
-          "group:trident": "Trident",
+          "group:trident": AQUA_SOURCE_GROUP,
         } as Record<string, string>)[managerKey];
         if (selectedGroup) return managerGroups[managerKeyNormalized] === selectedGroup;
         if (managerKey === "first-class-all") {
@@ -1768,7 +1770,7 @@ export default function BattleGeneratorPage() {
       }
 
       const page = (data || []) as ManagerLeaderboardStat[];
-      rows.push(...page);
+      rows.push(...(isAqua(agencyId)?page.filter(row=>isAquaCreatorRow(row as Record<string,unknown>)):page));
       hasMore = page.length === pageSize;
       offset += pageSize;
     }
@@ -1801,8 +1803,8 @@ export default function BattleGeneratorPage() {
       const assignedGroup = managerGroups[getManagerLeaderboardManagerKey(latestCreatorRow)];
       // A manager only disappears when they are intentionally placed in the
       // Excluded column on Manager Assignments. This applies to every group.
-      if (assignedGroup === "Excluded") continue;
-      if (activeGroup !== "All Groups" && !belongsToSelectedManagerLeaderboardGroup(latestCreatorRow, activeGroup, managerGroups)) continue;
+      if (assignedGroup === "Excluded"&&!isAqua(agencyId)) continue;
+      if (!isAqua(agencyId) && activeGroup !== "All Groups" && !belongsToSelectedManagerLeaderboardGroup(latestCreatorRow, activeGroup, managerGroups)) continue;
       const manager = managerNames[getManagerLeaderboardManagerKey(latestCreatorRow)] || getManagerLeaderboardName(latestCreatorRow);
       if (manager === "Unassigned") continue;
       const existing = totals.get(manager) || { manager, diamonds: 0 };
@@ -3736,8 +3738,8 @@ function renderText(
               onChange={(event) => setSelectedManagerLeaderboardGroup(event.target.value)}
               className="w-full rounded-lg border border-white/15 bg-black/45 p-3 text-white outline-none focus:border-yellow-300"
             >
-              <option value="All Groups">All Groups</option>
-              {MANAGER_LEADERBOARD_GROUPS.map((group) => (
+              {!isAqua(agencyId)&&<option value="All Groups">All Groups</option>}
+              {(isAqua(agencyId)?[AQUA_SOURCE_GROUP]:MANAGER_LEADERBOARD_GROUPS).map((group) => (
                 <option key={group} value={group}>{group}</option>
               ))}
             </select>
