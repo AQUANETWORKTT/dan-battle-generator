@@ -5,7 +5,7 @@ import CreatorIdentity from './CreatorIdentity';
 import {SetupStatusProvider,SetupCheckbox} from './SetupStatus';
 import {useEffect,useMemo,useState} from 'react';
 import DataAccessGuard from '@/app/components/DataAccessGuard';
-import {overviewEph,sortCreatorOverview,type CreatorOverviewData,type CreatorOverviewSort} from '@/lib/creator-overview';
+import {creatorOverviewManagers,creatorOverviewMatches,overviewEph,sortCreatorOverview,type CreatorOverviewData,type CreatorOverviewSort} from '@/lib/creator-overview';
 
 const number=(n:number)=>n.toLocaleString('en-GB');
 const dateLabel=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
@@ -16,8 +16,8 @@ function OverviewTable(){
  useEffect(()=>{const controller=new AbortController();fetch('/api/data/creator-overview',{signal:controller.signal,cache:'no-store'}).then(async response=>{const body=await response.json();if(!response.ok)throw Error(body.error||'Could not load Creator Overview.');setData(body);}).catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:'Could not load Creator Overview.');}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});return()=>controller.abort();},[]);
  useEffect(()=>{const controller=new AbortController();setFxError('');fetch('/api/data/creator-overview/exchange-rate',{signal:controller.signal,cache:'no-store'}).then(async response=>{const body=await response.json();if(!response.ok)throw Error(body.error||'Pound conversion unavailable.');if(typeof body.rate!=='number'||!Number.isFinite(body.rate)||body.rate<=0)throw Error('Pound conversion returned an invalid rate.');setFx(body);}).catch(e=>{if(!controller.signal.aborted)setFxError(e instanceof Error?e.message:'Pound conversion unavailable.');});return()=>controller.abort();},[fxAttempt]);
  const groups=useMemo(()=>[...new Set(data?.creators.map(c=>c.group)||[])].sort(),[data]);
- const managers=useMemo(()=>[...new Map(data?.creators.map(c=>[c.managerKey,{key:c.managerKey,name:c.manager,group:c.group}])||[]).values()].sort((a,b)=>a.name.localeCompare(b.name)),[data]);
- const rows=useMemo(()=>sortCreatorOverview((data?.creators||[]).filter(c=>(team==='all'||team==='manager:'+c.managerKey||team==='group:'+c.group)&&(roster==='all'||c.onboarding)&&c.username.toLowerCase().includes(query.trim().replace(/^@/,'').toLowerCase())),sort),[data,team,query,sort,roster]);
+ const managers=useMemo(()=>creatorOverviewManagers(data?.creators||[]),[data]);
+ const rows=useMemo(()=>sortCreatorOverview((data?.creators||[]).filter(c=>creatorOverviewMatches(c,team)&&(roster==='all'||c.onboarding)&&c.username.toLowerCase().includes(query.trim().replace(/^@/,'').toLowerCase())),sort),[data,team,query,sort,roster]);
  const earliestJoin=roster==='onboarding'?rows.map(c=>c.joinedDate).filter((d):d is string=>Boolean(d)).sort()[0]:null;
  const dates=data?.dates.filter(d=>!earliestJoin||d>=earliestJoin)||[];
  const total=rows.reduce((sum,c)=>sum+c.diamonds,0),live=rows.filter(c=>c.days.at(-1)?.state==='live').length;
@@ -58,7 +58,7 @@ function OverviewTable(){
       <td className="border-b border-white/10 px-1 py-1.5 text-center"><SetupCheckbox id={c.id} username={c.username}/></td>
      </tr>;})}</tbody>
     </table>{!rows.length&&<p className="p-8 text-center text-white/60">No creators match this team or username.</p>}
-   </div></SetupStatusProvider><p className="mt-4 text-xs leading-5 text-white/55">Newest day beside the names, older days to the right. Green means at least one LIVE hour with diamonds and no short-stream indication. Orange means under one LIVE hour. Yellow flags short streams or no diamonds; a yellow outline flags short streams on any active day. Short streams are inferred when average stream duration is under {shortStreamMinutes===60?'one hour':'25 minutes'}, not individually confirmed. Red means no LIVE recorded; grey · means no data. Hover or tap a day for diamonds, LIVE time, stream count and battles. Month diamonds appear under each username in gold. Monthly arrows compare matching dates; ↑ ∞ marks an unavailable prior comparison. Fourteen days on large screens, seven on smaller screens;  Last LIVE is limited to saved history.</p>
+   </div></SetupStatusProvider><p className="mt-4 text-xs leading-5 text-white/55">Newest day beside the names, older days to the right. Green means at least one LIVE hour with diamonds and no short-stream indication. Orange means under one LIVE hour. Yellow flags short streams or no diamonds; a yellow outline flags short streams on any active day. Short streams are inferred when average stream duration is under {shortStreamMinutes===60?'one hour':'25 minutes'}, not individually confirmed. Red means zero LIVE time, even when diamonds were earned; grey · means no data. Hover or tap a day for diamonds, LIVE time, stream count and battles. Month diamonds appear under each username in gold. Monthly arrows compare matching dates; ↑ ∞ marks an unavailable prior comparison. Fourteen days on large screens, seven on smaller screens;  Last LIVE is limited to saved history.</p>
   </>}
  </div></main>;
 }
