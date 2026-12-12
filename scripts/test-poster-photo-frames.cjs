@@ -20,6 +20,10 @@ const cache=new Map();function load(file,mocks={}){file=path.resolve(file);if(ca
   const result=await render({backgroundUrl:'',elements:[{id:'avatar-1',kind:'avatar',x:100,y:100,width:100,height:100,value:'alice',photoFrame:{imageUrl:border,scale:120,offsetX:0,offsetY:0}}]});
   const {data,info}=await sharp(result.png).raw().toBuffer({resolveWithObject:true});const pixel=(x,y)=>[...data.subarray((y*info.width+x)*info.channels,(y*info.width+x)*info.channels+3)];
   assert.deepEqual(pixel(150,150),[255,0,0],'Transparent centre keeps the photo visible');assert.deepEqual(pixel(150,101),[0,255,0],'Frame hides the photo edge');assert.deepEqual(pixel(150,95),[0,255,0],'Frame extends beyond the clipped photo');
+  const tallBorder=await png('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="240"><circle cx="60" cy="120" r="40" fill="none" stroke="lime" stroke-width="10"/></svg>');
+  const tall=await render({backgroundUrl:'',elements:[{id:'avatar-1',kind:'avatar',x:100,y:100,width:100,height:100,value:'alice',photoFrame:{imageUrl:tallBorder,scale:120,offsetX:0,offsetY:0}}]});
+  const tallRaw=await sharp(tall.png).raw().toBuffer({resolveWithObject:true}),at=(x,y)=>[...tallRaw.data.subarray((y*tallRaw.info.width+x)*tallRaw.info.channels,(y*tallRaw.info.width+x)*tallRaw.info.channels+3)];
+  assert.deepEqual(at(130,150),[0,255,0],'Tall PNG keeps its natural circular geometry');assert.deepEqual(at(110,150),[255,0,0],'Tall frame is not stretched to fill the full width');
   fs.mkdirSync('tmp/photo-frame-test',{recursive:true});fs.writeFileSync('tmp/photo-frame-test/rendered.png',result.png);
  }finally{await browser.close();}
  console.log('PASS: frame positioning, template persistence, prepared snapshot preservation and actual exported PNG layering/transparency.');
