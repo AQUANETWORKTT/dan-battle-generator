@@ -47,7 +47,7 @@ const label = (raw: string) => {
 async function rowsBetween(start: string, end: string) {
   const rows: Row[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await submissionsSupabase.from("creator_daily_stats").select("*").gte("stat_date", start).lte("stat_date", end).or("data_period.is.null,data_period.neq.mature_month_total").range(from, from + 999);
+    const { data, error } = await submissionsSupabase.from("creator_daily_stats").select("*").gte("stat_date", start).lte("stat_date", end).or("data_period.is.null,data_period.neq.mature_month_total").order("stat_date").order("id").range(from, from + 999);
     if (error) throw new Error(error.message);
     rows.push(...((data || []) as Row[]));
     if (!data || data.length < 1000) return rows;
@@ -85,15 +85,13 @@ export async function GET() {
 
     const monthlyRows = await rowsBetween(startDate, endDate);
     const creatorIdentity = (row: Row) => text(row.creator_id) || text(row.creator_username).toLowerCase();
-    // The merged team's current creators bring their full month's history,
-    // including days previously recorded under another manager. Attribute each
-    // row once here, rather than adding a second copy to the combined total.
-    const combinedRoster = new Set(monthlyRows
-      .filter(row => text(row.stat_date) === endDate && recruitmentManagerIdentity(managerRaw(row)) === KYRAN_ASH_KEY)
-      .map(creatorIdentity).filter(Boolean));
+    // Every current creator brings their month-to-date history to their latest
+    // manager. Only the current roster belongs on this team leaderboard;
+    // historical earnings accounting is handled separately.
     const currentManagers=new Map(monthlyRows.filter(row=>text(row.stat_date)===endDate).map(row=>[creatorIdentity(row),managerRaw(row)]));
     for (const row of monthlyRows) {
-      const raw = fixedDiamondManager(row) || (combinedRoster.has(creatorIdentity(row)) ? KYRAN_ASH_KEY : recruitmentManagerIdentity(managerRaw(row))===KYRAN_ASH_KEY?(currentManagers.get(creatorIdentity(row))||managerRaw(row)):managerRaw(row));
+      if(!currentManagers.has(creatorIdentity(row)))continue;
+      const raw = fixedDiamondManager(row) || currentManagers.get(creatorIdentity(row)) || managerRaw(row);
       const sourceManagerKey = recruitmentManagerIdentity(raw);
       if (!sourceManagerKey || (!isBrandyManager(sourceManagerKey) && (deleted.has(sourceManagerKey) || isExcludedManager(sourceManagerKey)))) continue;
       const managerKey = isBrandyManager(sourceManagerKey) ? KYRAN_MANAGER_KEY : isKjbManager(sourceManagerKey) ? KJB_TEAM_KEY : sourceManagerKey;
