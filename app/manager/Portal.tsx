@@ -1,4 +1,5 @@
 "use client";
+import NameChanges from "./NameChanges";
 import {confirmTaskCompletion} from "@/lib/confirm-task-completion";
 import {appLinkVisible,appLinkCompleted as isAppLinkCompleted,appLinkTaskId} from "@/lib/app-link-reminder";
 import MasterCreatorNotes from '@/app/data/our-team/MasterCreatorNotes';
@@ -310,11 +311,13 @@ export function Summary({
     ).length,
     taskTotal =
       (morningTasks?.total || 0) +
+      data.creators.filter(c=>c.nameChange).length +
       profileCreators.length +
       appLinkCreators.length +
       customTasks.length,
     taskCompleted =
       (morningTasks?.completed || 0) +
+      data.creators.filter(c=>c.nameChange&&taskRecords.some(t=>t.id===c.nameChange!.id&&t.managerKey===c.managerKey&&t.completed)).length +
       profileCompleted +
       appLinkCompleted +
       customTasks.filter((task) => task.completed).length;
@@ -342,9 +345,9 @@ export function Summary({
     : null;
   async function toggleTask(
     creator: Overview["creators"][number],
-    kind: "profile" | "app-link",
+    kind: "profile" | "app-link" | "name-change",
   ) {
-    const id = kind === "app-link" ? appLinkTaskId(creator) : `${kind}:${data.month}:${creator.id}`;
+    const id = kind === "name-change" ? creator.nameChange!.id : kind === "app-link" ? appLinkTaskId(creator) : `${kind}:${data.month}:${creator.id}`;
     const current = kind === "app-link" ? isAppLinkCompleted(creator,taskRecords) : taskRecords.some(
       (task) =>
         task.id === id &&
@@ -708,6 +711,7 @@ export function Summary({
           </p>
         </section>
       )}
+      {tab === "today"&&<NameChanges creators={data.creators} records={taskRecords} onToggle={c=>toggleTask(c,'name-change')}/>}
       {tab === "today" && data.creators.some((c) => c.agencyDays === 15&&!taskRecords.some(t=>t.id===`profile:${data.month}:${c.id}`&&t.managerKey===c.managerKey&&t.completed)) && (
         <section className="profile-update-reminder profile-update-compact">
           <div>

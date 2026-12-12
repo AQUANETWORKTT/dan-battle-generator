@@ -183,7 +183,7 @@ async function handle(request: NextRequest) {
       typeof body.id !== "string" ||
       typeof body.managerKey !== "string" ||
       typeof body.completed !== "boolean" ||
-      !/^(profile|app-link):/.test(body.id)
+      !/^(profile|app-link|name-change):/.test(body.id)
     )
       return json({ error: "Invalid task." }, 400);
     if (!owner && !managedKeys!.has(body.managerKey))

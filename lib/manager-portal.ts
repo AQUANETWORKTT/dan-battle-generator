@@ -666,3 +666,20 @@ export async function loginPosterManager(username: string) {
     throw Error("Manager username not found. Please check with Leadership.");
   return r.data as ManagerAccount;
 }
+
+// Return only public chat-prefix letters, never the saved login code itself.
+export async function managerChatPrefixes(){
+ const [result,displays]=await Promise.all([database().from(accounts).select('id,manager_key,username,display_name,password_hash').order('number'),passwordDisplays()]);check(result.error);
+ const prefixes:Record<string,string>={};
+ for(const [index,a] of (result.data||[]).entries()){
+  const key=recruitmentManagerIdentity(a.manager_key),username=String(a.username||'').trim();let code=decryptPasswordDisplay(displays[a.id]||null);
+  if(!code){const fallback=defaultPassword(a.display_name,index);if(await verifyPassword(fallback,a.password_hash))code=fallback;}
+  const source=/^[A-Za-z/]{1,8}\s*\d+$/.test(username)?username:code;
+  if(/^[A-Za-z/]{1,8}\s*\d+$/.test(source))prefixes[key]=source.replace(/[^A-Za-z/]/g,'').toUpperCase();
+  // Explicit chat prefixes supplied by the owner, including Kyran's split account.
+  if(key==='firstclassagencykyran'&&!prefixes[key])prefixes[key]='KJ';
+  if(key==='firstclassagencyabbie'&&!prefixes[key])prefixes[key]='AGR';
+ }
+
+ return prefixes;
+}
