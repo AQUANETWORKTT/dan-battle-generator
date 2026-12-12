@@ -5,13 +5,8 @@ export type ActivityCell={date:string;diamonds:number;hours:number;streams:numbe
 export type CreatorOverviewRow={id:string;username:string;managerKey:string;manager:string;group:string;additionalManagers:{key:string;name:string;group:string}[];diamonds:number;hours:number;ephDiamonds:number;ephHours:number;change:number|null;lastLive:string|null;joinedDate:string|null;agencyDays:number|null;predictedDiamonds:number|null;maintenance:{status:string;target:number|null;daysLeft:number;hoursLeft:number;onPace:boolean|null};onboarding:boolean;days:ActivityCell[]};
 export type CreatorOverviewData={latest:string;month:string;dates:string[];creators:CreatorOverviewRow[]};
 export type CreatorOverviewSort='diamonds'|'latest'|'away'|'name'|'eph';
-// Temporary dual visibility requested while these two permanent creator IDs
-// move from the owner mailbox to Creators. Never duplicate totals or uploads.
-const dualCreatorIds=new Set(['7714688166325764116','7705043879632060437']);
 function overviewIdentity(c:Overview['creators'][number]){
- if(!dualCreatorIds.has(c.id))return {managerKey:c.managerKey,manager:c.manager,group:c.group,additionalManagers:[] as CreatorOverviewRow['additionalManagers']};
- const group='Team Dan / James';
- return {managerKey:'firstclassagencycreators',manager:'Team Creators',group,additionalManagers:[{key:'firstclassagencydan',name:'Team Dan / James',group}]};
+ return {managerKey:c.managerKey,manager:c.manager,group:c.group,additionalManagers:[] as CreatorOverviewRow['additionalManagers']};
 }
 export function creatorOverviewManagers(rows:CreatorOverviewRow[]){return [...new Map(rows.flatMap(c=>[{key:c.managerKey,name:c.manager,group:c.group},...c.additionalManagers]).map(m=>[m.key,m])).values()].sort((a,b)=>a.name.localeCompare(b.name));}
 export function creatorOverviewMatches(c:CreatorOverviewRow,team:string){return team==='all'||team==='group:'+c.group||team==='manager:'+c.managerKey||c.additionalManagers.some(m=>team==='manager:'+m.key);}

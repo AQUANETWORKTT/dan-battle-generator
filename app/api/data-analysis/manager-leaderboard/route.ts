@@ -91,8 +91,9 @@ export async function GET() {
     const combinedRoster = new Set(monthlyRows
       .filter(row => text(row.stat_date) === endDate && recruitmentManagerIdentity(managerRaw(row)) === KYRAN_ASH_KEY)
       .map(creatorIdentity).filter(Boolean));
+    const currentManagers=new Map(monthlyRows.filter(row=>text(row.stat_date)===endDate).map(row=>[creatorIdentity(row),managerRaw(row)]));
     for (const row of monthlyRows) {
-      const raw = fixedDiamondManager(row) || (combinedRoster.has(creatorIdentity(row)) ? KYRAN_ASH_KEY : managerRaw(row));
+      const raw = fixedDiamondManager(row) || (combinedRoster.has(creatorIdentity(row)) ? KYRAN_ASH_KEY : recruitmentManagerIdentity(managerRaw(row))===KYRAN_ASH_KEY?(currentManagers.get(creatorIdentity(row))||managerRaw(row)):managerRaw(row));
       const sourceManagerKey = recruitmentManagerIdentity(raw);
       if (!sourceManagerKey || (!isBrandyManager(sourceManagerKey) && (deleted.has(sourceManagerKey) || isExcludedManager(sourceManagerKey)))) continue;
       const managerKey = isBrandyManager(sourceManagerKey) ? KYRAN_MANAGER_KEY : isKjbManager(sourceManagerKey) ? KJB_TEAM_KEY : sourceManagerKey;

@@ -37,10 +37,10 @@ async function readOverview(scope:string|null,allAgencies=false,_day?:string,inc
 }
 // Auth is checked by the API. Shared snapshots are filtered to the manager scope before returning.
 // Compress the shared snapshot to keep large agencies below hosting cache-entry limits.
-const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v21'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
+const cachedOverview=unstable_cache(async(allAgencies:boolean,day:string,includeAllFirstClass:boolean,manualTransfers:boolean)=>gzipSync(JSON.stringify({...await readOverview(null,allAgencies,day,includeAllFirstClass,undefined,manualTransfers),snapshotVersion:randomUUID()})).toString('base64'),['manager-overview-snapshot-v22'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
 export async function loadOverviewSnapshot(includeAllFirstClass:boolean,allAgencies=false,manualTransfers=true){
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v21',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
+ const base=JSON.parse(gunzipSync(Buffer.from(await localPortalSnapshot(['overview-snapshot-v22',allAgencies,day,includeAllFirstClass,manualTransfers],()=>cachedOverview(allAgencies,day,includeAllFirstClass,manualTransfers)),'base64')).toString('utf8')) as Awaited<ReturnType<typeof readOverview>>&{snapshotVersion:string};
  return base;
 }
 export async function loadOverview(scope:string|string[]|null,allAgencies=false,manualTransfers=true){
