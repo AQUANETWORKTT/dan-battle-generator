@@ -1,3 +1,4 @@
+import {earningsManagerAssignments} from '@/lib/earnings-manager-assignments';
 import { NextResponse } from "next/server";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
 import { KYRAN_ASH_KEY, recruitmentManagerIdentity } from "@/lib/recruitment-manager-aliases";
@@ -67,11 +68,11 @@ export async function GET() {
     const startDate = date(new Date(end.getFullYear(), end.getMonth(), 1, 12));
     const assignments = ((settings?.template_json as { assignments?: { managerGroups?: Record<string, string>; managerNames?: Record<string, string>; deletedManagers?: string[]; bTierManagers?: string[] } } | null)?.assignments || {});
     const bTier = new Set((assignments.bTierManagers || []).map(recruitmentManagerIdentity));
-    const savedGroups = assignments.managerGroups || {};
-    const savedNames = assignments.managerNames || {};
-    const groupForManager = (manager: string) => Object.entries(savedGroups).find(([savedManager]) => managerIdentity(savedManager) === managerIdentity(manager))?.[1] || "Unassigned";
-    const nameForManager = (manager: string) => Object.entries(savedNames).find(([savedManager]) => managerIdentity(savedManager) === managerIdentity(manager))?.[1] || "";
-    const deleted = new Set((assignments.deletedManagers || []).map(managerIdentity));
+    const resolved = earningsManagerAssignments(assignments);
+    const savedGroups = resolved.groups;
+    const groupForManager = (manager: string) => resolved.groups[recruitmentManagerIdentity(manager)] || "Unassigned";
+    const nameForManager = (manager: string) => resolved.names[recruitmentManagerIdentity(manager)] || "";
+    const deleted = resolved.deleted;
     const managers = new Map<string, { key: string; name: string; group: string; diamonds: number }>();
 
     // Begin with Manager Assignments so group filters always offer the full

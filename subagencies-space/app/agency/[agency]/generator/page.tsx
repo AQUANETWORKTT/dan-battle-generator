@@ -1667,7 +1667,7 @@ export default function BattleGeneratorPage() {
         const managerKeyNormalized = manager.replace(/[^a-z0-9]/g, "");
         if (managerKey === "team-dan") {
           const directTeamKey = managerKeyNormalized.replace(/(outlook|gmail|mail)com$/, "");
-          return ["firstclassagencydan", "firstclassagencyjames"].includes(directTeamKey);
+          return ["firstclassagencydan", "firstclassagencyjames", "firstclassagencycreators"].includes(directTeamKey);
         }
         if (managerKey === "combined:lisa-g") {
           return TEAM_LISA_G_MANAGER_KEYS.some((key) => managerKeyNormalized.includes(key));

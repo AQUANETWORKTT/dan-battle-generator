@@ -9,7 +9,10 @@ export function earningsManagerAssignments(assignments:Assignments){
  // must not inherit the deletion or old display name of a retired alias.
  const entries=Object.entries(assignments.managerGroups||{}).filter(([raw])=>!removed.has(rawKey(raw))).sort(([a],[b])=>{
   const canonical=(raw:string)=>rawKey(raw).replace(/(outlook|gmail|mail)com$/,'')===recruitmentManagerIdentity(raw)?1:0;
-  return canonical(a)-canonical(b);
+  // The replacement mailbox owns the current assignment, even when the old
+  // Dan mailbox remains explicitly excluded for historical source records.
+  const successor=(raw:string)=>rawKey(raw).replace(/(outlook|gmail|mail)com$/,'')==='firstclassagencycreators'?2:canonical(raw);
+  return successor(a)-successor(b);
  });
  for(const [raw,group] of entries){const key=recruitmentManagerIdentity(raw);deleted.delete(key);groups[key]=group;const name=assignments.managerNames?.[raw];if(name)names[key]=name;}
  const parents=Object.fromEntries(Object.entries(assignments.managerParents||{}).filter(([child])=>!removed.has(rawKey(child))).map(([child,parent])=>[recruitmentManagerIdentity(child),recruitmentManagerIdentity(parent)]));

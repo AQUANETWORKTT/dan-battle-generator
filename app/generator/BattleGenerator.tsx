@@ -2389,7 +2389,7 @@ export default function BattleGenerator({
             /(outlook|gmail|mail)com$/,
             "",
           );
-          return ["firstclassagencydan", "firstclassagencyjames"].includes(
+          return ["firstclassagencydan", "firstclassagencyjames", "firstclassagencycreators"].includes(
             directTeamKey,
           );
         }

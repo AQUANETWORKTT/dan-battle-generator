@@ -76,7 +76,7 @@ function getCreatorIntelligenceManagerLabel(row: CreatorStat, managerAssignments
   if (assignedGroup === "Team Dan" || assignedGroup === "Team Mike / Indi") {
     return `${base} (First Class — ${assignedGroup})`;
   }
-  if (hasKey(details, ["firstclassagencydan", "jamesaquaagency"])) return "Team Dan (First Class — Team Dan)";
+  if (hasKey(details, ["firstclassagencydan", "firstclassagencycreators", "jamesaquaagency"])) return "Team Dan (First Class — Team Dan)";
   if (hasKey(details, ["firstclassagencymikeindi", "mikeindi"])) return "Team Mike / Indi (First Class — Team Mike / Indi)";
   const configKey = Object.keys(FIRST_CLASS_MANAGER_CONFIG).find((key) => hasKey(details, [key]));
   const config = configKey ? FIRST_CLASS_MANAGER_CONFIG[configKey] : undefined;

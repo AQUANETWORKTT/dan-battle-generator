@@ -1,3 +1,4 @@
+import {earningsManagerAssignments} from '@/lib/earnings-manager-assignments';
 import {recruitmentTeamOwner} from "@/lib/recruitment-team-owner";
 import { NextResponse } from "next/server";
 import { submissionsSupabase } from "@/lib/submissions-supabase";
@@ -71,12 +72,12 @@ export async function GET(request: Request) {
     const assignment = ((settings?.template_json as { assignments?: { managerGroups?: Record<string, string>; managerNames?: Record<string, string>; deletedManagers?: string[]; recruitmentAdjustments?: Record<string, number>; bTierManagers?:string[] } } | null)?.assignments || {});
     const bTier = new Set((assignment.bTierManagers||[]).map(managerIdentity));
     const tierMatches=(manager:string)=> !requestedTier || (requestedTier==="B" ? bTier.has(managerIdentity(manager)) : !bTier.has(managerIdentity(manager)));
-    const groups = assignment.managerGroups || {};
-    const names = assignment.managerNames || {};
+    const resolved = earningsManagerAssignments(assignment);
+    const groups = resolved.groups;
     const recruitmentAdjustments = assignment.recruitmentAdjustments || {};
-    const deleted = new Set((assignment.deletedManagers || []).map(managerIdentity).filter(manager => recruitmentManagerIdentity(manager) === manager));
-    const groupForManager = (manager: string) => Object.entries(groups).find(([savedManager]) => managerIdentity(savedManager) === managerIdentity(manager))?.[1] || "Unassigned";
-    const nameForManager = (manager: string) => Object.entries(names).find(([savedManager]) => managerIdentity(savedManager) === managerIdentity(manager))?.[1] || "";
+    const deleted = resolved.deleted;
+    const groupForManager = (manager: string) => resolved.groups[recruitmentManagerIdentity(manager)] || "Unassigned";
+    const nameForManager = (manager: string) => resolved.names[recruitmentManagerIdentity(manager)] || "";
     const recruitmentAdjustmentForManager = (manager: string) => Object.entries(recruitmentAdjustments).filter(([savedManager]) => recruitmentTeamOwner(savedManager) === recruitmentTeamOwner(manager)).reduce((sum,[,amount]) => sum + Number(amount || 0),0);
 
     // Every upload in the period is used. This means a creator who leaves later

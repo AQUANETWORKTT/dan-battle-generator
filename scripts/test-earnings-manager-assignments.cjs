@@ -11,3 +11,12 @@ const {recruitmentManagerIdentity}=load('lib/recruitment-manager-aliases.ts');
 assert.equal(recruitmentManagerIdentity('firstclassagency_kyran@outlook.com'),'firstclassagencykyran');assert.equal(recruitmentManagerIdentity('firstclassagency_kyranash@outlook.com'),canonical);
 const split=earningsManagerAssignments({managerGroups:{[combined]:'Team Dan / James',[kyran]:'New Managers',[ash]:'Team Dan / James'},managerNames:{[combined]:'Team Ash',[kyran]:'Team Kyran',[ash]:'Team Ash'},deletedManagers:[ash],managerParents:{demi:combined,chloe:combined,gem:combined}});
 assert.equal(split.names[canonical],'Team Ash');assert.equal(split.names.firstclassagencykyran,'Team Kyran');assert.equal(split.groups.firstclassagencykyran,'New Managers');assert.equal(split.parents.demi,canonical);assert(!split.deleted.has('firstclassagencykyran'));
+
+for(const reverse of [false,true]){
+ const entries=[['firstclassagencycreatorsoutlookcom','Team Dan / James'],['firstclassagencydanoutlookcom','Excluded']];
+ const migrated=earningsManagerAssignments({managerGroups:Object.fromEntries(reverse?entries.reverse():entries),managerNames:{firstclassagencycreatorsoutlookcom:'Team Dan / James',firstclassagencydanoutlookcom:'OLD TEAM DAN'}});
+ assert.equal(migrated.groups.firstclassagencydan,'Team Dan / James');
+ assert.equal(migrated.names.firstclassagencydan,'Team Dan / James');
+ assert.equal(Object.keys(migrated.groups).length,1,'Mailbox replacement must not create a second team');
+}
+console.log('PASS: active Creators mailbox overrides excluded old Dan in either saved order.');

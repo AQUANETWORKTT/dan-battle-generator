@@ -131,7 +131,7 @@ export function isTeamDanRow(row: CreatorStat) {
   const directTeamKey = managerEmail
     .replace(/[^a-z0-9]/g, "")
     .replace(/(outlook|gmail|mail)com$/, "");
-  return ["firstclassagencydan", "firstclassagencyjames"].includes(directTeamKey);
+  return ["firstclassagencydan", "firstclassagencyjames", "firstclassagencycreators"].includes(directTeamKey);
 }
 
 export function getManagerKey(row: CreatorStat) {

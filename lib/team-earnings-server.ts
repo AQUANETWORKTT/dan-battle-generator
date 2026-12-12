@@ -38,7 +38,7 @@ async function buildSources(month?:string){
  const automaticIncremental=incrementalPrediction(overview.total,incrementalTargets(agencyTarget,days,day));
  return {month:overview.month,latest:overview.latest,creators,agencyCreators:earningsAgencySummary(agencyCreators),managers:managerList,forecast:{creators:forecastCreators,managers:forecastManagers},automaticIncremental,agencyTarget,agencyDiamonds:overview.total};
 }
-const snapshot=portalResultCache(()=>buildSources(),'team-earnings-source-v5');
+const snapshot=portalResultCache(()=>buildSources(),'team-earnings-source-v6');
 export function loadTeamEarningsSources(month?:string){
  if(!month)return snapshot(true);
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))throw Error('Choose a valid earnings month.');

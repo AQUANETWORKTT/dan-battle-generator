@@ -58,7 +58,7 @@ export async function GET() {
     rows.filter((row) => clean(row.stat_date) === latestDate && !monthTotal(row)).forEach((row) => { const id = creatorKey(row); if (id && username(row)) current.set(id, row); });
     const output = [...current.entries()].flatMap(([id, latestRow]) => {
       const manager = managerKey(latestRow);
-      const directDan = manager.startsWith("firstclassagencydan");
+      const directDan = (manager.startsWith("firstclassagencydan") || manager.startsWith("firstclassagencycreators"));
       const teamDan = assignments[manager] === "Team Dan / James" || defaultTeamDan(manager);
       if (!directDan && !teamDan) return [];
       const history = rows.filter((row) => creatorKey(row) === id && !monthTotal(row));

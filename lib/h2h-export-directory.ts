@@ -1,10 +1,12 @@
+import {earningsManagerAssignments} from './earnings-manager-assignments';
 import {recruitmentManagerIdentity} from './recruitment-manager-aliases';
 import {type H2HExportMember,h2hUsername} from './h2h-export-groups';
 
 type Assignments={managerGroups?:Record<string,string>;managerNames?:Record<string,string>};
 export function h2hDirectoryMembers(rows:Record<string,unknown>[],assignments:Assignments):H2HExportMember[]{
- const groups=new Map(Object.entries(assignments.managerGroups||{}).map(([key,value])=>[recruitmentManagerIdentity(key),value]));
- const names=new Map(Object.entries(assignments.managerNames||{}).map(([key,value])=>[recruitmentManagerIdentity(key),value]));
+ const resolved=earningsManagerAssignments(assignments);
+ const groups=new Map(Object.entries(resolved.groups));
+ const names=new Map(Object.entries(resolved.names));
  const members=new Map<string,H2HExportMember>();
  for(const row of rows){
   const username=String(row.creator_username||'').trim().replace(/^@/,'');if(!username)continue;
