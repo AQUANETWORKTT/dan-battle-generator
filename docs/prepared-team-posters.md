@@ -1,3 +1,5 @@
+> Superseded: team posters now generate on demand. Automatic queue, resume and worker entry points are disabled. See [Team leaderboard downloads](team-leaderboard-downloads.md).
+
 # Prepared morning posters
 
 Successful daily-data uploads queue a durable poster generation in `poster_templates` (`prepared-team-posters-state-v1`). Saved designs, assignments, download exclusions and fallback-picture changes also queue a new generation. No browser tab is needed after the upload response.

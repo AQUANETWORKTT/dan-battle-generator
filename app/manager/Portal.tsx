@@ -189,6 +189,7 @@ export function PortalShell({
           {[
             ["/manager", "Daily overview"],
             ["/manager/creators", "My creators"],
+            ["/manager/team-leaderboard", "Team leaderboard"],
             ["/manager/posters", "Poster generator"],
             ["/manager/resources", "Resources"],
             ["/manager/leaderboard", "Manager leaderboard"],
@@ -196,7 +197,7 @@ export function PortalShell({
             (!MANAGER_RESOURCES_ENABLED && href === "/manager/resources") ||
             (MANAGER_POSTER_ONLY &&
               !fullAccess &&
-              href !== "/manager/posters") ? (
+              href !== "/manager/posters" && href !== "/manager/team-leaderboard") ? (
               <span
                 className="manager-nav-disabled"
                 key={href}

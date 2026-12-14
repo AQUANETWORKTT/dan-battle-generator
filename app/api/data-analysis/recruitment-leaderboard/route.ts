@@ -69,16 +69,17 @@ export async function GET(request: Request) {
     const start = period === "month" ? new Date(end.getFullYear(), end.getMonth(), 1, 12) : new Date(end);
     if (period !== "month") start.setDate(start.getDate() - (maxDays - 1));
     const startDate = date(start);
-    const assignment = ((settings?.template_json as { assignments?: { managerGroups?: Record<string, string>; managerNames?: Record<string, string>; deletedManagers?: string[]; recruitmentAdjustments?: Record<string, number>; bTierManagers?:string[] } } | null)?.assignments || {});
+    const assignment = ((settings?.template_json as { assignments?: { managerGroups?: Record<string, string>; managerNames?: Record<string, string>; deletedManagers?: string[]; recruitmentAdjustments?: Record<string, number>; recruitmentAdjustmentMonths?:Record<string,string>; bTierManagers?:string[] } } | null)?.assignments || {});
     const bTier = new Set((assignment.bTierManagers||[]).map(managerIdentity));
     const tierMatches=(manager:string)=> !requestedTier || (requestedTier==="B" ? bTier.has(managerIdentity(manager)) : !bTier.has(managerIdentity(manager)));
     const resolved = earningsManagerAssignments(assignment);
     const groups = resolved.groups;
     const recruitmentAdjustments = assignment.recruitmentAdjustments || {};
+    const adjustmentMonths=assignment.recruitmentAdjustmentMonths||{};
     const deleted = resolved.deleted;
     const groupForManager = (manager: string) => resolved.groups[recruitmentManagerIdentity(manager)] || "Unassigned";
     const nameForManager = (manager: string) => resolved.names[recruitmentManagerIdentity(manager)] || "";
-    const recruitmentAdjustmentForManager = (manager: string) => Object.entries(recruitmentAdjustments).filter(([savedManager]) => recruitmentTeamOwner(savedManager) === recruitmentTeamOwner(manager)).reduce((sum,[,amount]) => sum + Number(amount || 0),0);
+    const recruitmentAdjustmentForManager = (manager: string) => Object.entries(recruitmentAdjustments).filter(([savedManager]) => recruitmentTeamOwner(savedManager) === recruitmentTeamOwner(manager) && (!adjustmentMonths[savedManager] || (period==='month'&&adjustmentMonths[savedManager]===endDate.slice(0,7)))).reduce((sum,[,amount]) => sum + Number(amount || 0),0);
 
     // Every upload in the period is used. This means a creator who leaves later
     // still contributes the diamonds they earned before disappearing.

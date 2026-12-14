@@ -1,9 +1,13 @@
 import 'server-only';
 import {randomUUID,createHmac,timingSafeEqual} from 'node:crypto';
 import {after} from 'next/server';
+import {unstable_cache} from 'next/cache';
+import {PORTAL_DATA_TAG} from './manager-portal-cache';
 import {database} from './creator-api-search/db';
 import {firstClassPosterSide,posterInScope,makePosterSnapshot,ukYesterday,type PosterSnapshot,type PreparedPoster} from './team-poster-preparation-model';
 
+export const TEAM_POSTER_PREPARATION_ENABLED=false;
+export const teamPosterDataRevision=unstable_cache(async()=>randomUUID(),['team-leaderboard-data-revision-v1'],{revalidate:false,tags:[PORTAL_DATA_TAG]});
 const STATE='prepared-team-posters-state-v1',BUCKET='prepared-team-posters';
 type State={generation:string;revision?:string;phase:'queued'|'preparing'|'ready'|'partial'|'failed';date?:string;snapshot?:string;posters:PreparedPoster[];lease?:string;leaseUntil?:number;origin:string;error?:string;updatedAt:string};
 type RecordRow={template_json:State;updated_at:string};
@@ -20,7 +24,7 @@ async function ensureBucket(){
  if(created.error&&!/already exists/i.test(created.error.message))throw Error(created.error.message);
 }
 export async function latestPosterDate(){const r=checked(await database().from('creator_daily_stats').select('stat_date').or('data_period.is.null,data_period.neq.mature_month_total').order('stat_date',{ascending:false}).limit(1).maybeSingle());return r.data?.stat_date||'';}
-async function snapshot():Promise<PosterSnapshot>{
+export async function teamPosterSnapshot(selectedNames?:string[]):Promise<PosterSnapshot>{
  const date=await latestPosterDate();if(!date)throw Error('Upload creator data before preparing posters.');
  if(date!==ukYesterday())throw Error(`Yesterday’s data (${ukYesterday()}) is not uploaded yet. Latest upload: ${date}.`);
  const [daily,templates,assignments,excluded,fallbacks]=await Promise.all([
@@ -33,7 +37,7 @@ async function snapshot():Promise<PosterSnapshot>{
  const results=await Promise.all([daily,templates,assignments,excluded,fallbacks].map(async r=>{const json=await r.json();if(!r.ok)throw Error(json.error||'Could not load poster inputs.');return json;}));
  const [d,t,a,e,f]=results;const managerGroups=a.managerGroups||a.assignments?.managerGroups||{};
  // Renew expiring background URLs once, before taking the immutable snapshot.
- const designs=await Promise.all(t.templates.filter((saved:any)=>saved.template_json&&firstClassPosterSide(saved.template_json,managerGroups)).map(async(saved:any)=>{
+ const designs=await Promise.all(t.templates.filter((saved:any)=>saved.template_json&&(!selectedNames||selectedNames.includes(saved.name))&&firstClassPosterSide(saved.template_json,managerGroups)).map(async(saved:any)=>{
   const template={...saved.template_json,teamSide:firstClassPosterSide(saved.template_json,managerGroups)};let asset=String(template.backgroundPath||'');
   if(!asset){const marker='/storage/v1/object/public/poster-backgrounds/';const start=String(template.backgroundUrl||saved.background_url||'').indexOf(marker);if(start>=0)asset=decodeURIComponent(String(template.backgroundUrl||saved.background_url).slice(start+marker.length).split('?')[0]);}
   if(asset){const signed=checked(await database().storage.from('poster-backgrounds').createSignedUrl(asset,7*86400));if(!signed.data)throw Error("Poster background is unavailable.");template.backgroundUrl=signed.data.signedUrl;}
@@ -54,6 +58,7 @@ async function continueJob(state:State){
  if(!response.ok)throw Error('Background poster continuation could not start.');
 }
 export async function queueTeamPosterPreparation(origin:string){
+ if(!TEAM_POSTER_PREPARATION_ENABLED)return;
  if(process.env.SITE_MODE==='atlas'||process.env.SITE_MODE==='events')return;
  const previous=await readState();
  // Keep the real team list while a new snapshot is being assembled. Old PNGs
@@ -63,8 +68,9 @@ export async function queueTeamPosterPreparation(origin:string){
  checked(await database().from('poster_templates').upsert({name:STATE,template_json:state,background_url:null,updated_at:now},{onConflict:'name'}));
  after(async()=>{await runTeamPosterPreparation();});
 }
-export async function resumeTeamPosterPreparation(){after(async()=>{await runTeamPosterPreparation();});}
+export async function resumeTeamPosterPreparation(){if(!TEAM_POSTER_PREPARATION_ENABLED)return;after(async()=>{await runTeamPosterPreparation();});}
 export async function runTeamPosterPreparation(){
+ if(!TEAM_POSTER_PREPARATION_ENABLED)return;
  let row=await readState();if(!row||!['queued','preparing'].includes(row.template_json.phase))return;
  if(row.template_json.leaseUntil&&row.template_json.leaseUntil>Date.now())return;
  const lease=randomUUID();row=await updateState(row,{...row.template_json,phase:'preparing',lease,leaseUntil:Date.now()+330000,error:undefined});if(!row)return;
@@ -73,7 +79,7 @@ export async function runTeamPosterPreparation(){
   await ensureBucket();let source:PosterSnapshot;
   if(row.template_json.snapshot){const download=checked(await database().storage.from(BUCKET).download(row.template_json.snapshot));if(!download.data)throw Error("Saved poster inputs are unavailable.");source=JSON.parse(await download.data.text());}
   else{
-   source=await snapshot();const snapshotPath=`${row.template_json.generation}/snapshot.json`;
+   source=await teamPosterSnapshot();const snapshotPath=`${row.template_json.generation}/snapshot.json`;
    checked(await database().storage.from(BUCKET).upload(snapshotPath,JSON.stringify(source),{contentType:'application/json',upsert:true}));
    row=await updateState(row,{...row.template_json,date:source.date,snapshot:snapshotPath,posters:source.posters});if(!row)return;
   }

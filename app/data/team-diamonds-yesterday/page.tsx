@@ -462,7 +462,7 @@ export default function TeamDiamondsYesterdayPage() {
   }
 
   async function downloadAllPosters(side?: TeamPosterCategory | "first-class") {
-    if(!preparedPosters.current){setMessage('Checking prepared posters…');return;}
+    if(!preparedPosters.current){setMessage('Loading leaderboard sources…');return;}
     await preparedPosters.current.download(side||'first-class');
   }
 
@@ -554,7 +554,7 @@ export default function TeamDiamondsYesterdayPage() {
   }
 
   async function downloadTemplate(item: SavedTemplateRow) {
-    if(!preparedPosters.current){setMessage('Checking prepared posters…');return;}
+    if(!preparedPosters.current){setMessage('Loading leaderboard sources…');return;}
     await preparedPosters.current.download('first-class',item.name);
   }
 
@@ -605,7 +605,7 @@ export default function TeamDiamondsYesterdayPage() {
                 <article key={item.name} className="rounded-3xl border border-yellow-300/20 bg-black/50 p-5">
                   <p className="text-xs font-black uppercase tracking-widest text-white/45">Saved preset</p>
                   <h2 className="mt-2 text-2xl font-black uppercase text-yellow-200">{templateLabel(item.name)}</h2>
-                  <button type="button" onClick={() => downloadTemplate(item)} disabled={loading || !readyTeams.includes(item.name)} className={`mt-5 w-full rounded-xl px-5 py-4 text-sm font-black uppercase ${readyTeams.includes(item.name)?"bg-green-400 text-black hover:bg-green-300":"bg-red-500 text-white hover:bg-red-400"}`}>{missedTeams.includes(item.name)?"Team missed":`Download ${templateLabel(item.name)}`}</button>
+                  <button type="button" onClick={() => downloadTemplate(item)} disabled={loading} className={`mt-5 w-full rounded-xl px-5 py-4 text-sm font-black uppercase ${readyTeams.includes(item.name)?"bg-green-400 text-black hover:bg-green-300":"bg-red-500 text-white hover:bg-red-400"}`}>{missedTeams.includes(item.name)?"Team missed":`Download ${templateLabel(item.name)}`}</button>
                 </article>
                     ))}
                     {!templatesBySide[side].length ? <p className="rounded-2xl border border-dashed border-white/15 p-5 text-sm text-white/45">{teamsLoading?"Loading teams…":teamsError?"Teams could not be loaded.":"No saved presets on this side yet."}</p> : null}

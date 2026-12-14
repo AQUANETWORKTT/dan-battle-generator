@@ -7,13 +7,13 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const SETTINGS_NAME = "manager-assignment-settings";
-const GROUPS = ["Team Dan / James", "Team Mike / Indi", "Exempt", "Trident", "Horizon", "Paradise", "Aqua", "Respawn", "Recruitment", "New Managers", "Excluded"] as const;
+const GROUPS = ["Team Dan / James", "Team Mike / Indi", "Exempt", "Trident", "Horizon", "Paradise", "Aqua", "Aqua Sub Agency", "Respawn", "Recruitment", "New Managers", "Excluded"] as const;
 const PRESET_EXCLUDED_MANAGER_KEYS = ["jamesaquaagency", "teddie1", "teamalf", "firstclassagencyalf", "firstclassagencydan", "teamdan", "firstclassagencyjenson", "firstclassagencyjacob", "teamjacob", "cscott1232005", "trident125", "firstclassindi", "firstclassagencyindi", "teritilcock1994"];
 const RETIRED_MANAGER_KEYS = new Set(["bmwe46320dhotmailcouk"]);
 const MANAGER_DISPLAY_NAMES: Record<string, string> = { firstclassagencykyran: "Kyran", firstclassagencykyranash: "Ash", georgialilyglow: "G", teamgeorgialilyglow: "G", lisaruss1988: "Lisa", teamlisaruss1988: "Lisa" };
 type Group = (typeof GROUPS)[number];
 type CreatorStat = Record<string, unknown>;
-type SavedAssignments = { managerGroups: Record<string, Group>; managerNames: Record<string, string>; deletedManagers: string[]; ownerManagers: string[]; assignedAt: Record<string, string>; recruitmentAdjustments: Record<string, number>; bTierManagers: string[]; managerParents: Record<string,string> };
+type SavedAssignments = { managerGroups: Record<string, Group>; managerNames: Record<string, string>; deletedManagers: string[]; ownerManagers: string[]; assignedAt: Record<string, string>; recruitmentAdjustments: Record<string, number>; recruitmentAdjustmentMonths:Record<string,string>; bTierManagers: string[]; managerParents: Record<string,string> };
 
 function clean(value: unknown) { return String(value || "").trim(); }
 function key(value: unknown) {
@@ -31,6 +31,9 @@ function managerName(raw: string) {
 function defaultGroup(row: CreatorStat): Group {
   const manager = key(managerRaw(row));
   const source = `${row.team || ""} ${row.group_name || ""} ${row.agency || ""}`.toLowerCase();
+  // The new Aqua uses its explicit upload group. Generic Aqua and Trident
+  // records remain separate legacy groups and must never be migrated here.
+  if([row.team,row.group_name,row.agency,row['Group']].some(value=>clean(value).toLowerCase().replace(/[\s_-]+/g,' ')==='aqua sub agency'))return 'Aqua Sub Agency';
   // Recruitment accounts are managed by Respawn owners. Their creators must
   // be available to Respawn's diamond and hours Top 5 posters.
   if (/(glenifarr|glenitar|jbollins997|lagsturbo|resili3recruits|resilientrecruits|mattyhorner60)/.test(manager)) return "Respawn";
@@ -68,6 +71,8 @@ function normalize(input: unknown): SavedAssignments {
     const amount = Number(adjustment);
     if (Number.isInteger(amount) && amount !== 0) recruitmentAdjustments[key(manager)] = amount;
   }
+  const recruitmentAdjustmentMonths:Record<string,string>={};
+  for(const [manager,month] of Object.entries(value.recruitmentAdjustmentMonths as Record<string,unknown>||{}))if(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(month)))recruitmentAdjustmentMonths[key(manager)]=String(month);
   const bTierManagers = Array.isArray(value.bTierManagers) ? [...new Set(value.bTierManagers.map(key).filter(Boolean))] : [];
   const managerParents: Record<string,string> = {};
   for (const [child,parent] of Object.entries(value.managerParents as Record<string,unknown> || {})) {
@@ -77,7 +82,7 @@ function normalize(input: unknown): SavedAssignments {
     while(ancestor){if(seen.has(ancestor)){cycle=true;break}seen.add(ancestor);ancestor=managerParents[ancestor]}
     if(!cycle)managerParents[childKey]=parentKey;
   }
-  return { managerGroups, managerNames, deletedManagers, ownerManagers, assignedAt, recruitmentAdjustments, bTierManagers, managerParents };
+  return { managerGroups, managerNames, deletedManagers, ownerManagers, assignedAt, recruitmentAdjustments, recruitmentAdjustmentMonths, bTierManagers, managerParents };
 }
 
 export async function GET() {

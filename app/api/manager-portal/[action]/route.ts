@@ -142,28 +142,27 @@ async function handle(
       return r;
     }
     if (action === "unmanaged") {
-      const account = await accountForSession(token),
-        preview=account&&isTestManager(account.manager_key),
-        owner = searchSessionValid(req.cookies.get(SEARCH_COOKIE)?.value)&&(!preview||req.nextUrl.searchParams.get('scope')==='owner');
-      if (!owner && !account) return json({ error: "Please sign in." }, 401);
-      const previewKeys=preview?new Set(await managerAndJuniorKeys(account!.manager_key)):null;
-      const visible = (await unmanagedCreators()).filter(
-        (item) => owner || (previewKeys?previewKeys.has(item.managerKey):item.managerKey === account!.manager_key),
-      );
+      const ownerRequested=req.nextUrl.searchParams.get('scope')==='owner';
+      const owner=ownerRequested&&searchSessionValid(req.cookies.get(SEARCH_COOKIE)?.value);
+      if(ownerRequested&&!owner)return json({error:'Owner access required.'},403);
+      const account=await accountForSession(token)||await accountForSession(req.cookies.get(MANAGER_POSTER_COOKIE)?.value);
+      if(!owner&&!account)return json({error:'Please sign in.'},401);
+      const own=(managerKey:string)=>Boolean(account&&recruitmentManagerIdentity(managerKey)===recruitmentManagerIdentity(account.manager_key));
+      const visible=(await unmanagedCreators()).filter(item=>owner||own(item.managerKey));
       if (req.method === "GET") return json({ records: visible });
       const body = await req.json();
       const all = await unmanagedCreators();
       if (body.action === "return") {
         const target = all.find((item) => item.id === body.id);
         if (!target) return json({ records: visible });
-        if (!owner && target.managerKey !== account!.manager_key)
+        if (!owner && !own(target.managerKey))
           return json({ error: "Not allowed." }, 403);
         return json({
           records: (
             await saveUnmanagedCreators(
               all.filter((item) => item.id !== target.id),
             )
-          ).filter((item) => owner || item.managerKey === account!.manager_key),
+          ).filter((item) => owner || own(item.managerKey)),
         });
       }
       if (body.action === "move") {
@@ -177,8 +176,17 @@ async function handle(
           )
         )
           return json({ error: "Invalid creator." }, 400);
-        if (!owner && body.creator.managerKey !== account!.manager_key)
+        if (!owner && !own(body.creator.managerKey))
           return json({ error: "Not allowed." }, 403);
+        const existing=all.find(item=>item.id===body.creator.id);
+        if(!owner&&existing&&!own(existing.managerKey))return json({error:'Not allowed.'},403);
+        let creator=body.creator;
+        if(!owner){
+          const overview=await loadOverview(account!.manager_key);
+          const assigned=overview.creators.find(item=>item.id===body.creator.id&&own(item.managerKey));
+          if(!assigned)return json({error:'This creator is not assigned to your team.'},403);
+          creator=assigned;
+        }
         const note =
           typeof body.note === "string" ? body.note.trim().slice(0, 500) : "";
         if (body.reason === "other" && !note)
@@ -187,18 +195,18 @@ async function handle(
             400,
           );
         const record: UnmanagedCreator = {
-          id: body.creator.id,
-          username: body.creator.username,
-          managerKey: body.creator.managerKey,
+          id: creator.id,
+          username: creator.username,
+          managerKey: owner?creator.managerKey:account!.manager_key,
           reason: body.reason,
           ...(note ? { note } : {}),
-          hoursAtMove: Number(body.creator.hours) || 0,
+          hoursAtMove: Number(creator.hours) || 0,
           createdAt: new Date().toISOString(),
         };
         const next = [...all.filter((item) => item.id !== record.id), record];
         return json({
           records: (await saveUnmanagedCreators(next)).filter(
-            (item) => owner || item.managerKey === account!.manager_key,
+            (item) => owner || own(item.managerKey),
           ),
         });
       }
