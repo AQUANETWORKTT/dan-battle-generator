@@ -79,6 +79,7 @@ type ManagerLeaderboardStat = {
   email?: string | null;
   manager_key?: string | null;
   manager_label?: string | null;
+  manager_group?: string | null;
 };
 
 type PosterElementKey =
@@ -1321,6 +1322,7 @@ export default function BattleGenerator({
     { value: "group:paradise", label: "Team Paradise — All Managers" },
     { value: "group:horizon", label: "Team Horizon — All Managers" },
     { value: "group:trident", label: "Team Trident — All Managers" },
+    { value: "group:aqua-sub-agency", label: "Aqua — All Managers" },
   ]);
   const [selectedTeamPosterElementId, setSelectedTeamPosterElementId] =
     useState("avatar-1");
@@ -2891,7 +2893,7 @@ export default function BattleGenerator({
             // label, including its assigned group, for the latest upload.
             return {
               value,
-              label: row.manager_label || getManagerLeaderboardName(row),
+              label: (row.manager_label || getManagerLeaderboardName(row))+(row.manager_group?` (${row.manager_group === "Aqua Sub Agency" ? "Aqua" : row.manager_group})`:""),
             };
           })
           .sort((a, b) => managerNameCollator.compare(a.label, b.label));
@@ -2903,11 +2905,12 @@ export default function BattleGenerator({
             { value: "group:paradise", label: "Team Paradise — All Managers" },
             { value: "group:horizon", label: "Team Horizon — All Managers" },
             { value: "group:trident", label: "Team Trident — All Managers" },
+            { value: "group:aqua-sub-agency", label: "Aqua — All Managers" },
             { value: "combined:lisa-g", label: "Team Lisa / G - Combined" },
             ...managers,
           ]);
-      } catch {
-        // The editable field remains available if the latest data cannot load.
+      } catch (error) {
+        setTeamPosterStatus(error instanceof Error?error.message:"Could not load manager sources. Refresh to try again.");
       }
     }
     loadTeamPosterManagers();

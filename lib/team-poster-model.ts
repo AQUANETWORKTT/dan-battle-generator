@@ -173,6 +173,7 @@ const TEAM_POSTER_GROUP_SOURCES: Record<string, string> = {
   "group:paradise": "Paradise",
   "group:horizon": "Horizon",
   "group:trident": "Trident",
+  "group:aqua-sub-agency": "Aqua Sub Agency",
 };
 // The upload currently identifies Georgia as georgialilly.glow@gmail.com
 // (with a double "l"), so retain both known spellings for Team Gee.
